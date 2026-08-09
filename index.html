@@ -167,7 +167,6 @@
     .tab.active[data-tab="work"]      { border-bottom-color: var(--lavender); }
     .tab.active[data-tab="lab"]       { border-bottom-color: var(--ember); }
     .tab.active[data-tab="thinking"]  { border-bottom-color: var(--denim); }
-    .tab.active[data-tab="investing"] { border-bottom-color: var(--harvest); }
 
     .tab-spacer { flex: 1; }
 
@@ -749,7 +748,6 @@
   <a class="tab" data-tab="work" href="#work" onclick="setTab('work'); return false;">Work</a>
   <a class="tab" data-tab="lab" href="#lab" onclick="setTab('lab'); return false;">The Lab</a>
   <a class="tab" data-tab="thinking" href="#thinking" onclick="setTab('thinking'); return false;">Thinking</a>
-  <a class="tab" data-tab="investing" href="#investing" onclick="setTab('investing'); return false;">Investing</a>
 </div>
 
 <!-- ── CONTENT ── -->
@@ -777,9 +775,9 @@
 
     <div class="site-intro">
       <div class="site-name">BEN KITE,<br>MELBOURNE.</div>
-      <p class="site-tagline"><strong>Yite Labs is my studio.</strong> I consult on strategy, ops and AI transformation, build tools, and write.</p>
+      <p class="site-tagline"><strong>Yite Labs is my consulting studio.</strong> I work on strategy, ops and AI transformation, build tools, and write.</p>
       <div class="spacer-sm"></div>
-      <p class="site-tagline">The bet: movement creates opportunity. The work, the tools and the thinking all live here. Have a look around.</p>
+      <p class="site-tagline">The bet: movement creates opportunity. So I keep building in public, and let it compound.</p>
     </div>
 
     <div class="signposts">
@@ -804,14 +802,6 @@
         <div class="signpost-left">
           <div class="signpost-name"><span class="status-dot" style="background:var(--denim);"></span>Thinking</div>
           <div class="signpost-desc">Writing and ideas, published since 2018.</div>
-        </div>
-        <div class="signpost-arrow">→</div>
-      </a>
-
-      <a class="signpost" href="#investing" onclick="setTab('investing'); return false;">
-        <div class="signpost-left">
-          <div class="signpost-name"><span class="status-dot" style="background:var(--harvest);"></span>Investing</div>
-          <div class="signpost-desc">The long game. More private, for now.</div>
         </div>
         <div class="signpost-arrow">→</div>
       </a>
@@ -843,7 +833,7 @@
     <div class="page-header">
       <div class="label">Experiments + tools</div>
       <div class="page-title">THE LAB.</div>
-      <p class="page-lede">Things I've built for fun, learning or helping others. Ship first, polish later - so expect a range of maturity. <strong>All free to use.</strong></p>
+      <p class="page-lede">Things I've built for fun, learning or helping others. Some are polished, some are rough. <strong>All free to use.</strong></p>
     </div>
 
     <div class="lab-grid">
@@ -1072,7 +1062,7 @@
 
       <div class="muscle">
         <div class="muscle-name"><span class="status-dot" style="background:var(--moss);"></span>Internal ops &amp; transformation</div>
-        <div class="muscle-desc">Setting up and fixing teams, processes and systems. Building the delivery engine - now and for the future.</div>
+        <div class="muscle-desc">Setting up and fixing teams, processes and systems. Building the delivery engine for now and what's next.</div>
       </div>
 
       <div class="muscle">
@@ -1096,8 +1086,8 @@
       <div class="pg-name">How I think</div>
       <ul class="principles">
         <li><strong>Clear north stars.</strong> Decisions get made on the best and fastest path to the goal. And if the goal needs to change, it changes - that's just real-time learning.</li>
-        <li><strong>Diagnose upstream.</strong> Downstream symptoms - churn, complaints, support tickets - almost always start upstream. Follow the process back to where it actually broke.</li>
-        <li><strong>AI-first lens.</strong> It's just the future. Start here - how do processes, teams, and products look through this lens? Just don't lose the human bit.</li>
+        <li><strong>Diagnose upstream.</strong> Downstream symptoms almost always start upstream. Churn, complaints, support tickets. Follow the process back to where it actually broke.</li>
+        <li><strong>AI-first lens.</strong> It's just the future. Start here: how do processes, teams and products look through this lens? Don't lose the human bit.</li>
       </ul>
     </div>
 
@@ -1128,7 +1118,7 @@
 
     <div class="spacer-sm"></div>
 
-    <p>Got something messy ahead? Growth, change, AI adoption - happy to take a look. And I'm always up for a chat, even if there's no work in it.</p>
+    <p>Got something messy ahead? Growth, change, AI adoption. Happy to take a look. And I'm always up for a chat, even if there's no work in it.</p>
 
     <div class="spacer-sm"></div>
 
@@ -1143,38 +1133,10 @@
 
   </div>
 
-  <!-- INVESTING -->
-  <div class="tab-panel" id="panel-investing">
-
-    <svg class="panel-kite" viewBox="0 0 140 190" fill="none" aria-hidden="true">
-      <path d="M70 8 L124 68 L70 68 Z" fill="#E8501A"/>
-      <path d="M70 8 L16 68 L70 68 Z" fill="#1C0F08"/>
-      <path d="M70 68 L124 68 L70 118 Z" fill="#FAF8F3"/>
-      <path d="M70 68 L16 68 L70 118 Z" fill="#C8A830"/>
-      <line x1="16" y1="68" x2="124" y2="68" stroke="#FAF8F3" stroke-width="4" opacity="0.5"/>
-      <line x1="70" y1="8" x2="70" y2="118" stroke="#FAF8F3" stroke-width="4" opacity="0.5"/>
-      <circle cx="50" cy="56" r="11" fill="#FAF8F3"/>
-      <circle cx="52" cy="58" r="7" fill="#1C0F08"/>
-      <circle cx="90" cy="56" r="11" fill="#FAF8F3"/>
-      <circle cx="92" cy="58" r="7" fill="#1C0F08"/>
-      <path d="M54 82 Q70 95 86 82" stroke="#1C0F08" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-      <path class="tail-string" d="M70 118 Q62 132 67 146 Q72 158 64 170" stroke="#1C0F08" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <ellipse class="tail-bow-1" cx="64" cy="130" rx="10" ry="5.5" fill="#E8501A" transform="rotate(-22 64 130)"/>
-      <ellipse class="tail-bow-2" cx="66" cy="151" rx="10" ry="5.5" fill="#1A7A4A" transform="rotate(18 66 151)"/>
-    </svg>
-
-    <div class="page-header">
-      <div class="label">The long game</div>
-      <div class="page-title">INVESTING.</div>
-      <p class="page-lede">More private for now. But here to drive accountability and steer me towards work and opportunities with real ownership. It's also a signal that I'm open to chat if I can help on the capital and growth journey.</p>
-    </div>
-
-  </div>
-
 </div>
 
 <script>
-  const VALID_TABS = ['vision', 'work', 'lab', 'thinking', 'investing'];
+  const VALID_TABS = ['vision', 'work', 'lab', 'thinking'];
 
   function setTab(name, updateHash = true) {
     if (!VALID_TABS.includes(name)) name = 'vision';
