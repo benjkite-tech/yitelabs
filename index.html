@@ -7,7 +7,6 @@
   <meta name="description" content="Ben Kite's Melbourne studio for strategy, ops and AI transformation - plus the tools, writing and bets that come out of the work."/>
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-
   <!-- Social sharing -->
   <meta property="og:title" content="Yite Labs - Ben Kite"/>
   <meta property="og:description" content="Strategy, ops and AI transformation - plus the tools, writing and bets that come out of the work."/>
@@ -18,12 +17,10 @@
   <meta name="twitter:title" content="Yite Labs - Ben Kite"/>
   <meta name="twitter:description" content="Strategy, ops and AI transformation - plus the tools, writing and bets that come out of the work."/>
   <meta name="twitter:image" content="https://yitelabs.co/og-image.png"/>
-
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet"/>
   <style>
-
     :root {
       --ink:       #1C0F08;
       --ground:    #FAF8F3;
@@ -36,10 +33,8 @@
       --lavender:  #7B5EA7;
       --harvest:   #C8A830;
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
-
     body {
       background: var(--ground);
       color: var(--ink);
@@ -50,14 +45,11 @@
       display: flex;
       flex-direction: column;
     }
-
-
     a:focus-visible, .tab:focus-visible, .signpost:focus-visible, .nav-logo:focus-visible, .nav-hello:focus-visible {
       outline: 2px solid var(--ember);
       outline-offset: 3px;
       border-radius: 2px;
     }
-
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
       .tail-string, .tail-bow-1, .tail-bow-2, .pulse-dot::after {
@@ -76,7 +68,6 @@
       justify-content: space-between;
       flex-shrink: 0;
     }
-
     .nav-logo {
       display: flex;
       align-items: center;
@@ -86,7 +77,6 @@
       transition: opacity 0.15s;
     }
     .nav-logo:hover { opacity: 0.7; }
-
     .nav-name {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 20px;
@@ -95,7 +85,6 @@
       line-height: 1;
     }
     .nav-name span { color: var(--ember); }
-
     .nav-right {
       display: flex;
       align-items: center;
@@ -133,7 +122,6 @@
     @media (max-width: 768px) {
       .pulse { display: none; }
     }
-
     /* ── TABS ── */
     .tab-bar {
       background: var(--ground);
@@ -144,7 +132,6 @@
       gap: 0;
       flex-shrink: 0;
     }
-
     .tab {
       text-decoration: none;
       font-family: 'Space Mono', monospace;
@@ -159,17 +146,13 @@
       white-space: nowrap;
       user-select: none;
     }
-
     .tab:hover { color: var(--ink); }
-
     .tab.active { color: var(--ink); }
     .tab.active[data-tab="vision"]    { border-bottom-color: var(--ink); }
     .tab.active[data-tab="work"]      { border-bottom-color: var(--lavender); }
     .tab.active[data-tab="lab"]       { border-bottom-color: var(--ember); }
     .tab.active[data-tab="thinking"]  { border-bottom-color: var(--denim); }
-
     .tab-spacer { flex: 1; }
-
     .nav-hello {
       font-family: 'Space Mono', monospace;
       font-size: 10px;
@@ -184,13 +167,11 @@
       flex-shrink: 0;
     }
     .nav-hello:hover { background: var(--ember); }
-
     /* ── CONTENT ── */
     .content {
       flex: 1;
       overflow-y: auto;
     }
-
     .tab-panel {
       display: none;
       max-width: 800px;
@@ -198,9 +179,7 @@
       padding: 5rem 3rem 6rem;
       overflow: visible;
     }
-
     .tab-panel.active { display: block; }
-
     /* ── TYPOGRAPHY ── */
     .display {
       font-family: 'Bebas Neue', sans-serif;
@@ -208,7 +187,6 @@
       line-height: 0.88;
       color: var(--ink);
     }
-
     .label {
       font-family: 'Space Mono', monospace;
       font-size: 10px;
@@ -227,34 +205,27 @@
       background: var(--ember);
       display: inline-block;
     }
-
     p {
       font-size: 16px;
       font-weight: 400;
       color: var(--ash);
       line-height: 1.8;
     }
-
     p strong { color: var(--ink); font-weight: 500; }
     p em { color: var(--ember); font-style: normal; }
-
     .spacer-sm { height: 1.5rem; }
     .spacer-md { height: 2.5rem; }
     .spacer-lg { height: 4rem; }
-
     hr {
       border: none;
       border-top: 0.5px solid var(--chalk);
       margin: 3rem 0;
     }
-
     /* ── VISION ── */
     .vision-headline {
       font-size: clamp(52px, 8vw, 88px);
       margin-bottom: 2rem;
     }
-
-
     /* Page headers - display tier for every tab */
     .page-header {
       margin-bottom: 2.5rem;
@@ -277,15 +248,12 @@
     }
     .page-lede strong { color: var(--ink); font-weight: 500; }
     .page-lede + .page-lede { margin-top: 1.5rem; }
-
-
     /* ── LAB ── */
     .lab-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 1.25rem;
     }
-
     .lab-card {
       background: var(--ground-2);
       border: 0.5px solid var(--chalk);
@@ -300,7 +268,6 @@
       transform: translateY(-3px);
       box-shadow: 0 8px 24px rgba(28, 15, 8, 0.08);
     }
-
     /* Cover: swap the inline SVG for an img tag when real screenshots land */
     .lab-cover {
       aspect-ratio: 16 / 8;
@@ -314,9 +281,7 @@
       height: 100%;
       object-fit: cover;
     }
-
     .lab-body { padding: 1.3rem 1.4rem 1.5rem; }
-
     .lab-tag {
       font-family: 'Space Mono', monospace;
       font-size: 9px;
@@ -327,7 +292,6 @@
       align-items: center;
     }
     .lab-tag .status-dot { margin-right: 7px; top: 0; }
-
     .lab-title {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 26px;
@@ -336,14 +300,12 @@
       color: var(--ink);
       margin-bottom: 7px;
     }
-
     .lab-desc {
       font-size: 14px;
       font-weight: 400;
       color: var(--ash);
       line-height: 1.6;
     }
-
     .status-dot {
       display: inline-block;
       width: 6px;
@@ -355,11 +317,9 @@
       top: -1px;
       flex-shrink: 0;
     }
-
     @media (max-width: 700px) {
       .lab-grid { grid-template-columns: 1fr; }
     }
-
     /* ── THINKING ── */
     .substack-embed {
       border: 0.5px solid var(--chalk);
@@ -367,13 +327,11 @@
       overflow: hidden;
       margin-bottom: 3rem;
     }
-
     .substack-header {
       background: var(--ground-2);
       padding: 1.5rem 2rem;
       border-bottom: 0.5px solid var(--chalk);
     }
-
     .substack-title {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 24px;
@@ -381,22 +339,18 @@
       color: var(--ink);
       margin-bottom: 4px;
     }
-
     .substack-desc {
       font-size: 14px;
       font-weight: 400;
       color: var(--ash);
     }
-
     .substack-signup {
       padding: 1.25rem 1.5rem;
     }
     .substack-signup iframe {
       display: block;
     }
-
     .writing-list { display: flex; flex-direction: column; }
-
     .writing-item {
       background: var(--ground-2);
       border: 0.5px solid var(--chalk);
@@ -415,7 +369,6 @@
       box-shadow: 0 6px 18px rgba(28, 15, 8, 0.06);
     }
     .writing-item:last-child { margin-bottom: 0; }
-
     .wi-title {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 24px;
@@ -440,19 +393,16 @@
       transition: color 0.15s, transform 0.15s;
     }
     .writing-item:hover .wi-arrow { color: var(--ember); transform: translateX(3px); }
-
     @media (max-width: 700px) {
       .writing-item { grid-template-columns: 1fr auto; gap: 1rem; }
       .wi-date { grid-column: 1 / -1; padding-top: 0; margin-bottom: 6px; }
     }
-
     /* ── WORK ── */
     .work-muscles {
       display: flex;
       flex-direction: column;
       gap: 0;
     }
-
     .muscle {
       background: var(--ground-2);
       border: 0.5px solid var(--chalk);
@@ -465,7 +415,6 @@
       align-items: start;
     }
     .muscle:last-child { margin-bottom: 0; }
-
     .muscle-name {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 24px;
@@ -477,14 +426,12 @@
       align-items: center;
     }
     .muscle-name .status-dot { width: 8px; height: 8px; margin-right: 10px; top: 0; flex-shrink: 0; }
-
     .muscle-desc {
       font-size: 14px;
       font-weight: 400;
       color: var(--ash);
       line-height: 1.7;
     }
-
     .email-link {
       font-size: 18px;
       color: var(--ember);
@@ -494,7 +441,6 @@
       transition: border-color 0.15s;
     }
     .email-link:hover { border-color: var(--ember); }
-
     .cta-row {
       display: flex;
       flex-wrap: wrap;
@@ -515,8 +461,6 @@
       transition: border-color 0.15s, color 0.15s;
     }
     .work-cta:hover { color: var(--ember); border-color: var(--ember); }
-
-
     /* ── HERO (Vision default) ── */
     #panel-vision { position: relative; }
     .hero-kite {
@@ -548,16 +492,13 @@
     }
     #panel-vision > .site-intro,
     #panel-vision > .signposts { position: relative; z-index: 1; }
-
     @media (max-width: 900px) {
       .hero-kite { width: 130px; opacity: 0.18; top: 0.5rem; right: 0; }
     }
-
     .site-intro {
       padding-bottom: 2.5rem;
       margin-bottom: 0.5rem;
     }
-
     .site-name {
       font-family: 'Bebas Neue', sans-serif;
       font-size: clamp(44px, 6vw, 68px);
@@ -566,7 +507,6 @@
       color: var(--ink);
       margin-bottom: 1.25rem;
     }
-
     .site-tagline {
       font-size: 18px;
       font-weight: 300;
@@ -574,7 +514,6 @@
       line-height: 1.7;
     }
     .site-tagline strong { color: var(--ink); font-weight: 500; }
-
     /* Signposts - Hello tab wayfinding */
     .signposts {
       display: flex;
@@ -618,7 +557,6 @@
       transition: color 0.15s, transform 0.15s;
     }
     .signpost:hover .signpost-arrow { color: var(--ember); transform: translateX(3px); }
-
     /* Principle groups */
     .principle-group {
       background: var(--ground-2);
@@ -643,7 +581,6 @@
     @media (max-width: 768px) {
       .principle-group { grid-template-columns: 1fr; gap: 0.9rem; }
     }
-
     /* Principles list - What you get */
     .principles {
       list-style: none;
@@ -673,7 +610,6 @@
       color: var(--ink);
       font-weight: 600;
     }
-
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
       nav, .tab-bar { padding: 0 1.25rem; }
@@ -688,8 +624,6 @@
       .muscle { grid-template-columns: 1fr; gap: 0.5rem; }
       .site-name { font-size: clamp(38px, 11vw, 52px); }
     }
-
-
     /* Kite tail wave animation */
     @keyframes tailWave {
       0%   { d: path("M70 118 Q62 132 67 146 Q72 158 64 170"); }
@@ -712,7 +646,6 @@
   </style>
 </head>
 <body>
-
 <!-- ── NAV ── -->
 <nav>
   <a class="nav-logo" href="#" onclick="setTab('vision'); return false;">
@@ -741,7 +674,6 @@
     <a class="nav-hello" href="mailto:benkite@yitelabs.co">Say hello ↗</a>
   </div>
 </nav>
-
 <!-- ── TAB BAR ── -->
 <div class="tab-bar">
   <a class="tab active" data-tab="vision" href="#" onclick="setTab('vision'); return false;">Hello</a>
@@ -749,13 +681,10 @@
   <a class="tab" data-tab="lab" href="#lab" onclick="setTab('lab'); return false;">The Lab</a>
   <a class="tab" data-tab="thinking" href="#thinking" onclick="setTab('thinking'); return false;">Thinking</a>
 </div>
-
 <!-- ── CONTENT ── -->
 <div class="content">
-
   <!-- VISION -->
   <div class="tab-panel active" id="panel-vision">
-
     <svg class="hero-kite" viewBox="0 0 140 190" fill="none" aria-hidden="true">
       <path d="M70 8 L124 68 L70 68 Z" fill="#E8501A"/>
       <path d="M70 8 L16 68 L70 68 Z" fill="#1C0F08"/>
@@ -772,16 +701,11 @@
       <ellipse class="tail-bow-1" cx="64" cy="130" rx="10" ry="5.5" fill="#E8501A" transform="rotate(-22 64 130)"/>
       <ellipse class="tail-bow-2" cx="66" cy="151" rx="10" ry="5.5" fill="#1A7A4A" transform="rotate(18 66 151)"/>
     </svg>
-
     <div class="site-intro">
       <div class="site-name">BEN KITE,<br>MELBOURNE.</div>
       <p class="site-tagline"><strong>Yite Labs is my consulting studio.</strong> I work on strategy, ops and AI transformation, build tools, and write.</p>
-      <div class="spacer-sm"></div>
-      <p class="site-tagline">The bet: movement creates opportunity. So I keep building in public, and let it compound.</p>
     </div>
-
     <div class="signposts">
-
       <a class="signpost" href="#work" onclick="setTab('work'); return false;">
         <div class="signpost-left">
           <div class="signpost-name"><span class="status-dot" style="background:var(--lavender);"></span>Work</div>
@@ -789,7 +713,6 @@
         </div>
         <div class="signpost-arrow">→</div>
       </a>
-
       <a class="signpost" href="#lab" onclick="setTab('lab'); return false;">
         <div class="signpost-left">
           <div class="signpost-name"><span class="status-dot" style="background:var(--ember);"></span>The Lab</div>
@@ -797,7 +720,6 @@
         </div>
         <div class="signpost-arrow">→</div>
       </a>
-
       <a class="signpost" href="#thinking" onclick="setTab('thinking'); return false;">
         <div class="signpost-left">
           <div class="signpost-name"><span class="status-dot" style="background:var(--denim);"></span>Thinking</div>
@@ -805,14 +727,10 @@
         </div>
         <div class="signpost-arrow">→</div>
       </a>
-
     </div>
-
   </div>
-
   <!-- THE LAB -->
   <div class="tab-panel" id="panel-lab">
-
     <svg class="panel-kite" viewBox="0 0 140 190" fill="none" aria-hidden="true">
       <path d="M70 8 L124 68 L70 68 Z" fill="#E8501A"/>
       <path d="M70 8 L16 68 L70 68 Z" fill="#1C0F08"/>
@@ -829,15 +747,12 @@
       <ellipse class="tail-bow-1" cx="64" cy="130" rx="10" ry="5.5" fill="#E8501A" transform="rotate(-22 64 130)"/>
       <ellipse class="tail-bow-2" cx="66" cy="151" rx="10" ry="5.5" fill="#1A7A4A" transform="rotate(18 66 151)"/>
     </svg>
-
     <div class="page-header">
       <div class="label">Experiments + tools</div>
       <div class="page-title">THE LAB.</div>
       <p class="page-lede">Things I've built for fun, learning or helping others. Some are polished, some are rough. <strong>All free to use.</strong></p>
     </div>
-
     <div class="lab-grid">
-
       <a href="https://www.yitelabs.co/ai-glossary" target="_blank" rel="noopener noreferrer" class="lab-card">
         <div class="lab-cover" style="background:#1C0F08;">
           <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
@@ -855,7 +770,6 @@
           <div class="lab-desc">A no-circus guide to the AI terms that matter when you actually have to buy, build or run this stuff.</div>
         </div>
       </a>
-
       <a href="https://ai-fast-start.vercel.app" target="_blank" rel="noopener noreferrer" class="lab-card">
         <div class="lab-cover" style="background:#2D4FA8;">
           <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
@@ -874,7 +788,6 @@
           <div class="lab-desc">Most AI strategies get too big, too fast. A ten-minute diagnostic on where you actually stand, and the first win worth chasing.</div>
         </div>
       </a>
-
       <a href="https://usegroundwork.vercel.app" target="_blank" rel="noopener noreferrer" class="lab-card">
         <div class="lab-cover" style="background:#E8501A;">
           <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
@@ -893,7 +806,6 @@
           <div class="lab-desc">Strategic planning, collapsed to an hour. Prototype the plan, align the room, and walk out ready to ship the next day.</div>
         </div>
       </a>
-
       <a href="https://ptize.vercel.app" target="_blank" rel="noopener noreferrer" class="lab-card">
         <div class="lab-cover" style="background:#1A7A4A;">
           <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
@@ -911,7 +823,6 @@
           <div class="lab-desc">Fast ideas in. Fast decisions out. Score on desirability, feasibility and viability, then walk in with a way forward.</div>
         </div>
       </a>
-
       <a href="https://weave-values.vercel.app" target="_blank" rel="noopener noreferrer" class="lab-card">
         <div class="lab-cover" style="background:#7B5EA7;">
           <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
@@ -928,7 +839,6 @@
           <div class="lab-desc">Most orgs' values are wall art. Weave threads yours through what you build, how you run, and how you treat people.</div>
         </div>
       </a>
-
       <a href="https://thecontinuousorg.vercel.app" target="_blank" rel="noopener noreferrer" class="lab-card">
         <div class="lab-cover" style="background:#C8A830;">
           <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
@@ -945,7 +855,6 @@
           <div class="lab-desc">My take on where the AI-first org model is heading, and how teams can set themselves up to win.</div>
         </div>
       </a>
-
       <a href="https://github.com/benjkite-tech/yite-labs-skills" target="_blank" rel="noopener noreferrer" class="lab-card">
         <div class="lab-cover" style="background:#F3EFE6;">
           <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
@@ -964,14 +873,10 @@
           <div class="lab-desc">A growing library of Claude Skills. My playbooks for performance improvement, transformation, planning, GTM and analysis.</div>
         </div>
       </a>
-
     </div>
-
   </div>
-
   <!-- THINKING -->
   <div class="tab-panel" id="panel-thinking">
-
     <svg class="panel-kite" viewBox="0 0 140 190" fill="none" aria-hidden="true">
       <path d="M70 8 L124 68 L70 68 Z" fill="#E8501A"/>
       <path d="M70 8 L16 68 L70 68 Z" fill="#1C0F08"/>
@@ -988,20 +893,16 @@
       <ellipse class="tail-bow-1" cx="64" cy="130" rx="10" ry="5.5" fill="#E8501A" transform="rotate(-22 64 130)"/>
       <ellipse class="tail-bow-2" cx="66" cy="151" rx="10" ry="5.5" fill="#1A7A4A" transform="rotate(18 66 151)"/>
     </svg>
-
     <div class="page-header">
       <div class="label">Writing + ideas</div>
       <div class="page-title">THINKING.</div>
       <p class="page-lede">I find writing a great way to explore ideas. I've been publishing some of these thoughts since 2018. Re-reading them can sometimes be embarrassing as my thinking evolves, but this time capsule captures the journey and serves as a great reminder to keep an open mind.</p>
     </div>
-
     <!-- Writing list - live from Substack RSS -->
     <div class="writing-list" id="writing-feed">
       <div style="padding: 1.5rem 0; font-size: 13px; color: var(--ash); font-family: 'Space Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase;">Loading latest writing...</div>
     </div>
-
     <div class="spacer-lg"></div>
-
     <!-- Substack embed - at bottom -->
     <div class="substack-embed">
       <div class="substack-header">
@@ -1018,12 +919,9 @@
         </iframe>
       </div>
     </div>
-
   </div>
-
   <!-- WORK -->
   <div class="tab-panel" id="panel-work">
-
     <svg class="panel-kite" viewBox="0 0 140 190" fill="none" aria-hidden="true">
       <path d="M70 8 L124 68 L70 68 Z" fill="#E8501A"/>
       <path d="M70 8 L16 68 L70 68 Z" fill="#1C0F08"/>
@@ -1040,48 +938,36 @@
       <ellipse class="tail-bow-1" cx="64" cy="130" rx="10" ry="5.5" fill="#E8501A" transform="rotate(-22 64 130)"/>
       <ellipse class="tail-bow-2" cx="66" cy="151" rx="10" ry="5.5" fill="#1A7A4A" transform="rotate(18 66 151)"/>
     </svg>
-
     <div class="page-header">
       <div class="label">What I do</div>
       <div class="page-title">STRATEGY,<br>OPS + AI.</div>
       <p class="page-lede"><strong>I specialise in the gap between strategy and execution.</strong> I've worked through fast growth, messy product-market fit challenges, big company change and tough turnarounds. So I've seen what works and what breaks.</p>
       <p class="page-lede">15+ years across start-ups (EatClub and Trendii), big tech (Instacart), consulting (PwC), in-house transformation (Dentsu) and restructuring (Ferrier Hodgson).</p>
     </div>
-
     <div class="spacer-lg"></div>
-
     <div class="label">Four muscles</div>
     <div class="spacer-sm"></div>
-
     <div class="work-muscles">
-
       <div class="muscle">
         <div class="muscle-name"><span class="status-dot" style="background:var(--ember);"></span>Growth ops</div>
         <div class="muscle-desc">GTM strategy, launching new products and markets, lifting funnel conversion.</div>
       </div>
-
       <div class="muscle">
         <div class="muscle-name"><span class="status-dot" style="background:var(--moss);"></span>Internal ops &amp; transformation</div>
         <div class="muscle-desc">Setting up and fixing teams, processes and systems. Building the delivery engine for now and what's next.</div>
       </div>
-
       <div class="muscle">
         <div class="muscle-name"><span class="status-dot" style="background:var(--harvest);"></span>Finance &amp; commercial</div>
         <div class="muscle-desc">Analysing and forecasting performance. Driving unit economics and cost discipline. Turning data into the reporting and insight that drive commercial decisions.</div>
       </div>
-
       <div class="muscle">
         <div class="muscle-name"><span class="status-dot" style="background:var(--denim);"></span>AI strategy &amp; enablement</div>
         <div class="muscle-desc">Setting AI strategy and governance, driving adoption, building new tools and workflows.</div>
       </div>
-
     </div>
-
     <div class="spacer-lg"></div>
-
     <div class="label">My operating principles</div>
     <div class="spacer-md"></div>
-
     <div class="principle-group">
       <div class="pg-name">How I think</div>
       <ul class="principles">
@@ -1090,7 +976,6 @@
         <li><strong>AI-first lens.</strong> It's just the future. Start here: how do processes, teams and products look through this lens? Don't lose the human bit.</li>
       </ul>
     </div>
-
     <div class="principle-group">
       <div class="pg-name">How I work</div>
       <ul class="principles">
@@ -1099,7 +984,6 @@
         <li><strong>Basics before sexy.</strong> Shiny ideas are great, but it's the boring details that often matter in the long-term. Be mindful of the foundations in place.</li>
       </ul>
     </div>
-
     <div class="principle-group">
       <div class="pg-name">How I work with people</div>
       <ul class="principles">
@@ -1108,36 +992,23 @@
         <li><strong>Embrace tension.</strong> It comes with the territory when you're trying to do something new. Find what you agree on, table the differences, and agree how to resolve them.</li>
       </ul>
     </div>
-
     <div class="spacer-lg"></div>
-
     <div class="label">Working together</div>
     <div class="spacer-sm"></div>
-
     <p>Yite Labs is my contracting home. I take on work as projects, contracts and fractional roles.</p>
-
     <div class="spacer-sm"></div>
-
     <p>Got something messy ahead? Growth, change, AI adoption. Happy to take a look. And I'm always up for a chat, even if there's no work in it.</p>
-
     <div class="spacer-sm"></div>
-
     <p><a href="mailto:benkite@yitelabs.co" class="email-link">benkite@yitelabs.co</a></p>
-
     <div class="spacer-lg"></div>
-
     <div class="cta-row">
       <a href="https://www.linkedin.com/in/ben-kite-90001364/" target="_blank" rel="noopener noreferrer" class="work-cta">Full background on LinkedIn ↗</a>
       <a href="https://github.com/benjkite-tech" target="_blank" rel="noopener noreferrer" class="work-cta">Projects and code on GitHub ↗</a>
     </div>
-
   </div>
-
 </div>
-
 <script>
   const VALID_TABS = ['vision', 'work', 'lab', 'thinking'];
-
   function setTab(name, updateHash = true) {
     if (!VALID_TABS.includes(name)) name = 'vision';
     document.querySelectorAll('.tab').forEach(t => {
@@ -1151,7 +1022,6 @@
       history.replaceState(null, '', name === 'vision' ? window.location.pathname : '#' + name);
     }
   }
-
   // Hash routing - shared links land on the right tab
   function initFromHash() {
     const hash = window.location.hash.replace('#', '');
@@ -1159,7 +1029,6 @@
   }
   window.addEventListener('hashchange', initFromHash);
   initFromHash();
-
   // Live writing feed from Substack RSS
   async function loadWritingFeed() {
     const container = document.getElementById('writing-feed');
@@ -1172,9 +1041,7 @@
       if (!res.ok) throw new Error('Feed unavailable');
       const data = await res.json();
       if (data.status !== 'ok' || !data.items || data.items.length === 0) throw new Error('No items');
-
       const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-
       // Update nav pulse with latest activity date
       try {
         const latest = new Date(data.items[0].pubDate);
@@ -1182,7 +1049,6 @@
         const pulseText = document.getElementById('pulse-text');
         if (pulseText) pulseText.textContent = 'Last updated ' + months[latest.getMonth()] + ' ' + latest.getFullYear();
       } catch (e) { /* keep default */ }
-
       container.innerHTML = data.items.map(item => {
         const d = new Date(item.pubDate);
         const date = months[d.getMonth()] + ' ' + d.getFullYear();
@@ -1203,9 +1069,7 @@
   }
   try { loadWritingFeed(); } catch (e) { /* fail silently */ }
 </script>
-
 <!-- Vercel Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
-
 </body>
 </html>
