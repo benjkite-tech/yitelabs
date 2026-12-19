@@ -1,0 +1,30 @@
+/* Ben Kite brand tokens · v1 · Dec 2026
+   The master values. The site and the Claude skill copy these. */
+
+:root {
+  /* Type */
+  --font: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --text: 19px;
+  --leading: 1.6;
+
+  /* Kites: colour only ever lives in a kite */
+  --kite-red: #E8401C;    /* work, and the wordmark kite */
+  --kite-blue: #2E5BD8;   /* thinking and writing */
+  --kite-yellow: #F2B705; /* tinkering */
+  --kite-green: #1F8A55;  /* say hello */
+
+  /* Drawing */
+  --line: 3px;            /* ink line weight */
+  --misregister-x: 2.5px; /* colour offset from its outline */
+  --misregister-y: 2px;
+  --boil: 110ms;          /* time between line redraws */
+
+  /* Default sky: day */
+  --bg: #A9D2EE; --ink: #0D1C29; --soft: #34495A; --rule: #86B6D6; --card: #D4E8F6;
+}
+
+/* The four skies. The site picks one from the time in Melbourne. */
+[data-sky="dawn"]  { --bg: #F4D6BE; --ink: #21160F; --soft: #6B5446; --rule: #E2BFA4; --card: #FBEBDD; }
+[data-sky="day"]   { --bg: #A9D2EE; --ink: #0D1C29; --soft: #34495A; --rule: #86B6D6; --card: #D4E8F6; }
+[data-sky="dusk"]  { --bg: #EFAE86; --ink: #22140C; --soft: #5E3A28; --rule: #D99470; --card: #F7CDB2; }
+[data-sky="night"] { --bg: #1A2136; --ink: #F1EBDD; --soft: #A8B0C6; --rule: #353E5C; --card: #262E47; }
