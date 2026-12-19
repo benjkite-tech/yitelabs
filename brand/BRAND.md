@@ -203,5 +203,5 @@ The full voice is in `VOICE.md`. For display copy:
 
 - **Master copy:** this `brand/` folder.
 - **Claude skill:** `brand/skill/ben-kite-brand/`, rebuilt from this folder and uploaded to Claude. Never edit the skill on its own.
-- **Voice:** `VOICE.md` here. The `ben-writing-style` skill should match it.
+- **Voice:** `VOICE.md` here. The `ben-writing-style` skill is built from it by `build.sh`, so they can't drift apart.
 - **Old brand:** `archive/`, kept for the story.

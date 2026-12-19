@@ -44,6 +44,8 @@ People hold the string. AI is the wind. The wind does the lifting, and people ch
 
 ## Words
 
-- If the `ben-writing-style` skill is available, use it for any prose. Otherwise follow `references/VOICE.md`.
-- Hard rules: Australian English, no em dashes, no corporate language, don't inflate, always show the trade, and end on the strongest line.
+- Prose uses the `ben-writing-style` skill if it's available, otherwise `references/VOICE.md`. They're the same text.
+- Every piece passes four tests: fast to read, simple to understand, clear to interpret, fun to read.
+- The personality is direct and quirky: make the call, and include one specific observation only Ben would have made.
+- Hard rules: Australian English, no em dashes, no banned words or shapes, don't inflate, always show the trade, end on the strongest line.
 - Display copy is plain and short. Name the field once ("Strategy, ops and AI") and never explain the joke.
