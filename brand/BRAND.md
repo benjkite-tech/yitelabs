@@ -16,6 +16,15 @@ This is the idea behind the drawings, not a public tagline. It never needs to be
 
 ---
 
+## What the brand stands for
+
+**Helping businesses work out what's next, then actually do it.** Fixing what's broken, scaling what's working, building what doesn't exist yet, across every stage: turnarounds, start-ups, scale-ups and transformations.
+
+- **AI is the current chapter, not the brand.** Say "right now, that's mostly AI". Never make AI the whole identity.
+- **The personal brand is a more fun, more human version of the resume.** Use the resume lightly, for a few specific highlights with personality, never the whole list.
+
+---
+
 ## The name
 
 - **In words, it's always Ben Kite.** Site title, Substack, LinkedIn, X, email signature, share cards.
@@ -166,9 +175,11 @@ The full voice is in `VOICE.md`. For display copy:
 - No taglines that need decoding.
 
 **Approved lines:**
-- "Strategy, ops and AI"
-- "Helping businesses work out what to do next"
-- "I specialise in the gap between strategy and execution"
+- "Helping businesses work out what's next, then actually do it."
+- "Right now, that's mostly AI."
+- "I fix what's broken, scale what's working and build what doesn't exist yet."
+- "I'm at my best in the messy stages."
+- "Whatever comes next." (banner headline)
 - "Rhymes with kite" (footnote only)
 
 ---
@@ -192,6 +203,7 @@ The full voice is in `VOICE.md`. For display copy:
 
 - No "Yite Labs", anywhere public.
 - No robots, glowing brains or circuit boards. AI is the wind.
+- No AI-only positioning. AI is the current chapter.
 - No cream-paper, Bebas or Space Grotesk look. That was the old brand.
 - No neo-brutalist shadows, sticker piles or gradient washes.
 - No more than one kite colour per piece, apart from the home sky.

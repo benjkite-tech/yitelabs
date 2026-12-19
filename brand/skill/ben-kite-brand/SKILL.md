@@ -11,6 +11,10 @@ The master copy of this brand lives in the `brand/` folder of the `benjkite-tech
 
 People hold the string. AI is the wind. The wind does the lifting, and people choose the direction and own the outcome. Show this. Never write it as a tagline.
 
+## What it stands for
+
+Helping businesses work out what's next, then actually do it, across every stage: turnarounds, start-ups, scale-ups and transformations. AI is the current chapter ("Right now, that's mostly AI"), never the whole brand. The brand is a more fun, more human version of Ben's resume, so use the resume lightly.
+
 ## Name
 
 - In words, it's always **Ben Kite**.
@@ -48,4 +52,4 @@ People hold the string. AI is the wind. The wind does the lifting, and people ch
 - Every piece passes four tests: fast to read, simple to understand, clear to interpret, fun to read.
 - The personality is direct and quirky: make the call, and include one specific observation only Ben would have made.
 - Hard rules: Australian English, no em dashes, no banned words or shapes, don't inflate, always show the trade, end on the strongest line.
-- Display copy is plain and short. Name the field once ("Strategy, ops and AI") and never explain the joke.
+- Display copy is plain and short. Lead with "Helping businesses work out what's next, then actually do it", name AI as the current chapter, and never explain the joke.
