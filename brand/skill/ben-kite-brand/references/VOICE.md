@@ -11,7 +11,7 @@ This is how I write: essays, posts, emails, website copy, captions, all of it. I
 Every piece has to pass all four. If it fails one, fix that before polishing anything else.
 
 **1. Fast to read.** Someone skimming on their phone gets the point in the first two lines.
-- Lead with the point. No warm-up, no "In this post I'll…".
+- Lead with the point. No warm-up, no "In this post I'll…", no dwelling on how something felt before saying what happened.
 - One idea per sentence. Paragraphs of one to three sentences.
 - Cut every word that isn't doing a job. Then cut again.
 
@@ -85,6 +85,7 @@ These are the tells that make writing sound machine-made or corporate.
   - grand endings and big predictions
 - **No borrowed aphorisms.** If a line sounds lifted from someone else's LinkedIn, cut it. If one of mine sounds too neat and screenshot-ready, rough it up.
 - **No humility as armour.** Don't shrink the work with "just a little thing I made". Dry self-deprecation as a closer is fine.
+- **No clout-chasing or LinkedIn slop.** No humble-brags, no engagement bait, no "Agree?".
 - **Don't inflate or invent.** If a claim might not be literally true, cut it or hedge it honestly. Say less rather than oversell.
 - **Emoji:** rare and warm, never smug.
 
