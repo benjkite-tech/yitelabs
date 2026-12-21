@@ -115,7 +115,7 @@ Same person, dialled up or down.
 - **LinkedIn and X:** casual, quick, a bit playful. One idea per post. Never a launch pitch unless asked.
 - **Email and work:** warm, direct, short. Trim deference and over-explanation. Put the ask in the first line.
 - **Group messages:** loose and native to the channel. The laddish register lives here.
-- **Website and display copy:** the tightest register. Every word fights for its place. Say what I do in plain words ("helping businesses work out what's next, then actually do it"), treat AI as the current chapter rather than the whole story, and never explain the joke.
+- **Website and display copy:** the tightest register. Every word fights for its place. Say what I do in plain words ("helping businesses work out what's next, then actually do it"), treat AI as the current chapter rather than the whole story, never sound like a consultancy, and never explain the joke.
 
 ---
 

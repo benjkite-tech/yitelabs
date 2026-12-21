@@ -13,7 +13,11 @@ People hold the string. AI is the wind. The wind does the lifting, and people ch
 
 ## What it stands for
 
-Helping businesses work out what's next, then actually do it, across every stage: turnarounds, start-ups, scale-ups and transformations. AI is the current chapter ("Right now, that's mostly AI"), never the whole brand. The brand is a more fun, more human version of Ben's resume, so use the resume lightly.
+Helping businesses work out what's next, then actually do it. Fast, and without the 80-page deck.
+- **Anti traditional consulting:** speed over polish, building over slides.
+- **Strategy, ops and finance basics, pointed at whatever's new:** right now that's AI, but AI is never the whole brand.
+- **Strong operating principles:** speed, basics before shiny, build to learn, go upstream, cut hard, keep it fun.
+- **Portfolio first:** thinking, tinkering and beliefs. Workplaces can be named but never detailed. LinkedIn carries the CV.
 
 ## Name
 

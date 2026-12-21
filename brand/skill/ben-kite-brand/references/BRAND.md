@@ -18,10 +18,13 @@ This is the idea behind the drawings, not a public tagline. It never needs to be
 
 ## What the brand stands for
 
-**Helping businesses work out what's next, then actually do it.** Fixing what's broken, scaling what's working, building what doesn't exist yet, across every stage: turnarounds, start-ups, scale-ups and transformations.
+**Helping businesses work out what's next, then actually do it. Fast, and without the 80-page deck.**
 
-- **AI is the current chapter, not the brand.** Say "right now, that's mostly AI". Never make AI the whole identity.
-- **The personal brand is a more fun, more human version of the resume.** Use the resume lightly, for a few specific highlights with personality, never the whole list.
+- **Anti traditional consulting.** Speed over polish, building over theorising, real numbers over slides. Never sound like a consultancy.
+- **The basics, at the cutting edge.** Strategy, ops and finance fundamentals, pointed at whatever's new. Right now that's AI. AI is the current chapter, never the whole identity.
+- **Driven by operating principles.** Speed, basics before shiny, build to learn, go upstream, cut hard, keep it fun. The principles do more to describe Ben than any job title.
+- **Learns and delivers with a dose of fun.** Serious work, enjoyed.
+- **The site is a portfolio of thinking, tinkering and beliefs**, grounded in where Ben has been. Workplaces can be named but never detailed. LinkedIn and the resume carry the CV.
 
 ---
 
@@ -175,8 +178,9 @@ The full voice is in `VOICE.md`. For display copy:
 - No taglines that need decoding.
 
 **Approved lines:**
-- "Helping businesses work out what's next, then actually do it."
-- "Right now, that's mostly AI."
+- "I help businesses work out what's next, then actually do it."
+- "Fast, and without the 80-page deck."
+- "Strategy, ops and finance basics, pointed at whatever's new. Right now that's AI."
 - "I fix what's broken, scale what's working and build what doesn't exist yet."
 - "I'm at my best in the messy stages."
 - "Whatever comes next." (banner headline)
