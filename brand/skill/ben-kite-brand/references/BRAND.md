@@ -1,6 +1,6 @@
 # Ben Kite: brand
 
-*Version 1 · December 2026 · Melbourne*
+*Version 2 · December 2026 · Melbourne*
 
 This folder is the master copy of the brand. The website, the Claude skill and every asset are built from what's written here. Change it here first, then rebuild the rest.
 
@@ -18,10 +18,16 @@ This is the idea behind the drawings, not a public tagline. It never needs to be
 
 ## What the brand stands for
 
-**Helping businesses work out what's next, then actually do it.** Fixing what's broken, scaling what's working, building what doesn't exist yet, across every stage: turnarounds, start-ups, scale-ups and transformations.
+**Strategy, ops and AI. I help businesses run day to day, improve operations and evolve to what comes next, quickly.**
 
-- **AI is the current chapter, not the brand.** Say "right now, that's mostly AI". Never make AI the whole identity.
-- **The personal brand is a more fun, more human version of the resume.** Use the resume lightly, for a few specific highlights with personality, never the whole list.
+This is where I think and tinker in public. It keeps me honest and keeps me experimenting.
+
+- **Anti traditional consulting.** Speed over polish, building over theorising, real numbers over slides. Never sound like a consultancy.
+- **The basics, at the cutting edge.** Strategy, ops and finance fundamentals, pointed at whatever's new. Right now that's AI. AI is the current chapter, never the whole identity.
+- **Areas of focus, in this order:** strategy and growth, operations, finance, AI adoption and capability.
+- **Operating principles:** do it now, basics before shiny, keep it fun, fix it upstream, clear north stars, cut ruthlessly, work in the open, embrace tension.
+- **Learns and delivers with a dose of fun.** Serious work, enjoyed.
+- **The site is a portfolio**, not a shopfront. It says plainly that I'm in a full-time role and not taking on work. Workplaces can be named but never detailed. LinkedIn and the resume carry the CV.
 
 ---
 
@@ -29,8 +35,8 @@ This is the idea behind the drawings, not a public tagline. It never needs to be
 
 - **In words, it's always Ben Kite.** Site title, Substack, LinkedIn, X, email signature, share cards.
 - **The mark is the kite over the "i" in Kite.** A small red kite on a short string replaces the dot. The joke explains itself because the word already is "kite".
-- **yite is retired.** It survives as a footnote ("This site used to be called yite (rhymes with kite). Long story.") and as the domain for now. yitelabs.co is an address, not a brand.
-- **"Yite Labs" isn't used anywhere public.** The tools are "made by Ben Kite".
+- **yite is retired.** It survives only in the domain. yitelabs.co is an address, not a brand.
+- **"Yite Labs" appears once,** on the Experience page, as the name I've consulted under. It is history, not a brand. The tools say "made by Ben Kite".
 - **Exception:** if a tool ever becomes a real product with users, it earns its own name then.
 
 ---
@@ -70,7 +76,7 @@ Every text colour passes 4.5:1 contrast on its own background.
 
 | Kite | Hex | Means |
 |---|---|---|
-| Red | `#E8401C` | Work. Also the wordmark kite. |
+| Red | `#E8401C` | Experience. Also the wordmark kite. |
 | Blue | `#2E5BD8` | Thinking and writing |
 | Yellow | `#F2B705` | Tinkering |
 | Green | `#1F8A55` | Saying hello, connection |
@@ -92,6 +98,7 @@ One family, a plain book serif:
 - **Dates:** small caps.
 - **Links:** underlined, with a thin line that thickens on hover.
 - **No display fonts:** no monospace labels, no tracked capitals, no eyebrow text.
+- **Keyboard focus:** a 2px outline in the ink colour, so it shows on every sky.
 
 The plainness is the point. The drawings carry the personality.
 
@@ -103,7 +110,7 @@ The plainness is the point. The drawings carry the personality.
 
 - **The kite** is the work: ideas, tools, essays. It flies when something ships.
 - **Stick figures** are people. They hold the string, point, lean back and high-five. Posture does the talking.
-- **The wind** is AI. It's a few loose lines and only appears when AI is actually doing something. It never has a face and is never a character.
+- **The wind** is AI. You see it in how the kites move. It isn't drawn as lines on the website, never has a face and is never a character.
 - **The tree** is where things get stuck. It's the honest bit.
 
 ### Rules
@@ -122,8 +129,8 @@ The plainness is the point. The drawings carry the personality.
 | Home | One person flying all four kites. Each kite opens a section. |
 | Thinking | The blue kite, high and calm |
 | Tinkering | The yellow kite in strong wind. Wind gusts when you point at a tool. |
-| Work | The red kite climbing, the person leaning back on the string |
-| Say hello | The green kite stuck in a tree, with a second person pointing at it |
+| Experience | The red kite climbing, the person leaning back on the string |
+| Say hello | The green kite stuck in a tree, with a smaller second person beside the first, pointing at it |
 
 ### Tool icons
 
@@ -140,10 +147,23 @@ The same line and the same single spot of colour:
 
 ## Motion
 
-- Things move when something happens. Nothing loops just to look busy, apart from the gentle bob of a kite in the wind.
+- Things move when something happens. Nothing loops just to look busy, apart from the gentle bob of a kite in the wind. Silly mood is the one exception.
 - Changing section flies the kite into its new scene.
 - Your mouse is the wind.
 - With reduced motion turned on, everything sits still.
+
+## Moods
+
+The home page offers three, next to the sky switch:
+
+- **Serious:** everything holds still and the stars go.
+- **Normal:** the default.
+- **Silly:** fireworks (tap the sky for more), looping kites and a backflipping stick figure.
+
+## Small screens
+
+- On phones and short screens the four sections are pill buttons under the words. The kite labels in the sky are for wide screens.
+- The drawing sits below the words and scrolls with them. It never sits on top of text or buttons.
 
 ## Sound
 
@@ -153,7 +173,7 @@ The same line and the same single spot of colour:
   - Home: the full groove
   - Thinking: ambient
   - Tinkering: wide open
-  - Work: the filter climbs
+  - Experience: the filter climbs
   - Say hello: a muffled breakdown
 - Changing section plays a whoosh and a flap.
 - **Future:** real stems from a musician and wind recorded on a Melbourne beach, mixed by the same rules.
@@ -175,12 +195,11 @@ The full voice is in `VOICE.md`. For display copy:
 - No taglines that need decoding.
 
 **Approved lines:**
-- "Helping businesses work out what's next, then actually do it."
-- "Right now, that's mostly AI."
-- "I fix what's broken, scale what's working and build what doesn't exist yet."
-- "I'm at my best in the messy stages."
+- "Strategy, ops and AI. I help businesses run day to day, improve operations and evolve to what comes next, quickly."
+- "This is where I think and tinker in public. It keeps me honest and keeps me experimenting."
+- "I love being where a business is working out what comes next, chaos and change included."
+- "I'm in a full-time role, so I'm not taking on work. But I'm always keen to meet new folks."
 - "Whatever comes next." (banner headline)
-- "Rhymes with kite" (footnote only)
 
 ---
 
@@ -201,7 +220,7 @@ The full voice is in `VOICE.md`. For display copy:
 
 ## Don'ts
 
-- No "Yite Labs", anywhere public.
+- No "Yite Labs" as a live brand. The one mention of past consulting on the Experience page is all.
 - No robots, glowing brains or circuit boards. AI is the wind.
 - No AI-only positioning. AI is the current chapter.
 - No cream-paper, Bebas or Space Grotesk look. That was the old brand.
