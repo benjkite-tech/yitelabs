@@ -36,7 +36,7 @@ This is where I think and tinker in public. It keeps me honest and keeps me expe
 - **In words, it's always Ben Kite.** Site title, Substack, LinkedIn, X, email signature, share cards.
 - **The mark is the kite over the "i" in Kite.** A small red kite on a short string replaces the dot. The joke explains itself because the word already is "kite".
 - **yite is retired.** It survives only in the domain. yitelabs.co is an address, not a brand.
-- **"Yite Labs" appears once,** on the Experience page, as the name I've consulted under. It is history, not a brand. The tools say "made by Ben Kite".
+- **Two levels.** Ben Kite is the public layer: site, writing, tools and socials. Yite Labs is the consulting entity, used only when there is actual consulting: contracts, invoices, the resume and one line on the Experience page. It has no look or site of its own. The tools say "made by Ben Kite".
 - **Exception:** if a tool ever becomes a real product with users, it earns its own name then.
 
 ---
@@ -220,7 +220,7 @@ The full voice is in `VOICE.md`. For display copy:
 
 ## Don'ts
 
-- No "Yite Labs" as a live brand. The one mention of past consulting on the Experience page is all.
+- No "Yite Labs" as a public brand. It is the consulting entity, not the thing people are sold.
 - No robots, glowing brains or circuit boards. AI is the wind.
 - No AI-only positioning. AI is the current chapter.
 - No cream-paper, Bebas or Space Grotesk look. That was the old brand.
