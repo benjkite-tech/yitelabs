@@ -19,7 +19,8 @@ Lead line: "Strategy, ops and AI. I help businesses run day to day, improve oper
 
 - In words, it's always **Ben Kite**.
 - The mark is a small red kite replacing the dot on the "i" of Kite (use a dotless ı with the kite above it). The file is `references/kite-mark.svg`.
-- Two levels. **Ben Kite** is the public layer: site, writing, tools and socials. **Yite Labs** is the consulting entity, used only when there is actual consulting: contracts, invoices, the resume and one line on the site's Experience page. It has no look or site of its own.
+- One brand: **Ben Kite**, including any future consulting. **Yite Labs** is only a name on paperwork: current contracts and invoices, the resume entry and one line on the site's Experience page. It retires when the current work wraps up.
+- A tool with real users, money or a co-founder gets its own new name.
 - Tools say "made by Ben Kite".
 
 ## Look

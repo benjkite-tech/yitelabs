@@ -89,7 +89,7 @@ body.home .kl{display:none}
 <a class="kl" data-for="hello" href="#hello"><i class="dm" style="background:var(--grn)"></i>say hello</a>
 
 <style>
-.top{position:fixed;top:0;left:0;right:0;z-index:3;display:none;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px clamp(20px,8vw,140px);background:color-mix(in srgb,var(--bg) 90%,transparent);font-size:16px}
+.top{position:fixed;top:0;left:0;right:0;z-index:3;display:none;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px clamp(20px,8vw,140px);background:var(--bg);font-size:16px}
 body:not(.home) .top{display:flex}
 .top .home{font-size:26px;text-decoration:none;margin-right:auto}
 .top a[aria-current=page]{text-decoration:none;font-weight:700}
@@ -170,7 +170,7 @@ body:not(.home) .top{display:flex}
   <div class="sec">
     <h2 id="h-work" tabindex="-1">Experience</h2>
     <p>I've worked 15+ years across start-ups, big tech, consulting, restructuring and in-house transformation. I specialise in the gap between strategy and execution. I love being where a business is working out what comes next, chaos and change included.</p>
-    <p>That's taken me through Halaxy, Instacart, Trendii, Dentsu, EatClub, PwC and Ferrier Hodgson. Around those roles, I've consulted under my own brand, Yite Labs.</p>
+    <p>That's taken me through Halaxy, Instacart, Trendii, Dentsu, EatClub, PwC and Ferrier Hodgson. Around those roles, I've consulted as Yite Labs.</p>
 
     <h3>Areas of focus</h3>
     <ol class="mus">
@@ -398,7 +398,7 @@ function frame(ms){
       x=W*p[0]+wind*18*s+Math.sin(T*.9+i*1.7)*8;y=py+Math.cos(T*1.1+i)*7;z=p[2]*s;a=1;
       const lab=labels[q.k];if(lab){const L=Math.round(W*p[0])+'px',Tp=Math.round(py-z-48)+'px';if(lab.style.left!==L)lab.style.left=L;if(lab.style.top!==Tp)lab.style.top=Tp}
     }else if(view===q.k){
-      const alt=sc.alt;x=(wide?W*.86:W*.8)-(1-alt)*W*.05+wind*40*s;y=gy-36*s-alt*(gy-150-36*s)+(rm?0:Math.sin(T*9)*5*s*cur.run);z=38*s*(1-.4*alt);a=1;
+      const alt=sc.alt;x=(wide?W*.86:W*.8)-(1-alt)*W*.05+wind*40*s;y=gy-36*s-alt*(gy-150-36*s)+(rm?0:Math.sin(T*9)*5*s*cur.run);if(!wide&&view!=='hello')y=Math.max(y,H*.45+70);z=38*s*(1-.4*alt);a=1;
       x+=(tx-12*s-x)*cur.tree;y+=(ty+6*s-y)*cur.tree;
     }else{x=q.x+30;y=-120;z=q.s;a=0}
     if(!q.init||calm){q.x=x;q.y=y;q.init=true}
