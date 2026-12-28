@@ -13,7 +13,7 @@ People hold the string. AI is the wind. The wind does the lifting, and people ch
 
 ## What it stands for
 
-Purpose: keep learning, meet good people and stay able to adapt. Lead line: "Strategy, ops and AI. I help businesses run day to day, improve operations and evolve to what comes next, quickly." AI is the current chapter, never the whole brand. benkite.co is the central hub and a portfolio, not a shopfront: Ben is in a full-time role and not taking on work.
+Purpose: keep learning, meet good people and stay able to adapt. Lead line: "Strategy, ops and AI. I help businesses run day to day, improve operations and quickly evolve to whatever comes next." AI is the current chapter, never the whole brand. benkite.co is the central hub and a portfolio, not a shopfront: Ben is in a full-time role and not taking on work.
 
 ## Each channel has a job
 

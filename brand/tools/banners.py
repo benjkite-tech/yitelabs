@@ -34,7 +34,7 @@ def text(x,y,t,sz,ink): return f'<text x="{x}" y="{y}" font-size="{sz}" fill="{i
 
 def linkedin():
     random.seed(4); ink='#0D1C29'; o=''
-    o+=text(470,150,"Strategy, ops",86,ink)+text(470,242,"and AI.",86,ink)+text(470,306,"benkite.co",30,ink)
+    o+=text(470,128,"Strategy, ops",86,ink)+text(470,216,"and AI.",86,ink)+text(472,278,"Working out what's next, then doing it.",32,ink)+text(472,338,"benkite.co",28,ink)
     k,b=kite(1462,112,1.55,28,'#E8401C',ink); o+=k
     o+=ground(1080,1584,370,ink)
     f,h=fig(1270,370,1.25,ink,hand=(38,-86),lean=6); o+=f+curve(h,(1420,250),(round(b[0]),round(b[1])),ink,2.4)

@@ -34,7 +34,7 @@ People come first. Posting starts conversations; it doesn't replace them. My emp
 
 ## What the brand stands for
 
-**Strategy, ops and AI. I help businesses run day to day, improve operations and evolve to what comes next, quickly.**
+**Strategy, ops and AI. I help businesses run day to day, improve operations and quickly evolve to whatever comes next.**
 
 This is where I think and tinker in public. It keeps me honest and keeps me experimenting.
 
@@ -218,7 +218,7 @@ The full voice is in `VOICE.md`. For display copy:
 - No taglines that need decoding.
 
 **Approved lines:**
-- "Strategy, ops and AI. I help businesses run day to day, improve operations and evolve to what comes next, quickly."
+- "Strategy, ops and AI. I help businesses run day to day, improve operations and quickly evolve to whatever comes next."
 - "This is where I think and tinker in public. It keeps me honest and keeps me experimenting."
 - "I love being where a business is working out what comes next, chaos and change included."
 - "I'm based in Melbourne. I'm in a full-time role, so I'm not taking on work, but I'm always keen to meet new folks."
