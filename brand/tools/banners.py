@@ -34,24 +34,24 @@ def text(x,y,t,sz,ink): return f'<text x="{x}" y="{y}" font-size="{sz}" fill="{i
 
 def linkedin():
     random.seed(4); ink='#0D1C29'; o=''
-    o+=text(470,150,"Working on what",86,ink)+text(470,242,"comes next.",86,ink)+text(470,306,"Strategy, ops and AI · benkite.au",30,ink)
+    o+=text(470,150,"Strategy, ops",86,ink)+text(470,242,"and AI.",86,ink)+text(470,306,"benkite.au",30,ink)
     k,b=kite(1462,112,1.55,28,'#E8401C',ink); o+=k
     o+=ground(1080,1584,370,ink)
     f,h=fig(1270,370,1.25,ink,hand=(38,-86),lean=6); o+=f+curve(h,(1420,250),(round(b[0]),round(b[1])),ink,2.4)
     f,_=fig(1180,370,1.05,ink,hand=(30,-112),other=(-26,-60)); o+=f
     f,_=fig(1108,370,.9,ink,hand=(36,-72),other=(-24,-92)); o+=f
-    return 1584,396,'#A9D2EE',o,"Working on what comes next. Three stick figures and a red kite."
+    return 1584,396,'#A9D2EE',o,"Strategy, ops and AI. Three stick figures and a red kite."
 def x():
     random.seed(11); ink='#F1EBDD'; o=''
-    o+=text(80,170,"Learning out loud.",108,ink)+text(84,236,"Tech, business and AI.",40,ink)+text(84,288,"Some thoughts less filtered than others.",40,ink)
+    o+=text(80,140,"Here to have fun, learn",72,ink)+text(80,222,"and meet people.",72,ink)+text(84,290,"Business, tech, sport, family and AI.",34,ink)
     for (fx,s,kx,ky,ks,a) in [(540,.7,640,372,.34,30),(690,.95,850,335,.5,22),(880,.75,975,90,.62,-14),(1060,1.15,1215,128,1.05,24),(1250,.85,1395,300,.55,40),(1385,.7,1410,70,.66,18)]:
         k,b=kite(kx,ky,ks,a,'#2E5BD8',ink,tail=ks>.45,w=3); o+=k
         f,h=fig(fx,462,s,ink,lean=4); o+=f+curve(h,((h[0]+b[0])/2+40,(h[1]+b[1])/2+30),(round(b[0]),round(b[1])),ink)
     o+=ground(470,1500,462,ink)
-    return 1500,500,'#1A2136',o,"Learning out loud. A crowd of stick figures flying blue kites."
+    return 1500,500,'#1A2136',o,"Here to have fun, learn and meet people. A crowd of stick figures flying blue kites."
 def github():
     random.seed(7); ink='#22140C'; o=''
-    o+=text(60,128,"Not an engineer.",76,ink)+text(60,214,"Building anyway.",76,ink)+text(62,272,"Ben Kite · benkite.au",26,ink)
+    o+=text(60,128,"All in the name",76,ink)+text(60,214,"of tinkering.",76,ink)+text(62,272,"Ben Kite · benkite.au",26,ink)
     o+=ground(640,1280,286,ink)
     # builder crouched over a half-made kite
     r=15; o+=P(wob([(742+r*math.cos(i/9*6.283),182+r*math.sin(i/9*6.283)) for i in range(10)],1.5),ink,4)
@@ -62,7 +62,7 @@ def github():
     o+=P(wob([(905,286),(960,268)]),ink,4)+P(wob([(920,268),(958,286)]),ink,4)
     k,b=kite(1180,92,1.1,30,'#F2B705',ink); o+=k
     f,h=fig(1040,286,1.05,ink,lean=6); o+=f+curve(h,(1140,200),(round(b[0]),round(b[1])),ink,2.2)
-    return 1280,320,'#EFAE86',o,"Not an engineer, building anyway. One stick figure builds a yellow kite, another flies one."
+    return 1280,320,'#EFAE86',o,"All in the name of tinkering. One stick figure builds a yellow kite, another flies one."
 
 with sync_playwright() as p:
     br=p.chromium.launch()
