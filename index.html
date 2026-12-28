@@ -1,1075 +1,495 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Yite Labs - Ben Kite · Strategy, Ops + AI Transformation</title>
-  <meta name="description" content="Ben Kite's Melbourne studio for strategy, ops and AI transformation - plus the tools, writing and bets that come out of the work."/>
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-  <!-- Social sharing -->
-  <meta property="og:title" content="Yite Labs - Ben Kite"/>
-  <meta property="og:description" content="Strategy, ops and AI transformation - plus the tools, writing and bets that come out of the work."/>
-  <meta property="og:image" content="https://yitelabs.co/og-image.png"/>
-  <meta property="og:url" content="https://yitelabs.co"/>
-  <meta property="og:type" content="website"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Yite Labs - Ben Kite"/>
-  <meta name="twitter:description" content="Strategy, ops and AI transformation - plus the tools, writing and bets that come out of the work."/>
-  <meta name="twitter:image" content="https://yitelabs.co/og-image.png"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --ink:       #1C0F08;
-      --ground:    #FAF8F3;
-      --ground-2:  #F3EFE6;
-      --chalk:     #E4DDD0;
-      --ash:       #76604F;
-      --ember:     #E8501A;
-      --moss:      #1A7A4A;
-      --denim:     #2D4FA8;
-      --lavender:  #7B5EA7;
-      --harvest:   #C8A830;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      background: var(--ground);
-      color: var(--ink);
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 400;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      display: flex;
-      flex-direction: column;
-    }
-    a:focus-visible, .tab:focus-visible, .signpost:focus-visible, .nav-logo:focus-visible, .nav-hello:focus-visible {
-      outline: 2px solid var(--ember);
-      outline-offset: 3px;
-      border-radius: 2px;
-    }
-    /* Reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      .tail-string, .tail-bow-1, .tail-bow-2, .pulse-dot::after {
-        animation: none !important;
-      }
-      * { transition: none !important; }
-    }
-    /* ── NAV ── */
-    nav {
-      background: var(--ground);
-      border-bottom: 0.5px solid var(--chalk);
-      padding: 0 3rem;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
-    }
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      cursor: pointer;
-      transition: opacity 0.15s;
-    }
-    .nav-logo:hover { opacity: 0.7; }
-    .nav-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 20px;
-      letter-spacing: 0.08em;
-      color: var(--ink);
-      line-height: 1;
-    }
-    .nav-name span { color: var(--ember); }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-    }
-    .pulse {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: 'Space Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ash);
-    }
-    .pulse-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--moss);
-      position: relative;
-    }
-    .pulse-dot::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: var(--moss);
-      animation: pulseRing 2.4s ease-out infinite;
-    }
-    @keyframes pulseRing {
-      0%   { transform: scale(1); opacity: 0.6; }
-      100% { transform: scale(3.2); opacity: 0; }
-    }
-    @media (max-width: 768px) {
-      .pulse { display: none; }
-    }
-    /* ── TABS ── */
-    .tab-bar {
-      background: var(--ground);
-      border-bottom: 0.5px solid var(--chalk);
-      padding: 0 3rem;
-      display: flex;
-      align-items: center;
-      gap: 0;
-      flex-shrink: 0;
-    }
-    .tab {
-      text-decoration: none;
-      font-family: 'Space Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ash);
-      padding: 14px 20px;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      transition: color 0.15s, border-color 0.15s;
-      white-space: nowrap;
-      user-select: none;
-    }
-    .tab:hover { color: var(--ink); }
-    .tab.active { color: var(--ink); }
-    .tab.active[data-tab="vision"]    { border-bottom-color: var(--ink); }
-    .tab.active[data-tab="work"]      { border-bottom-color: var(--lavender); }
-    .tab.active[data-tab="lab"]       { border-bottom-color: var(--ember); }
-    .tab.active[data-tab="thinking"]  { border-bottom-color: var(--denim); }
-    .tab-spacer { flex: 1; }
-    .nav-hello {
-      font-family: 'Space Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ground);
-      background: var(--ink);
-      padding: 8px 16px;
-      border-radius: 3px;
-      text-decoration: none;
-      transition: background 0.15s;
-      flex-shrink: 0;
-    }
-    .nav-hello:hover { background: var(--ember); }
-    /* ── CONTENT ── */
-    .content {
-      flex: 1;
-      overflow-y: auto;
-    }
-    .tab-panel {
-      display: none;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 5rem 3rem 6rem;
-      overflow: visible;
-    }
-    .tab-panel.active { display: block; }
-    /* ── TYPOGRAPHY ── */
-    .display {
-      font-family: 'Bebas Neue', sans-serif;
-      letter-spacing: 0.03em;
-      line-height: 0.88;
-      color: var(--ink);
-    }
-    .label {
-      font-family: 'Space Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ash);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-    }
-    .label::before {
-      content: '';
-      width: 20px;
-      height: 2px;
-      background: var(--ember);
-      display: inline-block;
-    }
-    p {
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--ash);
-      line-height: 1.8;
-    }
-    p strong { color: var(--ink); font-weight: 500; }
-    p em { color: var(--ember); font-style: normal; }
-    .spacer-sm { height: 1.5rem; }
-    .spacer-md { height: 2.5rem; }
-    .spacer-lg { height: 4rem; }
-    hr {
-      border: none;
-      border-top: 0.5px solid var(--chalk);
-      margin: 3rem 0;
-    }
-    /* ── VISION ── */
-    .vision-headline {
-      font-size: clamp(52px, 8vw, 88px);
-      margin-bottom: 2rem;
-    }
-    /* Page headers - display tier for every tab */
-    .page-header {
-      margin-bottom: 2.5rem;
-    }
-    .page-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(40px, 5.5vw, 60px);
-      letter-spacing: 0.03em;
-      line-height: 0.95;
-      color: var(--ink);
-      margin-top: 0.75rem;
-      margin-bottom: 1rem;
-    }
-    .page-lede {
-      font-size: 18px;
-      font-weight: 300;
-      color: var(--ash);
-      line-height: 1.7;
-      max-width: 640px;
-    }
-    .page-lede strong { color: var(--ink); font-weight: 500; }
-    .page-lede + .page-lede { margin-top: 1.5rem; }
-    /* ── LAB ── */
-    .lab-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-    }
-    .lab-card {
-      background: var(--ground-2);
-      border: 0.5px solid var(--chalk);
-      border-radius: 8px;
-      overflow: hidden;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .lab-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(28, 15, 8, 0.08);
-    }
-    /* Cover: swap the inline SVG for an img tag when real screenshots land */
-    .lab-cover {
-      aspect-ratio: 16 / 8;
-      overflow: hidden;
-      border-bottom: 0.5px solid var(--chalk);
-    }
-    .lab-cover svg,
-    .lab-cover img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .lab-body { padding: 1.3rem 1.4rem 1.5rem; }
-    .lab-tag {
-      font-family: 'Space Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 7px;
-      display: flex;
-      align-items: center;
-    }
-    .lab-tag .status-dot { margin-right: 7px; top: 0; }
-    .lab-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 26px;
-      letter-spacing: 0.03em;
-      line-height: 1.05;
-      color: var(--ink);
-      margin-bottom: 7px;
-    }
-    .lab-desc {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--ash);
-      line-height: 1.6;
-    }
-    .status-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      margin-right: 6px;
-      vertical-align: middle;
-      position: relative;
-      top: -1px;
-      flex-shrink: 0;
-    }
-    @media (max-width: 700px) {
-      .lab-grid { grid-template-columns: 1fr; }
-    }
-    /* ── THINKING ── */
-    .substack-embed {
-      border: 0.5px solid var(--chalk);
-      border-radius: 8px;
-      overflow: hidden;
-      margin-bottom: 3rem;
-    }
-    .substack-header {
-      background: var(--ground-2);
-      padding: 1.5rem 2rem;
-      border-bottom: 0.5px solid var(--chalk);
-    }
-    .substack-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 24px;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-    .substack-desc {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--ash);
-    }
-    .substack-signup {
-      padding: 1.25rem 1.5rem;
-    }
-    .substack-signup iframe {
-      display: block;
-    }
-    .writing-list { display: flex; flex-direction: column; }
-    .writing-item {
-      background: var(--ground-2);
-      border: 0.5px solid var(--chalk);
-      border-radius: 8px;
-      padding: 1.4rem 1.6rem;
-      margin-bottom: 0.75rem;
-      display: grid;
-      grid-template-columns: 92px 1fr auto;
-      gap: 1.75rem;
-      align-items: start;
-      text-decoration: none;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .writing-item:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(28, 15, 8, 0.06);
-    }
-    .writing-item:last-child { margin-bottom: 0; }
-    .wi-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 24px;
-      letter-spacing: 0.03em;
-      line-height: 1.1;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-    .wi-sub { font-size: 14px; font-weight: 400; color: var(--ash); line-height: 1.6; }
-    .wi-date {
-      font-family: 'Space Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ash);
-      padding-top: 5px;
-    }
-    .wi-arrow {
-      font-size: 15px;
-      color: var(--ash);
-      padding-top: 3px;
-      transition: color 0.15s, transform 0.15s;
-    }
-    .writing-item:hover .wi-arrow { color: var(--ember); transform: translateX(3px); }
-    @media (max-width: 700px) {
-      .writing-item { grid-template-columns: 1fr auto; gap: 1rem; }
-      .wi-date { grid-column: 1 / -1; padding-top: 0; margin-bottom: 6px; }
-    }
-    /* ── WORK ── */
-    .work-muscles {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .muscle {
-      background: var(--ground-2);
-      border: 0.5px solid var(--chalk);
-      border-radius: 8px;
-      padding: 1.5rem 1.6rem;
-      margin-bottom: 0.75rem;
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 2rem;
-      align-items: start;
-    }
-    .muscle:last-child { margin-bottom: 0; }
-    .muscle-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 24px;
-      letter-spacing: 0.03em;
-      line-height: 1.1;
-      color: var(--ink);
-      padding-top: 1px;
-      display: flex;
-      align-items: center;
-    }
-    .muscle-name .status-dot { width: 8px; height: 8px; margin-right: 10px; top: 0; flex-shrink: 0; }
-    .muscle-desc {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--ash);
-      line-height: 1.7;
-    }
-    .email-link {
-      font-size: 18px;
-      color: var(--ember);
-      text-decoration: none;
-      border-bottom: 1px solid var(--chalk);
-      padding-bottom: 2px;
-      transition: border-color 0.15s;
-    }
-    .email-link:hover { border-color: var(--ember); }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem 2.5rem;
-    }
-    .work-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'Space Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--chalk);
-      padding-bottom: 2px;
-      transition: border-color 0.15s, color 0.15s;
-    }
-    .work-cta:hover { color: var(--ember); border-color: var(--ember); }
-    /* ── HERO (Vision default) ── */
-    #panel-vision { position: relative; }
-    .hero-kite {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      width: 200px;
-      height: auto;
-      opacity: 0.28;
-      pointer-events: none;
-      z-index: 0;
-    }
-    /* Smaller mark on inner pages */
-    .panel-kite {
-      position: absolute;
-      top: 5.5rem;
-      right: 1rem;
-      width: 88px;
-      height: auto;
-      opacity: 0.16;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .tab-panel { position: relative; }
-    .tab-panel > * { position: relative; z-index: 1; }
-    .tab-panel > .hero-kite, .tab-panel > .panel-kite { z-index: 0; }
-    @media (max-width: 900px) {
-      .panel-kite { display: none; }
-    }
-    #panel-vision > .site-intro,
-    #panel-vision > .signposts { position: relative; z-index: 1; }
-    @media (max-width: 900px) {
-      .hero-kite { width: 130px; opacity: 0.18; top: 0.5rem; right: 0; }
-    }
-    .site-intro {
-      padding-bottom: 2.5rem;
-      margin-bottom: 0.5rem;
-    }
-    .site-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(44px, 6vw, 68px);
-      letter-spacing: 0.03em;
-      line-height: 0.9;
-      color: var(--ink);
-      margin-bottom: 1.25rem;
-    }
-    .site-tagline {
-      font-size: 18px;
-      font-weight: 300;
-      color: var(--ash);
-      line-height: 1.7;
-    }
-    .site-tagline strong { color: var(--ink); font-weight: 500; }
-    /* Signposts - Hello tab wayfinding */
-    .signposts {
-      display: flex;
-      flex-direction: column;
-      border-top: 0.5px solid var(--chalk);
-    }
-    .signpost {
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      padding: 1.6rem 0;
-      border-bottom: 0.5px solid var(--chalk);
-      cursor: pointer;
-      transition: opacity 0.15s;
-    }
-    .signpost:last-child { border-bottom: none; }
-    .signpost:hover { opacity: 0.65; }
-    .signpost-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 30px;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-      line-height: 1;
-      margin-bottom: 7px;
-      display: flex;
-      align-items: center;
-    }
-    .signpost-name .status-dot { width: 8px; height: 8px; margin-right: 11px; top: 0; }
-    .signpost-desc {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--ash);
-      line-height: 1.6;
-    }
-    .signpost-arrow {
-      font-size: 16px;
-      color: var(--ash);
-      flex-shrink: 0;
-      transition: color 0.15s, transform 0.15s;
-    }
-    .signpost:hover .signpost-arrow { color: var(--ember); transform: translateX(3px); }
-    /* Principle groups */
-    .principle-group {
-      background: var(--ground-2);
-      border: 0.5px solid var(--chalk);
-      border-radius: 8px;
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 2rem;
-      padding: 1.75rem 1.6rem;
-      margin-bottom: 0.75rem;
-      align-items: start;
-    }
-    .principle-group:last-of-type { margin-bottom: 0; }
-    .pg-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 24px;
-      letter-spacing: 0.03em;
-      line-height: 1.1;
-      color: var(--ink);
-      padding-top: 1px;
-    }
-    @media (max-width: 768px) {
-      .principle-group { grid-template-columns: 1fr; gap: 0.9rem; }
-    }
-    /* Principles list - What you get */
-    .principles {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .principles li {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--ash);
-      line-height: 1.6;
-      padding-left: 18px;
-      position: relative;
-    }
-    .principles li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 9px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--ember);
-    }
-    .principles li strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      nav, .tab-bar { padding: 0 1.25rem; }
-      .tab-bar {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-      }
-      .tab-bar::-webkit-scrollbar { display: none; }
-      .tab { padding: 14px 12px; font-size: 9px; }
-      .tab-panel { padding: 3rem 1.25rem 4rem; }
-      .muscle { grid-template-columns: 1fr; gap: 0.5rem; }
-      .site-name { font-size: clamp(38px, 11vw, 52px); }
-    }
-    /* Kite tail wave animation */
-    @keyframes tailWave {
-      0%   { d: path("M70 118 Q62 132 67 146 Q72 158 64 170"); }
-      25%  { d: path("M70 118 Q75 132 70 146 Q65 158 72 170"); }
-      50%  { d: path("M70 118 Q62 132 67 146 Q72 158 64 170"); }
-      75%  { d: path("M70 118 Q58 130 65 146 Q73 160 61 170"); }
-      100% { d: path("M70 118 Q62 132 67 146 Q72 158 64 170"); }
-    }
-    @keyframes bow1Wave {
-      0%, 100% { transform: rotate(-22deg) translate(0, 0); }
-      50%       { transform: rotate(-10deg) translate(2px, 2px); }
-    }
-    @keyframes bow2Wave {
-      0%, 100% { transform: rotate(18deg) translate(0, 0); }
-      50%       { transform: rotate(28deg) translate(-2px, 2px); }
-    }
-    .tail-string { animation: tailWave 2.5s ease-in-out infinite; }
-    .tail-bow-1  { animation: bow1Wave 2.5s ease-in-out infinite; }
-    .tail-bow-2  { animation: bow2Wave 2.5s ease-in-out infinite 0.3s; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben Kite</title>
+<meta name="claude:search" content="Ben Kite's personal site: thinking, tinkering, about me and Kite Works, drawn as four hand-drawn kites in a Melbourne sky.">
+<meta name="description" content="Strategy, ops and AI. I help businesses run day to day, improve operations and evolve to what comes next, quickly.">
+<link rel="canonical" href="https://benkite.co/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:title" content="Ben Kite">
+<meta property="og:description" content="Strategy, ops and AI. I help businesses run day to day, improve operations and evolve to what comes next, quickly.">
+<meta property="og:image" content="https://benkite.co/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://benkite.co/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--card:#D4E8F6;--bg:#A9D2EE;--ink:#0D1C29;--soft:#34495A;--line:#86B6D6;--red:#E8401C;--blue:#2E5BD8;--yel:#F2B705;--grn:#1F8A55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;overflow-x:clip;transition:background .8s,color .8s}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+button[aria-pressed=true]{text-decoration:none;font-weight:700}
+.dm{display:inline-block;width:.5em;height:.5em;transform:rotate(45deg);margin-right:.45em;vertical-align:.08em}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
+.view{display:none;position:relative;z-index:1}
+.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-<!-- ── NAV ── -->
-<nav>
-  <a class="nav-logo" href="#" onclick="setTab('vision'); return false;">
-    <svg width="24" height="30" viewBox="0 0 140 190" fill="none">
-      <path d="M70 8 L124 68 L70 68 Z" fill="#E8501A"/>
-      <path d="M70 8 L16 68 L70 68 Z" fill="#1C0F08"/>
-      <path d="M70 68 L124 68 L70 118 Z" fill="#FAF8F3"/>
-      <path d="M70 68 L16 68 L70 118 Z" fill="#C8A830"/>
-      <line x1="16" y1="68" x2="124" y2="68" stroke="white" stroke-width="4" opacity="0.4"/>
-      <line x1="70" y1="8" x2="70" y2="118" stroke="white" stroke-width="4" opacity="0.4"/>
-      <circle cx="50" cy="56" r="11" fill="white" opacity="0.95"/>
-      <circle cx="53" cy="59" r="7" fill="#1C0F08"/>
-      <circle cx="56" cy="55" r="2.8" fill="white"/>
-      <circle cx="90" cy="56" r="11" fill="white" opacity="0.95"/>
-      <circle cx="93" cy="59" r="7" fill="#1C0F08"/>
-      <circle cx="96" cy="55" r="2.8" fill="white"/>
-      <path d="M54 82 Q70 94 86 82" stroke="#1C0F08" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"/>
-      <path class="tail-string" d="M70 118 Q62 132 67 146 Q72 158 64 170" stroke="#1C0F08" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <ellipse class="tail-bow-1" cx="64" cy="130" rx="10" ry="5.5" fill="#E8501A" transform="rotate(-22 64 130)"/>
-      <ellipse class="tail-bow-2" cx="66" cy="151" rx="10" ry="5.5" fill="#1A7A4A" transform="rotate(18 66 151)"/>
-    </svg>
-    <div class="nav-name">YITE <span>LABS</span></div>
-  </a>
-  <div class="nav-right">
-    <span class="pulse" id="pulse"><span class="pulse-dot"></span><span id="pulse-text">Active</span></span>
-    <a class="nav-hello" href="mailto:benkite@yitelabs.co">Say hello ↗</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence id="rt" type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
+
+<style>
+#home .intro{width:min(560px,46vw);margin-left:clamp(20px,8vw,140px);padding-top:9vh}
+.wm{white-space:nowrap;font-size:clamp(64px,8.6vw,128px);font-weight:400;line-height:.9;letter-spacing:-.02em;margin:0 0 .12em}
+.wm .i{position:relative;display:inline-block;color:transparent}
+.wm .i::before{content:'ı';position:absolute;left:0;color:var(--ink)}
+.wm svg{color:var(--ink);position:absolute;left:50%;top:-.06em;width:.26em;height:.42em;transform:translateX(-50%);overflow:visible}
+.bob{animation:bob 4s ease-in-out infinite;transform-origin:50% 90%;transform-box:fill-box}
+@keyframes bob{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) translateY(-2px)}}
+.lede{font-size:clamp(30px,3.4vw,46px);line-height:1.12;margin:0 0 .5em}
+.lede2{font-size:clamp(22px,2vw,26px);line-height:1.45;margin:.2em 0 .4em}
+.lede3{font-size:19px;line-height:1.5;margin:0 0 1em;color:var(--soft)}
+.small{font-size:15px;color:var(--soft);margin:0 0 .6em}
+.ctl{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:16px;align-items:center;margin:0 0 .4em}
+.ctl span{color:var(--soft)}
+
+.kl{position:fixed;z-index:2;transform:translate(-50%,0);font-size:17px;line-height:1.3;white-space:nowrap;padding:6px 13px;display:none;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:22px}
+.kl:hover{text-decoration:underline;border-color:var(--ink)}
+body.home .kl{display:block}
+.lede2,.lede3,#clock{text-wrap:balance}
+.picks{display:none}
+.else{font-size:17px;margin:0 0 1em;color:var(--soft)}
+.else a{display:inline-block;padding:4px 2px;color:var(--ink)}
+@media(max-width:860px){.picks{margin-bottom:.4em}.else{font-size:16px;margin:0 0 .3em}#clock{margin:.3em 0}}
+#home .intro>*{background:var(--bg);box-shadow:0 0 0 18px var(--bg)}
+body.serious .bob{animation:none}
+body.silly.home{cursor:crosshair}
+.corner{position:fixed;left:clamp(20px,8vw,140px);bottom:18px;max-width:min(440px,36vw)}
+@media(max-height:620px){.corner{position:static;max-width:none}}
+@media(max-width:860px){.corner{position:static;max-width:none}#home .intro{width:auto;margin:0 18px;padding-top:40px}.wm{font-size:clamp(52px,16vw,72px)}.lede{font-size:26px}.lede2{font-size:18px}.lede3{font-size:16px}.kl{font-size:15px}}
+@media(max-width:860px),(max-height:520px){
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:8px;margin:.2em 0 1em}
+.picks a{display:flex;align-items:center;min-height:44px;padding:0 16px;font-size:16px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:22px}
+body.home .kl{display:none}
+#home .intro{padding-bottom:12px}
+}
+.play summary{display:none}
+@media(max-width:860px){.play summary{display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:3px}.play summary::-webkit-details-marker{display:none}.play summary::after{content:"+";font-size:20px}.play[open] summary::after{content:"\2212"}#clock{display:none}.picks{margin:.1em 0 .4em}#home .intro{padding-top:28px}}
+</style>
+<section class="view" id="home" aria-label="Home">
+  <div class="intro">
+    <h1 class="wm" aria-label="Ben Kite">Ben K<span class="i">i<svg aria-hidden="true" viewBox="0 0 40 70"><g class="bob"><path d="M20 3 L36 21 L20 41 L4 21 Z" fill="#E8401C" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 41 C 15 50, 25 55, 18 68" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g></svg></span>te</h1>
+    <p class="lede2">Strategy, ops and AI. I help businesses run day to day, improve operations and evolve to what comes next, quickly.</p>
+    <p class="lede3">This is where I think and tinker in public. It keeps me honest and keeps me experimenting.</p>
+    <nav class="picks" aria-label="Sections"><a href="#thinking"><i class="dm" style="background:var(--blue)"></i>thinking</a><a href="#tinkering"><i class="dm" style="background:var(--yel)"></i>tinkering</a><a href="#about"><i class="dm" style="background:var(--red)"></i>about me</a><a href="#kiteworks"><i class="dm" style="background:var(--red);transform:none"></i>Kite Works</a></nav>
+    <p class="else">Find me on <a href="https://x.com/bjkite1">X</a>, <a href="https://www.linkedin.com/in/ben-kite-bizops">LinkedIn</a> and <a href="https://github.com/benjkite-tech">GitHub</a>.</p>
+    <details class="corner play" open><summary>Play with the sky</summary>
+      <p class="small" id="clock">The sky here is roughly the one outside my window in Melbourne.</p>
+      <div class="ctl" role="group" aria-label="Sky"><span>Sky</span><button type="button" data-sky="dawn">dawn</button><button type="button" data-sky="day">day</button><button type="button" data-sky="dusk">dusk</button><button type="button" data-sky="night">night</button></div>
+      <div class="ctl" role="group" aria-label="Mood"><span>Mood</span><button type="button" data-mood="serious" aria-pressed="false">serious</button><button type="button" data-mood="normal" aria-pressed="true">normal</button><button type="button" data-mood="silly" aria-pressed="false">silly</button><span id="hint" aria-live="polite"></span></div>
+      <div class="ctl"><span>Sound</span><button type="button" class="snd" aria-pressed="false">off</button></div>
+    </details>
   </div>
+</section>
+<a class="kl" data-for="thinking" href="#thinking"><i class="dm" style="background:var(--blue)"></i>thinking</a>
+<a class="kl" data-for="tinkering" href="#tinkering"><i class="dm" style="background:var(--yel)"></i>tinkering</a>
+<a class="kl" data-for="about" href="#about"><i class="dm" style="background:var(--red)"></i>about me</a>
+<a class="kl" data-for="kiteworks" href="#kiteworks"><i class="dm" style="background:var(--red);transform:none"></i>Kite Works</a>
+
+<style>
+.top{position:fixed;top:0;left:0;right:0;z-index:3;display:none;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px clamp(20px,8vw,140px);background:var(--bg);font-size:16px}
+body:not(.home) .top{display:flex}
+.top .home{font-size:26px;text-decoration:none;margin-right:auto}
+.top a[aria-current=page]{text-decoration:none;font-weight:700}
+.sec{width:min(560px,46vw);margin-left:clamp(20px,8vw,140px);padding:120px 0 90px}
+.sec h2:focus{outline:none}
+.sec h2{font:inherit;font-size:clamp(40px,4.6vw,60px);line-height:1;font-weight:400;margin:0 0 .4em}
+.sec p,.sec ul{margin:0 0 1em}
+.sec h3{font:inherit;font-weight:700;margin:1.8em 0 .5em}
+.rules p{margin:0 0 .8em}
+.mus{list-style:none;padding:0!important}.mus li{margin:.55em 0}
+.sec ul,.sec ol{padding-left:1.1em}.sec ol.mus{list-style:decimal;padding-left:1.2em!important;margin:0 0 1em}.sec li{margin:.35em 0}
+.list{list-style:none;padding:0!important}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:1.2em}
+.tc{display:grid;gap:2px;text-decoration:none;background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:10px 14px 14px;transition:transform .2s;min-height:44px}
+.tc:hover,.tc:focus-visible{transform:rotate(-1.2deg) translateY(-3px)}
+.tc:nth-child(even):hover,.tc:nth-child(even):focus-visible{transform:rotate(1.2deg) translateY(-3px)}
+.tc b{font-size:20px;line-height:1.2;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.tc span{font-size:15px;line-height:1.4;color:var(--soft)}
+.tc .d{align-self:end;margin-top:6px;font-size:16px}
+.ic{width:100%;height:96px;filter:url(#rough);overflow:visible}
+.ic g{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tc:last-child:nth-child(odd){grid-column:1/-1}
+.tc:last-child:nth-child(odd) .ic{height:80px}
+@media(max-width:420px){.shelf{grid-template-columns:minmax(0,1fr)}}
+.d{font-variant:small-caps;letter-spacing:.04em;color:var(--soft);font-size:17px;margin-right:.6em;text-transform:lowercase}
+.me{display:block;width:180px;height:180px;object-fit:cover;border:1.5px solid var(--ink);border-radius:50%;margin:0 0 1em}
+@media(pointer:coarse){.top{row-gap:0;padding-top:2px;padding-bottom:2px}.top a,.top button{display:inline-flex;align-items:center;min-height:44px}.sec a:not(.tc),.else a{padding-top:12px;padding-bottom:12px}.sec li{margin:.7em 0}}
+@media(max-width:860px){.top{padding:8px 18px}.sec{width:auto;margin:0 18px;padding:110px 0 300px}.sec>*{background:var(--bg);box-shadow:0 0 0 18px var(--bg)}}
+</style>
+<nav class="top" aria-label="Sections">
+  <a class="home" href="#home" aria-label="Ben Kite, home">Ben Kite</a>
+  <a href="#thinking"><i class="dm" style="background:var(--blue)"></i>thinking</a>
+  <a href="#tinkering"><i class="dm" style="background:var(--yel)"></i>tinkering</a>
+  <a href="#about"><i class="dm" style="background:var(--red)"></i>about me</a>
+  <a href="#kiteworks"><i class="dm" style="background:var(--red);transform:none"></i>Kite Works</a>
+  <button type="button" class="snd" aria-pressed="false" aria-label="Sound">sound off</button>
 </nav>
-<!-- ── TAB BAR ── -->
-<div class="tab-bar">
-  <a class="tab active" data-tab="vision" href="#" onclick="setTab('vision'); return false;">Hello</a>
-  <a class="tab" data-tab="work" href="#work" onclick="setTab('work'); return false;">Work</a>
-  <a class="tab" data-tab="lab" href="#lab" onclick="setTab('lab'); return false;">The Lab</a>
-  <a class="tab" data-tab="thinking" href="#thinking" onclick="setTab('thinking'); return false;">Thinking</a>
-</div>
-<!-- ── CONTENT ── -->
-<div class="content">
-  <!-- VISION -->
-  <div class="tab-panel active" id="panel-vision">
-    <svg class="hero-kite" viewBox="0 0 140 190" fill="none" aria-hidden="true">
-      <path d="M70 8 L124 68 L70 68 Z" fill="#E8501A"/>
-      <path d="M70 8 L16 68 L70 68 Z" fill="#1C0F08"/>
-      <path d="M70 68 L124 68 L70 118 Z" fill="#FAF8F3"/>
-      <path d="M70 68 L16 68 L70 118 Z" fill="#C8A830"/>
-      <line x1="16" y1="68" x2="124" y2="68" stroke="#FAF8F3" stroke-width="4" opacity="0.5"/>
-      <line x1="70" y1="8" x2="70" y2="118" stroke="#FAF8F3" stroke-width="4" opacity="0.5"/>
-      <circle cx="50" cy="56" r="11" fill="#FAF8F3"/>
-      <circle cx="52" cy="58" r="7" fill="#1C0F08"/>
-      <circle cx="90" cy="56" r="11" fill="#FAF8F3"/>
-      <circle cx="92" cy="58" r="7" fill="#1C0F08"/>
-      <path d="M54 82 Q70 95 86 82" stroke="#1C0F08" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-      <path class="tail-string" d="M70 118 Q62 132 67 146 Q72 158 64 170" stroke="#1C0F08" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <ellipse class="tail-bow-1" cx="64" cy="130" rx="10" ry="5.5" fill="#E8501A" transform="rotate(-22 64 130)"/>
-      <ellipse class="tail-bow-2" cx="66" cy="151" rx="10" ry="5.5" fill="#1A7A4A" transform="rotate(18 66 151)"/>
-    </svg>
-    <div class="site-intro">
-      <div class="site-name">BEN KITE,<br>MELBOURNE.</div>
-      <p class="site-tagline"><strong>Yite Labs is my consulting studio.</strong> I work on strategy, ops and AI transformation, build tools, and write.</p>
-    </div>
-    <div class="signposts">
-      <a class="signpost" href="#work" onclick="setTab('work'); return false;">
-        <div class="signpost-left">
-          <div class="signpost-name"><span class="status-dot" style="background:var(--lavender);"></span>Work</div>
-          <div class="signpost-desc">What I do for clients, and how I operate.</div>
-        </div>
-        <div class="signpost-arrow">→</div>
-      </a>
-      <a class="signpost" href="#lab" onclick="setTab('lab'); return false;">
-        <div class="signpost-left">
-          <div class="signpost-name"><span class="status-dot" style="background:var(--ember);"></span>The Lab</div>
-          <div class="signpost-desc">Tools and experiments, live and free to use.</div>
-        </div>
-        <div class="signpost-arrow">→</div>
-      </a>
-      <a class="signpost" href="#thinking" onclick="setTab('thinking'); return false;">
-        <div class="signpost-left">
-          <div class="signpost-name"><span class="status-dot" style="background:var(--denim);"></span>Thinking</div>
-          <div class="signpost-desc">Writing and ideas, published since 2018.</div>
-        </div>
-        <div class="signpost-arrow">→</div>
-      </a>
+
+<section class="view" id="thinking" aria-labelledby="h-thinking">
+  <div class="sec">
+    <h2 id="h-thinking" tabindex="-1">Thinking</h2>
+    <p>I've been writing ad hoc since 2018. You can see it all on <a href="https://benkite.substack.com/">Substack</a> or pick from below.</p>
+    <p>Writing helps me reflect and learn. Some of these pieces make me wince, but I guess that's the time capsule working!</p>
+    <p><b>New here? Start with these three.</b></p>
+    <ul class="list">
+      <li><span class="d">Jul 2023</span><a href="https://benkite.substack.com/p/why-is-ops-everywhere-c4832db8daab">Why is Ops everywhere?</a></li>
+      <li><span class="d">Jul 2026</span><a href="https://benkite.substack.com/p/ais-gateway-drug-is-a-markdown-file">The easiest AI win is a Markdown file</a></li>
+      <li><span class="d">Jul 2026</span><a href="https://benkite.substack.com/p/your-job-might-survive-ai-your-employer">Your job might survive AI. Your employer might not.</a></li>
+    </ul>
+    <p><b>Everything, newest first</b></p>
+    <ul class="list" id="posts" data-latest="2026-08-19">
+      <li><span class="d">Aug 2026</span><a href="https://benkite.substack.com/p/anyone-can-build-something-now-let">Anyone can build something now. Let them cook!</a></li>
+      <li><span class="d">Jul 2026</span><a href="https://benkite.substack.com/p/your-job-might-survive-ai-your-employer">Your job might survive AI. Your employer might not.</a></li>
+      <li><span class="d">Jul 2026</span><a href="https://benkite.substack.com/p/ais-gateway-drug-is-a-markdown-file">The easiest AI win is a Markdown file</a></li>
+      <li><span class="d">Jun 2026</span><a href="https://benkite.substack.com/p/ai-is-not-the-goal-get-on-the-field">AI is not the goal: get on the field, then change the game</a></li>
+      <li><span class="d">Jun 2026</span><a href="https://benkite.substack.com/p/the-ai-handover-ladder">The AI Handover Ladder</a></li>
+      <li><span class="d">Oct 2025</span><a href="https://benkite.substack.com/p/ai-killed-the-digital-star-d785aa9f7af0">AI Killed the Digital Star</a></li>
+      <li><span class="d">Jul 2023</span><a href="https://benkite.substack.com/p/why-is-ops-everywhere-c4832db8daab">Why is Ops everywhere?</a></li>
+      <li><span class="d">Mar 2021</span><a href="https://benkite.substack.com/p/how-to-build-a-continuous-improvement-system-in-any-biz-f3f6fb0da7b7">How to build a Continuous Improvement System in any biz</a></li>
+      <li><span class="d">Nov 2018</span><a href="https://benkite.substack.com/p/strategy-and-operations-the-peanut-butter-and-jelly-of-bizness-60da8455b0f4">Strategy and operations: the peanut butter and jelly of bizness</a></li>
+      <li><span class="d">Oct 2018</span><a href="https://benkite.substack.com/p/10-years-of-travel-gadgets-and-changing-behaviours-e8259c6f80c5">10 years of travel, gadgets and changing behaviours</a></li>
+      <li><span class="d">Sep 2018</span><a href="https://benkite.substack.com/p/orca-whales-and-business-life-spans-2371ed4379a8">Orca whales and business life spans</a></li>
+      <li><span class="d">Jul 2018</span><a href="https://benkite.substack.com/p/transformation-lessons-from-glamping-5ad2ffa42bdc">Transformation lessons from glamping…</a></li>
+    </ul>
+    <p><a href="https://benkite.substack.com/subscribe">Get new ones by email on Substack</a></p>
+  </div>
+</section>
+
+<section class="view" id="tinkering" aria-labelledby="h-tinkering">
+  <div class="sec">
+    <h2 id="h-tinkering" tabindex="-1">Tinkering</h2>
+    <p>Random product experiments and assets. They're free to use. Some work better than others. All in the name of tinkering.</p>
+    <div class="shelf">
+      <a class="tc tool" href="https://usegroundwork.vercel.app"><svg class="ic" viewBox="0 0 120 90" aria-hidden="true"><g><path d="M8 74 C 40 72, 80 76, 112 73"/><path d="M14 74 C 34 62, 52 44, 70 40 C 86 37, 98 54, 108 74"/><path d="M26 70 C 40 66, 50 56, 70 40" stroke-dasharray="3 6"/><path d="M70 40 L70 14"/><path d="M70 14 L92 20 L70 27 Z" fill="#1F8A55" stroke="none" transform="translate(2.5 2)"/><path d="M70 14 L92 20 L70 27 Z"/></g></svg><b>Groundwork</b><span>Strategic planning in an hour. Rough out the plan, get the room on board, start tomorrow.</span><span class="d">May 2026</span></a>
+      <a class="tc tool" href="https://ptize.vercel.app"><svg class="ic" viewBox="0 0 120 90" aria-hidden="true"><g><circle cx="60" cy="47" r="8" fill="#F2B705" stroke="none" transform="translate(2.5 2)"/><circle cx="47" cy="38" r="20"/><circle cx="73" cy="38" r="20"/><circle cx="60" cy="60" r="20"/></g></svg><b>Ptize</b><span>Ideas in, decisions out. Score each one on whether people want it, whether you can build it and whether it pays. Ptize ranks them.</span><span class="d">Jun 2026</span></a>
+      <a class="tc tool" href="https://weave-values.vercel.app"><svg class="ic" viewBox="0 0 120 90" aria-hidden="true"><g><path d="M14 30 C 30 22, 46 38, 60 30 S 90 22, 106 30"/><path d="M14 46 C 30 38, 46 54, 60 46 S 90 38, 106 46" stroke="#2E5BD8" stroke-width="5"/><path d="M14 62 C 30 54, 46 70, 60 62 S 90 54, 106 62"/><path d="M40 18 C 36 36, 44 54, 40 76 M80 18 C 76 36, 84 54, 80 76"/></g></svg><b>Weave</b><span>Most companies' values are wall art. Weave threads yours into how the team actually works.</span><span class="d">Jun 2026</span></a>
+      <a class="tc tool" href="/ai-glossary"><svg class="ic" viewBox="0 0 120 90" aria-hidden="true"><g><path d="M60 24 C 46 18, 30 18, 18 22 L18 70 C 30 66, 46 66, 60 72 Z M60 24 C 74 18, 90 18, 102 22 L102 70 C 90 66, 74 66, 60 72"/><path d="M28 34 L48 32 M28 44 L48 42 M72 32 L92 34 M72 42 L86 43"/><path d="M69 19 L79 19 L79 46 L74 40 L69 46 Z" fill="#2E5BD8" stroke="none" transform="translate(2.5 2)"/><path d="M69 19 L79 19 L79 46 L74 40 L69 46 Z"/></g></svg><b>AI Glossary</b><span>The AI terms that matter when you actually have to buy, build or run this stuff. No circus.</span><span class="d">Jul 2026</span></a>
+      <a class="tc tool" href="https://ai-fast-start.vercel.app"><svg class="ic" viewBox="0 0 120 90" aria-hidden="true"><g><path d="M60 50 L60 22 A28 28 0 0 1 84.2 36 Z" fill="#E8401C" stroke="none" transform="translate(2.5 2)"/><circle cx="60" cy="50" r="28"/><path d="M60 50 L60 22 M60 50 L84.2 36"/><path d="M54 14 L66 14 M60 14 L60 22 M83 24 L88 19"/></g></svg><b>AI Fast Start</b><span>Most AI plans get too big, too fast. Ten minutes to see where you actually stand, and the first win worth chasing.</span><span class="d">Jun 2026</span></a>
+      <a class="tc tool" href="https://github.com/benjkite-tech/yite-labs-skills"><svg class="ic" viewBox="0 0 120 90" aria-hidden="true"><g><rect x="34" y="30" width="54" height="40" rx="4"/><rect x="28" y="24" width="54" height="40" rx="4" fill="var(--card)"/><rect x="22" y="18" width="54" height="40" rx="4" fill="var(--card)"/><path d="M30 30 L60 30 M30 38 L66 38 M30 46 L54 46"/><path d="M60 12 L80 12 L80 22 L60 22 Z" fill="#1F8A55" stroke="none" transform="translate(2.5 2)"/><path d="M60 12 L80 12 L80 22 L60 22 Z"/></g></svg><b>Skills library</b><span>Claude skills I've built. One so far: it works out where AI fits your team and what to do first.</span><span class="d">Jun 2026</span></a>
+      <a class="tc tool" href="https://thecontinuousorg.vercel.app"><svg class="ic" viewBox="0 0 120 90" aria-hidden="true"><g><path d="M28 45 C 28 24, 54 24, 60 45 C 66 66, 92 66, 92 45 C 92 24, 66 24, 60 45 C 54 66, 28 66, 28 45 Z"/><circle cx="92" cy="45" r="7" fill="#E8401C" stroke="none" transform="translate(2.5 2)"/><circle cx="92" cy="45" r="7"/><path d="M38 30 L44 27 L42 33"/></g></svg><b>The Continuous Org</b><span>My best guess at what a company looks like when AI is part of every team.</span><span class="d">Jun 2026</span></a>
     </div>
   </div>
-  <!-- THE LAB -->
-  <div class="tab-panel" id="panel-lab">
-    <svg class="panel-kite" viewBox="0 0 140 190" fill="none" aria-hidden="true">
-      <path d="M70 8 L124 68 L70 68 Z" fill="#E8501A"/>
-      <path d="M70 8 L16 68 L70 68 Z" fill="#1C0F08"/>
-      <path d="M70 68 L124 68 L70 118 Z" fill="#FAF8F3"/>
-      <path d="M70 68 L16 68 L70 118 Z" fill="#C8A830"/>
-      <line x1="16" y1="68" x2="124" y2="68" stroke="#FAF8F3" stroke-width="4" opacity="0.5"/>
-      <line x1="70" y1="8" x2="70" y2="118" stroke="#FAF8F3" stroke-width="4" opacity="0.5"/>
-      <circle cx="50" cy="56" r="11" fill="#FAF8F3"/>
-      <circle cx="52" cy="58" r="7" fill="#1C0F08"/>
-      <circle cx="90" cy="56" r="11" fill="#FAF8F3"/>
-      <circle cx="92" cy="58" r="7" fill="#1C0F08"/>
-      <path d="M54 82 Q70 95 86 82" stroke="#1C0F08" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-      <path class="tail-string" d="M70 118 Q62 132 67 146 Q72 158 64 170" stroke="#1C0F08" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <ellipse class="tail-bow-1" cx="64" cy="130" rx="10" ry="5.5" fill="#E8501A" transform="rotate(-22 64 130)"/>
-      <ellipse class="tail-bow-2" cx="66" cy="151" rx="10" ry="5.5" fill="#1A7A4A" transform="rotate(18 66 151)"/>
-    </svg>
-    <div class="page-header">
-      <div class="label">Experiments + tools</div>
-      <div class="page-title">THE LAB.</div>
-      <p class="page-lede">Things I've built for fun, learning or helping others. Some are polished, some are rough. <strong>All free to use.</strong></p>
-    </div>
-    <div class="lab-grid">
-      <a href="https://www.yitelabs.co/ai-glossary" target="_blank" rel="noopener noreferrer" class="lab-card">
-        <div class="lab-cover" style="background:#1C0F08;">
-          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
-            <defs><pattern id="gx" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22 L22 0" stroke="#E8501A" stroke-width="1" opacity="0.16"/></pattern></defs>
-            <rect width="300" height="170" fill="url(#gx)"/>
-            <text x="24" y="48" font-family="Space Mono, monospace" font-size="9" fill="#8A7260" letter-spacing="3">A — Z</text>
-            <text x="24" y="96" font-family="Bebas Neue, sans-serif" font-size="40" fill="#FAF8F3" letter-spacing="1">GLOSSARY</text>
-            <line x1="24" y1="112" x2="140" y2="112" stroke="#E8501A" stroke-width="2"/>
-            <text x="24" y="138" font-family="Space Mono, monospace" font-size="8" fill="#76604F" letter-spacing="1.5">NO CIRCUS. JUST THE TERMS.</text>
-          </svg>
-        </div>
-        <div class="lab-body">
-          <div class="lab-tag"><span class="status-dot" style="background:#1C0F08;"></span><span style="color:var(--ink);">Reference · Live</span></div>
-          <div class="lab-title">The Operator's AI Glossary</div>
-          <div class="lab-desc">A no-circus guide to the AI terms that matter when you actually have to buy, build or run this stuff.</div>
-        </div>
-      </a>
-      <a href="https://ai-fast-start.vercel.app" target="_blank" rel="noopener noreferrer" class="lab-card">
-        <div class="lab-cover" style="background:#2D4FA8;">
-          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
-            <circle cx="255" cy="32" r="62" fill="#FAF8F3" opacity="0.08"/>
-            <text x="24" y="46" font-family="Space Mono, monospace" font-size="9" fill="#B8C4E8" letter-spacing="3">PHASE 0</text>
-            <rect x="24" y="62" width="40" height="8" rx="4" fill="#FAF8F3" opacity="0.92"/>
-            <rect x="69" y="62" width="40" height="8" rx="4" fill="#FAF8F3" opacity="0.5"/>
-            <rect x="114" y="62" width="40" height="8" rx="4" fill="#FAF8F3" opacity="0.24"/>
-            <text x="24" y="118" font-family="Bebas Neue, sans-serif" font-size="36" fill="#FAF8F3" letter-spacing="1">TEN MINUTES.</text>
-            <text x="24" y="142" font-family="Space Mono, monospace" font-size="8" fill="#B8C4E8" letter-spacing="1.5">AN HONEST READ.</text>
-          </svg>
-        </div>
-        <div class="lab-body">
-          <div class="lab-tag"><span class="status-dot" style="background:#2D4FA8;"></span><span style="color:var(--denim);">Tool · Live</span></div>
-          <div class="lab-title">AI Fast Start</div>
-          <div class="lab-desc">Most AI strategies get too big, too fast. A ten-minute diagnostic on where you actually stand, and the first win worth chasing.</div>
-        </div>
-      </a>
-      <a href="https://usegroundwork.vercel.app" target="_blank" rel="noopener noreferrer" class="lab-card">
-        <div class="lab-cover" style="background:#E8501A;">
-          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
-            <rect x="24" y="30" width="72" height="46" rx="3" fill="#FAF8F3" opacity="0.95"/>
-            <rect x="108" y="30" width="72" height="46" rx="3" fill="#FAF8F3" opacity="0.55"/>
-            <rect x="192" y="30" width="72" height="46" rx="3" fill="#FAF8F3" opacity="0.25"/>
-            <line x1="96" y1="53" x2="108" y2="53" stroke="#FAF8F3" stroke-width="2"/>
-            <line x1="180" y1="53" x2="192" y2="53" stroke="#FAF8F3" stroke-width="2"/>
-            <text x="24" y="120" font-family="Bebas Neue, sans-serif" font-size="36" fill="#FAF8F3" letter-spacing="1">ONE HOUR.</text>
-            <text x="24" y="143" font-family="Space Mono, monospace" font-size="8" fill="#FFD9C9" letter-spacing="1.5">PLAN. ALIGN. SHIP.</text>
-          </svg>
-        </div>
-        <div class="lab-body">
-          <div class="lab-tag"><span class="status-dot" style="background:#E8501A;"></span><span style="color:var(--ember);">Tool · Live</span></div>
-          <div class="lab-title">Groundwork</div>
-          <div class="lab-desc">Strategic planning, collapsed to an hour. Prototype the plan, align the room, and walk out ready to ship the next day.</div>
-        </div>
-      </a>
-      <a href="https://ptize.vercel.app" target="_blank" rel="noopener noreferrer" class="lab-card">
-        <div class="lab-cover" style="background:#1A7A4A;">
-          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
-            <circle cx="90" cy="62" r="32" fill="none" stroke="#FAF8F3" stroke-width="1.5" opacity="0.9"/>
-            <circle cx="132" cy="62" r="32" fill="none" stroke="#FAF8F3" stroke-width="1.5" opacity="0.6"/>
-            <circle cx="174" cy="62" r="32" fill="none" stroke="#FAF8F3" stroke-width="1.5" opacity="0.35"/>
-            <circle cx="132" cy="62" r="5" fill="#FAF8F3"/>
-            <text x="24" y="124" font-family="Bebas Neue, sans-serif" font-size="36" fill="#FAF8F3" letter-spacing="1">D / F / V.</text>
-            <text x="24" y="146" font-family="Space Mono, monospace" font-size="8" fill="#B8E0C8" letter-spacing="1.5">IDEAS IN. DECISIONS OUT.</text>
-          </svg>
-        </div>
-        <div class="lab-body">
-          <div class="lab-tag"><span class="status-dot" style="background:#1A7A4A;"></span><span style="color:var(--moss);">Tool · Live</span></div>
-          <div class="lab-title">Ptize</div>
-          <div class="lab-desc">Fast ideas in. Fast decisions out. Score on desirability, feasibility and viability, then walk in with a way forward.</div>
-        </div>
-      </a>
-      <a href="https://weave-values.vercel.app" target="_blank" rel="noopener noreferrer" class="lab-card">
-        <div class="lab-cover" style="background:#7B5EA7;">
-          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
-            <path d="M0 46 Q75 24 150 46 T300 46" stroke="#FAF8F3" stroke-width="1.5" fill="none" opacity="0.85"/>
-            <path d="M0 64 Q75 42 150 64 T300 64" stroke="#FAF8F3" stroke-width="1.5" fill="none" opacity="0.55"/>
-            <path d="M0 82 Q75 60 150 82 T300 82" stroke="#FAF8F3" stroke-width="1.5" fill="none" opacity="0.3"/>
-            <text x="24" y="124" font-family="Bebas Neue, sans-serif" font-size="36" fill="#FAF8F3" letter-spacing="1">NOT WALL ART.</text>
-            <text x="24" y="146" font-family="Space Mono, monospace" font-size="8" fill="#D9CCEC" letter-spacing="1.5">VALUES THAT RUN THE ORG.</text>
-          </svg>
-        </div>
-        <div class="lab-body">
-          <div class="lab-tag"><span class="status-dot" style="background:#7B5EA7;"></span><span style="color:var(--lavender);">Tool · Live</span></div>
-          <div class="lab-title">Weave</div>
-          <div class="lab-desc">Most orgs' values are wall art. Weave threads yours through what you build, how you run, and how you treat people.</div>
-        </div>
-      </a>
-      <a href="https://thecontinuousorg.vercel.app" target="_blank" rel="noopener noreferrer" class="lab-card">
-        <div class="lab-cover" style="background:#C8A830;">
-          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
-            <circle cx="150" cy="58" r="44" fill="none" stroke="#1C0F08" stroke-width="1.5" opacity="0.4"/>
-            <circle cx="150" cy="58" r="28" fill="none" stroke="#1C0F08" stroke-width="1.5" opacity="0.6"/>
-            <circle cx="150" cy="58" r="12" fill="#1C0F08" opacity="0.85"/>
-            <text x="24" y="124" font-family="Bebas Neue, sans-serif" font-size="36" fill="#1C0F08" letter-spacing="1">ALWAYS ON.</text>
-            <text x="24" y="146" font-family="Space Mono, monospace" font-size="8" fill="#6B5A20" letter-spacing="1.5">THE AI-FIRST ORG.</text>
-          </svg>
-        </div>
-        <div class="lab-body">
-          <div class="lab-tag"><span class="status-dot" style="background:#C8A830;"></span><span style="color:var(--harvest);">Concept · Live</span></div>
-          <div class="lab-title">The Continuous Org</div>
-          <div class="lab-desc">My take on where the AI-first org model is heading, and how teams can set themselves up to win.</div>
-        </div>
-      </a>
-      <a href="https://github.com/benjkite-tech/yite-labs-skills" target="_blank" rel="noopener noreferrer" class="lab-card">
-        <div class="lab-cover" style="background:#F3EFE6;">
-          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
-            <rect x="24" y="30" width="120" height="9" rx="2" fill="#1A7A4A" opacity="0.85"/>
-            <rect x="24" y="47" width="200" height="6" rx="2" fill="#8A7260" opacity="0.3"/>
-            <rect x="24" y="59" width="170" height="6" rx="2" fill="#8A7260" opacity="0.3"/>
-            <rect x="24" y="71" width="190" height="6" rx="2" fill="#8A7260" opacity="0.3"/>
-            <rect x="24" y="83" width="140" height="6" rx="2" fill="#8A7260" opacity="0.3"/>
-            <text x="24" y="126" font-family="Bebas Neue, sans-serif" font-size="36" fill="#1C0F08" letter-spacing="1">SKILL.MD</text>
-            <text x="24" y="148" font-family="Space Mono, monospace" font-size="8" fill="#76604F" letter-spacing="1.5">PLAYBOOKS, MADE RUNNABLE.</text>
-          </svg>
-        </div>
-        <div class="lab-body">
-          <div class="lab-tag"><span class="status-dot" style="background:#1A7A4A;"></span><span style="color:var(--moss);">Library · Live</span></div>
-          <div class="lab-title">Skills library</div>
-          <div class="lab-desc">A growing library of Claude Skills. My playbooks for performance improvement, transformation, planning, GTM and analysis.</div>
-        </div>
-      </a>
-    </div>
+</section>
+
+<section class="view" id="about" aria-labelledby="h-about">
+  <div class="sec">
+    <h2 id="h-about" tabindex="-1">About me</h2>
+    <img class="me" src="ben.jpg" alt="Ben Kite, smiling, in a checked shirt" width="400" height="400">
+    <p>I'm based in Melbourne. I'm in a full-time role, so I'm not taking on work, but I'm always keen to meet new folks.</p>
+    <p><a href="mailto:benj.kite@gmail.com">benj.kite@gmail.com</a><br><a href="https://www.linkedin.com/in/ben-kite-bizops">LinkedIn</a> · <a href="https://x.com/bjkite1">X</a> · <a href="https://github.com/benjkite-tech">GitHub</a></p>
+    <p>I've worked 15+ years across start-ups, big tech, consulting, restructuring and in-house transformation. I specialise in the gap between strategy and execution. I love being where a business is working out what comes next, chaos and change included.</p>
+    <p>That's taken me through Halaxy, Instacart, Trendii, Dentsu, EatClub, PwC and Ferrier Hodgson. Around those roles, I've also consulted on the side, under the ‘Kite Works’ banner.</p>
+
+    <h3>Areas of focus</h3>
+    <ol class="mus">
+      <li><b>Strategy and growth.</b> Working out what matters, sharpening the business model, launching new products and winning customers.</li>
+      <li><b>Operations.</b> Building the structures, systems, reporting and processes to deliver what's needed.</li>
+      <li><b>Finance.</b> Forecasts, unit economics, controls and reporting to drive discipline and cash flows.</li>
+      <li><b>AI adoption and capability.</b> Strategy, guardrails, new tools and getting teams using them. AI and agents to automate, and to enable the never-before.</li>
+    </ol>
+
+    <h3>Operating principles</h3>
+    <ul class="mus">
+      <li><b>Do it now.</b> Or very soon. Make it tangible. A rough version often changes where you thought you were heading, and builds momentum.</li>
+      <li><b>Basics before shiny.</b> Clear goals, honest numbers, good habits.</li>
+      <li><b>Keep it fun.</b> Teams do better work when they enjoy it. So do I.</li>
+      <li><b>Fix it upstream.</b> Follow the complaint back to where it broke.</li>
+      <li><b>Clear north stars.</b> Take the best, fastest path. Move the goal if you learn it's wrong.</li>
+      <li><b>Cut ruthlessly.</b> If it's not a hell yes, it's probably a no.</li>
+      <li><b>Work in the open.</b> Be as transparent as you safely can with information and work. Teams get better and faster, and the agents get context too.</li>
+      <li><b>Embrace tension.</b> It's part of trying to move the needle.</li>
+    </ul>
+    <p class="small" style="margin-top:1.6em">The CV version, with job titles and dates, lives on <a href="https://www.linkedin.com/in/ben-kite-bizops">LinkedIn</a>.</p>
+    <h3>Say hello</h3>
+    <p><a href="mailto:benj.kite@gmail.com">benj.kite@gmail.com</a><br><a href="https://www.linkedin.com/in/ben-kite-bizops">LinkedIn</a> · <a href="https://x.com/bjkite1">X</a> · <a href="https://github.com/benjkite-tech">GitHub</a></p>
   </div>
-  <!-- THINKING -->
-  <div class="tab-panel" id="panel-thinking">
-    <svg class="panel-kite" viewBox="0 0 140 190" fill="none" aria-hidden="true">
-      <path d="M70 8 L124 68 L70 68 Z" fill="#E8501A"/>
-      <path d="M70 8 L16 68 L70 68 Z" fill="#1C0F08"/>
-      <path d="M70 68 L124 68 L70 118 Z" fill="#FAF8F3"/>
-      <path d="M70 68 L16 68 L70 118 Z" fill="#C8A830"/>
-      <line x1="16" y1="68" x2="124" y2="68" stroke="#FAF8F3" stroke-width="4" opacity="0.5"/>
-      <line x1="70" y1="8" x2="70" y2="118" stroke="#FAF8F3" stroke-width="4" opacity="0.5"/>
-      <circle cx="50" cy="56" r="11" fill="#FAF8F3"/>
-      <circle cx="52" cy="58" r="7" fill="#1C0F08"/>
-      <circle cx="90" cy="56" r="11" fill="#FAF8F3"/>
-      <circle cx="92" cy="58" r="7" fill="#1C0F08"/>
-      <path d="M54 82 Q70 95 86 82" stroke="#1C0F08" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-      <path class="tail-string" d="M70 118 Q62 132 67 146 Q72 158 64 170" stroke="#1C0F08" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <ellipse class="tail-bow-1" cx="64" cy="130" rx="10" ry="5.5" fill="#E8501A" transform="rotate(-22 64 130)"/>
-      <ellipse class="tail-bow-2" cx="66" cy="151" rx="10" ry="5.5" fill="#1A7A4A" transform="rotate(18 66 151)"/>
-    </svg>
-    <div class="page-header">
-      <div class="label">Writing + ideas</div>
-      <div class="page-title">THINKING.</div>
-      <p class="page-lede">I find writing a great way to explore ideas. I've been publishing some of these thoughts since 2018. Re-reading them can sometimes be embarrassing as my thinking evolves, but this time capsule captures the journey and serves as a great reminder to keep an open mind.</p>
-    </div>
-    <!-- Writing list - live from Substack RSS -->
-    <div class="writing-list" id="writing-feed">
-      <div style="padding: 1.5rem 0; font-size: 13px; color: var(--ash); font-family: 'Space Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase;">Loading latest writing...</div>
-    </div>
-    <div class="spacer-lg"></div>
-    <!-- Substack embed - at bottom -->
-    <div class="substack-embed">
-      <div class="substack-header">
-        <div class="substack-title">Follow along</div>
-        <div class="substack-desc">Subscribe on Substack, if you're interested.</div>
-      </div>
-      <div class="substack-signup">
-        <iframe src="https://benkite.substack.com/embed"
-          width="100%"
-          height="120"
-          style="border:none; background:transparent; overflow:hidden;"
-          frameborder="0"
-          scrolling="no">
-        </iframe>
-      </div>
-    </div>
+</section>
+
+<section class="view" id="kiteworks" aria-labelledby="h-kiteworks">
+  <div class="sec">
+    <h2 id="h-kiteworks" tabindex="-1">Kite Works</h2>
+    <p class="lede2">Helping businesses build and improve what comes next.</p>
+    <p>Hands-on strategy, ops and AI support.</p>
+    <p>Done around other roles. Not currently taking on work.</p>
+    <p><a href="#about">More about me</a></p>
   </div>
-  <!-- WORK -->
-  <div class="tab-panel" id="panel-work">
-    <svg class="panel-kite" viewBox="0 0 140 190" fill="none" aria-hidden="true">
-      <path d="M70 8 L124 68 L70 68 Z" fill="#E8501A"/>
-      <path d="M70 8 L16 68 L70 68 Z" fill="#1C0F08"/>
-      <path d="M70 68 L124 68 L70 118 Z" fill="#FAF8F3"/>
-      <path d="M70 68 L16 68 L70 118 Z" fill="#C8A830"/>
-      <line x1="16" y1="68" x2="124" y2="68" stroke="#FAF8F3" stroke-width="4" opacity="0.5"/>
-      <line x1="70" y1="8" x2="70" y2="118" stroke="#FAF8F3" stroke-width="4" opacity="0.5"/>
-      <circle cx="50" cy="56" r="11" fill="#FAF8F3"/>
-      <circle cx="52" cy="58" r="7" fill="#1C0F08"/>
-      <circle cx="90" cy="56" r="11" fill="#FAF8F3"/>
-      <circle cx="92" cy="58" r="7" fill="#1C0F08"/>
-      <path d="M54 82 Q70 95 86 82" stroke="#1C0F08" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-      <path class="tail-string" d="M70 118 Q62 132 67 146 Q72 158 64 170" stroke="#1C0F08" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <ellipse class="tail-bow-1" cx="64" cy="130" rx="10" ry="5.5" fill="#E8501A" transform="rotate(-22 64 130)"/>
-      <ellipse class="tail-bow-2" cx="66" cy="151" rx="10" ry="5.5" fill="#1A7A4A" transform="rotate(18 66 151)"/>
-    </svg>
-    <div class="page-header">
-      <div class="label">What I do</div>
-      <div class="page-title">STRATEGY,<br>OPS + AI.</div>
-      <p class="page-lede"><strong>I specialise in the gap between strategy and execution.</strong> I've worked through fast growth, messy product-market fit challenges, big company change and tough turnarounds. So I've seen what works and what breaks.</p>
-      <p class="page-lede">15+ years across start-ups (EatClub and Trendii), big tech (Instacart), consulting (PwC), in-house transformation (Dentsu) and restructuring (Ferrier Hodgson).</p>
-    </div>
-    <div class="spacer-lg"></div>
-    <div class="label">Four muscles</div>
-    <div class="spacer-sm"></div>
-    <div class="work-muscles">
-      <div class="muscle">
-        <div class="muscle-name"><span class="status-dot" style="background:var(--ember);"></span>Growth ops</div>
-        <div class="muscle-desc">GTM strategy, launching new products and markets, lifting funnel conversion.</div>
-      </div>
-      <div class="muscle">
-        <div class="muscle-name"><span class="status-dot" style="background:var(--moss);"></span>Internal ops &amp; transformation</div>
-        <div class="muscle-desc">Setting up and fixing teams, processes and systems. Building the delivery engine for now and what's next.</div>
-      </div>
-      <div class="muscle">
-        <div class="muscle-name"><span class="status-dot" style="background:var(--harvest);"></span>Finance &amp; commercial</div>
-        <div class="muscle-desc">Analysing and forecasting performance. Driving unit economics and cost discipline. Turning data into the reporting and insight that drive commercial decisions.</div>
-      </div>
-      <div class="muscle">
-        <div class="muscle-name"><span class="status-dot" style="background:var(--denim);"></span>AI strategy &amp; enablement</div>
-        <div class="muscle-desc">Setting AI strategy and governance, driving adoption, building new tools and workflows.</div>
-      </div>
-    </div>
-    <div class="spacer-lg"></div>
-    <div class="label">My operating principles</div>
-    <div class="spacer-md"></div>
-    <div class="principle-group">
-      <div class="pg-name">How I think</div>
-      <ul class="principles">
-        <li><strong>Clear north stars.</strong> Decisions get made on the best and fastest path to the goal. And if the goal needs to change, it changes - that's just real-time learning.</li>
-        <li><strong>Diagnose upstream.</strong> Downstream symptoms almost always start upstream. Churn, complaints, support tickets. Follow the process back to where it actually broke.</li>
-        <li><strong>AI-first lens.</strong> It's just the future. Start here: how do processes, teams and products look through this lens? Don't lose the human bit.</li>
-      </ul>
-    </div>
-    <div class="principle-group">
-      <div class="pg-name">How I work</div>
-      <ul class="principles">
-        <li><strong>Build over theory.</strong> Now beats later, and great ideas on paper aren't always great in reality. Prototype, ship, and get real-world feedback fast. Momentum is infectious.</li>
-        <li><strong>Eliminate ruthlessly.</strong> Clarity comes from cutting, not adding. If it's not hell yes, it's probably a no.</li>
-        <li><strong>Basics before sexy.</strong> Shiny ideas are great, but it's the boring details that often matter in the long-term. Be mindful of the foundations in place.</li>
-      </ul>
-    </div>
-    <div class="principle-group">
-      <div class="pg-name">How I work with people</div>
-      <ul class="principles">
-        <li><strong>Visibility as a system.</strong> Public channels, shared docs, roadmaps. A trail of progress anyone can tap into.</li>
-        <li><strong>Decisive by default.</strong> Clear recommendations, room to disagree. "Moving this way unless there's a strong view otherwise."</li>
-        <li><strong>Embrace tension.</strong> It comes with the territory when you're trying to do something new. Find what you agree on, table the differences, and agree how to resolve them.</li>
-      </ul>
-    </div>
-    <div class="spacer-lg"></div>
-    <div class="label">Working together</div>
-    <div class="spacer-sm"></div>
-    <p>Yite Labs is my contracting home. I take on work as projects, contracts and fractional roles.</p>
-    <div class="spacer-sm"></div>
-    <p>Got something messy ahead? Growth, change, AI adoption. Happy to take a look. And I'm always up for a chat, even if there's no work in it.</p>
-    <div class="spacer-sm"></div>
-    <p><a href="mailto:benkite@yitelabs.co" class="email-link">benkite@yitelabs.co</a></p>
-    <div class="spacer-lg"></div>
-    <div class="cta-row">
-      <a href="https://www.linkedin.com/in/ben-kite-90001364/" target="_blank" rel="noopener noreferrer" class="work-cta">Full background on LinkedIn ↗</a>
-      <a href="https://github.com/benjkite-tech" target="_blank" rel="noopener noreferrer" class="work-cta">Projects and code on GitHub ↗</a>
-    </div>
-  </div>
-</div>
+</section>
+
 <script>
-  const VALID_TABS = ['vision', 'work', 'lab', 'thinking'];
-  function setTab(name, updateHash = true) {
-    if (!VALID_TABS.includes(name)) name = 'vision';
-    document.querySelectorAll('.tab').forEach(t => {
-      t.classList.toggle('active', t.dataset.tab === name);
-    });
-    document.querySelectorAll('.tab-panel').forEach(p => {
-      p.classList.toggle('active', p.id === 'panel-' + name);
-    });
-    document.querySelector('.content').scrollTop = 0;
-    if (updateHash) {
-      history.replaceState(null, '', name === 'vision' ? window.location.pathname : '#' + name);
-    }
+{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const cv=$('#sky'),c=cv.getContext('2d');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SKY={dawn:['#F4D6BE','#21160F','#6B5446','#E2BFA4','#FBEBDD'],day:['#A9D2EE','#0D1C29','#34495A','#86B6D6','#D4E8F6'],dusk:['#EFAE86','#22140C','#5E3A28','#D99470','#F7CDB2'],night:['#1A2136','#F1EBDD','#A8B0C6','#353E5C','#262E47']};
+let W=0,H=0,ink='#0D1C29',bg='#A9D2EE',seed=0,T=0,sky='day',night=false;
+const stars=[];for(let i=0;i<40;i++)stars.push([Math.random(),Math.random()*.6,Math.random()]);
+
+function setSky(k){sky=k;night=k==='night';const v=SKY[k],e=document.documentElement.style;
+  e.setProperty('--bg',v[0]);e.setProperty('--ink',v[1]);e.setProperty('--soft',v[2]);e.setProperty('--line',v[3]);e.setProperty('--card',v[4]);
+  ink=v[1];bg=v[0];$$('[data-sky]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sky===k)))}
+{const now=new Date(),h=+new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',hour:'numeric',hourCycle:'h23'}).format(now);
+  const t=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',hour:'numeric',minute:'2-digit',hour12:true}).format(now).replace(/\s/g,'').toLowerCase();
+  $('#clock').textContent="It's "+t+" in Melbourne, so this is roughly the sky outside my window.";
+  setSky(h>=20||h<5?'night':h<8?'dawn':h<17?'day':'dusk')}
+let picked=false;
+function melb(){const now=new Date(),h=+new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',hour:'numeric',hourCycle:'h23'}).format(now);
+  const t=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',hour:'numeric',minute:'2-digit',hour12:true}).format(now).replace(/\s/g,'').toLowerCase();
+  $('#clock').textContent="It's "+t+" in Melbourne, so this is roughly the sky outside my window.";
+  const k=h>=20||h<5?'night':h<8?'dawn':h<17?'day':'dusk';if(!picked&&k!==sky)setSky(k)}
+setInterval(melb,60000);
+$$('[data-sky]').forEach(b=>b.addEventListener('click',()=>{picked=true;setSky(b.dataset.sky)}));
+
+function resize(){const r=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cv.style.width=W+'px';cv.style.height=H+'px';c.setTransform(r,0,0,r,0,0)}
+addEventListener('resize',resize);resize();
+
+const J=k=>{const n=Math.sin(k*127.1+seed*311.7)*43758.5453;return (n-Math.floor(n))*2-1};
+function line(P,w,id,a=1.2){
+  if(P.length===2){const p=P[0],q=P[1];P=[0,.33,.66,1].map(t=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}
+  const Q=P.map((p,i)=>[p[0]+J(id+i*3.1)*a,p[1]+J(id+i*5.3+.7)*a]);
+  c.lineWidth=w;c.beginPath();c.moveTo(Q[0][0],Q[0][1]);
+  for(let i=1;i<Q.length-1;i++)c.quadraticCurveTo(Q[i][0],Q[i][1],(Q[i][0]+Q[i+1][0])/2,(Q[i][1]+Q[i+1][1])/2);
+  const L=Q[Q.length-1];c.lineTo(L[0],L[1]);c.stroke();
+}
+function blob(x,y,r,id,fill,lump=0){
+  const P=[];for(let i=0;i<=14;i++){const a=i/14*Math.PI*2,rr=r*(1+J(id+i%14)*.06+lump*Math.abs(Math.sin(a*3.5+1)));P.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr])}
+  c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();
+  if(fill){c.fillStyle=fill;c.fill()}
+  line(P,2.6,id+50,.6);
+}
+function kite(x,y,s,ang,col,id){
+  c.save();c.translate(x,y);c.rotate(ang);
+  const d=[[0,-s],[s*.78,0],[0,s*1.2],[-s*.78,0]];
+  c.fillStyle=col;c.beginPath();
+  d.forEach((p,i)=>{const X=p[0]+2.4+J(id+i)*1.4,Y=p[1]+1.8+J(id+i+9)*1.4;i?c.lineTo(X,Y):c.moveTo(X,Y)});
+  c.closePath();c.fill();
+  c.strokeStyle=ink;d.forEach((p,i)=>line([p,d[(i+1)%4]],2.4,id+20+i*4,.7));line([d[0],d[2]],1.3,id+40,.7);line([d[1],d[3]],1.3,id+60,.7);
+  const tl=[];for(let i=0;i<6;i++)tl.push([Math.sin(T*3+i*.9+id)*6*(i/5),s*1.2+i*s*.32]);
+  line(tl,1.4,id+80,.5);
+  c.restore();
+}
+function box(x,y,s,ang,id){
+  const k=s*2.4/177;c.save();c.translate(x,y);c.rotate(ang+.5);
+  const P=(X,Y)=>[(X-48)*k,(Y-66)*k];
+  c.fillStyle='#E8401C';[[[0,0],[60,0],[60,45],[0,45]],[[60,0],[96,-22],[96,23],[60,45]],[[0,110],[60,110],[60,155],[0,155]],[[60,110],[96,88],[96,133],[60,155]]].forEach(f=>{c.beginPath();f.forEach((p,i)=>{const q=P(p[0],p[1]);i?c.lineTo(q[0]+2.4,q[1]+1.8):c.moveTo(q[0]+2.4,q[1]+1.8)});c.closePath();c.fill()});
+  c.strokeStyle=ink;[[0,0,60,0],[0,45,60,45],[0,110,60,110],[0,155,60,155],[0,0,0,155],[60,0,60,155],[96,-22,96,133],[0,0,36,-22],[36,-22,96,-22],[60,0,96,-22],[60,45,96,23],[60,110,96,88],[60,155,96,133]].forEach((l,i)=>line([P(l[0],l[1]),P(l[2],l[3])],2.2,id+20+i*4,.6));
+  c.restore();
+}
+function fig(x,gy,s,lean,hand,id,point,run=0){
+  const hip=[x-lean*6*s,gy-44*s],sh=[x-lean*12*s,gy-80*s],hd=[x-lean*15*s,gy-96*s];
+  c.strokeStyle=ink;blob(hd[0],hd[1],11*s,id,bg);
+  line([[hd[0],hd[1]+11*s],sh,hip],3,id+100);
+  const sw=rm?0:Math.sin(T*11),L=46*s,a=sw*.7*run+(1-run)*.25,lift=Math.abs(sw)*6*s*run;
+  line([hip,[hip[0]+Math.sin(a)*L*.5+4*s,gy-22*s],[hip[0]+Math.sin(a)*L,gy-lift]],3,id+120);
+  line([hip,[hip[0]-Math.sin(a)*L*.5-4*s,gy-22*s],[hip[0]-Math.sin(a)*L,gy]],3,id+140);
+  if(hand)line([sh,[sh[0]+19*s,sh[1]+3*s],hand],3,id+160);
+  const o=point?[sh[0]+32*s,sh[1]-16*s]:[sh[0]-12*s-sw*8*s*run,sh[1]+30*s];
+  line([sh,[(sh[0]+o[0])/2-3*s,(sh[1]+o[1])/2],o],3,id+180);
+}
+
+const KITES=[{k:'thinking',col:'#2E5BD8'},{k:'tinkering',col:'#F2B705'},{k:'about',col:'#E8401C'},{k:'kiteworks',col:'#E8401C'}];
+KITES.forEach((q,i)=>Object.assign(q,{x:0,y:0,vx:0,vy:0,s:20,a:1,init:false,id:100+i*120}));
+const SC={home:{lean:0,tree:0,wind:.3,run:0},thinking:{alt:.78,lean:0,tree:0,wind:.15,run:0},tinkering:{alt:.5,lean:0,tree:0,wind:1,run:0},about:{alt:.95,lean:1,tree:0,wind:.4,run:0},kiteworks:{alt:.6,lean:0,tree:1,wind:.15,run:0}};
+const cur={lean:0,tree:0,wind:.3,run:0};
+let view='home';
+
+let ac=null,ng=null,ff=null,noiseBuf=null,sOn=false,timer=null,nextT=0,step=0,arpP=.3,mus={};
+const BPM=118,S16=60/BPM/4;
+const CH=[[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,64]],BASS=[45,41,48,43];
+const EN={home:{kick:.9,hat:.55,clap:.45,bass:.8,arp:.5,pad:.55,cut:1900},thinking:{kick:0,hat:.15,clap:0,bass:.45,arp:.35,pad:.8,cut:1300},tinkering:{kick:1,hat:.95,clap:.75,bass:1,arp:1,pad:.45,cut:4500},about:{kick:1,hat:.7,clap:.55,bass:.9,arp:.7,pad:.6,cut:3000},kiteworks:{kick:0,hat:0,clap:0,bass:.3,arp:.2,pad:.95,cut:520}};
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function initAudio(){
+  ac=new(window.AudioContext||window.webkitAudioContext)();
+  const comp=ac.createDynamicsCompressor(),master=ac.createGain();master.gain.value=.5;master.connect(comp);comp.connect(ac.destination);
+  const sr=ac.sampleRate,len=sr*3,ir=ac.createBuffer(2,len,sr);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+  const verb=ac.createConvolver();verb.buffer=ir;const vg=ac.createGain();vg.gain.value=.4;verb.connect(vg);vg.connect(master);
+  const dl=ac.createDelay(1);dl.delayTime.value=S16*3;const fb=ac.createGain();fb.gain.value=.4;const dlf=ac.createBiquadFilter();dlf.type='lowpass';dlf.frequency.value=2400;
+  dl.connect(dlf);dlf.connect(fb);fb.connect(dl);const dg=ac.createGain();dg.gain.value=.5;dlf.connect(dg);dg.connect(master);
+  const mf=ac.createBiquadFilter();mf.type='lowpass';mf.frequency.value=1900;mf.Q.value=1.1;mf.connect(master);mf.connect(verb);mus.mf=mf;
+  ['kick','hat','clap','bass','arp','pad'].forEach(k=>{const g=ac.createGain();g.gain.value=0;g.connect(k==='kick'||k==='bass'?master:mf);mus[k]=g});
+  mus.arp.connect(dl);mus.pad.connect(verb);mus.master=master;
+  noiseBuf=ac.createBuffer(1,sr*2,sr);{const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const wb=ac.createBuffer(1,sr*2,sr),wd=wb.getChannelData(0);let l=0;for(let i=0;i<wd.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;wd[i]=l*3.5}
+  const ws=ac.createBufferSource();ws.buffer=wb;ws.loop=true;ff=ac.createBiquadFilter();ff.type='lowpass';ff.frequency.value=400;ng=ac.createGain();ng.gain.value=0;
+  ws.connect(ff);ff.connect(ng);ng.connect(master);ws.start();
+}
+function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.42);o.connect(g);g.connect(mus.kick);o.start(t);o.stop(t+.45)}
+function nz(t,dur,type,f,q,bus,vol){const n=ac.createBufferSource();n.buffer=noiseBuf;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=ac.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(fl);fl.connect(g);g.connect(bus);n.start(t,Math.random()*1.5);n.stop(t+dur+.02)}
+function bass(t,m){const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.value=hz(m);f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(170,t+.25);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.45,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+S16*3);o.connect(f);f.connect(g);g.connect(mus.bass);o.start(t);o.stop(t+S16*3+.05)}
+function pluck(t,m){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=hz(m);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.005);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(mus.arp);o.start(t);o.stop(t+.35)}
+function pad(t,ch,dur){ch.forEach(m=>[-8,8].forEach(dt=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=hz(m);o.detune.value=dt;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.045,t+1.4);g.gain.setValueAtTime(.045,t+dur-.5);g.gain.linearRampToValueAtTime(.0001,t+dur+.6);o.connect(g);g.connect(mus.pad);o.start(t);o.stop(t+dur+.7)}))}
+function sched(){
+  if(!ac)return;
+  while(nextT<ac.currentTime+.12){
+    const st=step%16,bar=Math.floor(step/16)%4,ch=CH[bar],t=nextT+(st%2?S16*.14:0);
+    if(st===0)pad(t,ch,S16*16);
+    if(st%4===0)kick(t);
+    if(st%4===2)nz(t,.05,'highpass',7500,.7,mus.hat,.35);
+    if(st%2===1&&Math.random()<.5)nz(t,.03,'highpass',9500,.7,mus.hat,.14);
+    if(st===4||st===12)nz(t,.18,'bandpass',1400,1.2,mus.clap,.6);
+    if(st%4===2||st===15)bass(t,BASS[bar]);
+    if(Math.random()<arpP){const ns=[...ch,...ch.map(x=>x+12)];pluck(t,ns[(step*5+bar*3)%ns.length]+12)}
+    nextT+=S16;step++;
   }
-  // Hash routing - shared links land on the right tab
-  function initFromHash() {
-    const hash = window.location.hash.replace('#', '');
-    setTab(hash || 'vision', false);
-  }
-  window.addEventListener('hashchange', initFromHash);
-  initFromHash();
-  // Live writing feed from Substack RSS
-  async function loadWritingFeed() {
-    const container = document.getElementById('writing-feed');
-    if (!container) return;
-    try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 6000);
-      const res = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://benkite.substack.com/feed'), { signal: controller.signal });
-      clearTimeout(timeout);
-      if (!res.ok) throw new Error('Feed unavailable');
-      const data = await res.json();
-      if (data.status !== 'ok' || !data.items || data.items.length === 0) throw new Error('No items');
-      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-      // Update nav pulse with latest activity date
-      try {
-        const latest = new Date(data.items[0].pubDate);
-        const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-        const pulseText = document.getElementById('pulse-text');
-        if (pulseText) pulseText.textContent = 'Last updated ' + months[latest.getMonth()] + ' ' + latest.getFullYear();
-      } catch (e) { /* keep default */ }
-      container.innerHTML = data.items.map(item => {
-        const d = new Date(item.pubDate);
-        const date = months[d.getMonth()] + ' ' + d.getFullYear();
-        const desc = (item.description || '').replace(/<[^>]+>/g, '').trim().slice(0, 140);
-        return `
-          <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="writing-item">
-            <div class="wi-date">${date}</div>
-            <div>
-              <div class="wi-title">${item.title}</div>
-              <div class="wi-sub">${desc}${desc.length >= 140 ? '...' : ''}</div>
-            </div>
-            <div class="wi-arrow">↗</div>
-          </a>`;
-      }).join('');
-    } catch (e) {
-      container.innerHTML = '<div style="padding: 1.5rem 0; font-size: 14px; color: var(--ash);">All writing lives on <a href="https://benkite.substack.com" target="_blank" rel="noopener noreferrer" style="color: var(--ember); text-decoration: underline;">Substack</a>.</div>';
-    }
-  }
-  try { loadWritingFeed(); } catch (e) { /* fail silently */ }
+}
+async function toggleSound(){
+  try{
+    if(!ac)initAudio();
+    sOn=!sOn;
+    if(sOn){await ac.resume();nextT=ac.currentTime+.1;clearInterval(timer);timer=setInterval(sched,25);mixTo(view,true)}
+    else{clearInterval(timer);await ac.suspend()}
+  }catch(err){sOn=false}
+  $$('.snd').forEach(b=>{b.setAttribute('aria-pressed',String(sOn));b.textContent=b.closest('.top')?(sOn?'sound on':'sound off'):(sOn?'on':'off')});
+}
+$$('.snd').forEach(b=>b.addEventListener('click',toggleSound));
+function mixTo(v,now){if(!ac)return;const e=EN[v]||EN.home,t=ac.currentTime,tc=now?.05:1.2;['kick','hat','clap','bass','arp','pad'].forEach(k=>mus[k].gain.setTargetAtTime(e[k],t,tc))}
+function flap(){
+  if(!sOn||!ac)return;const t=ac.currentTime;
+  [0,.1,.2].forEach((o,i)=>nz(t+o,.1,'bandpass',700+i*250,2,mus.master,.4));
+  const n=ac.createBufferSource();n.buffer=noiseBuf;const fl=ac.createBiquadFilter();fl.type='bandpass';fl.Q.value=3;fl.frequency.setValueAtTime(400,t);fl.frequency.exponentialRampToValueAtTime(5000,t+.8);
+  const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.6);g.gain.exponentialRampToValueAtTime(.001,t+1);n.connect(fl);fl.connect(g);g.connect(mus.master);n.start(t);n.stop(t+1.05);
+  mixTo(view,false);
+}
+
+function route(){
+  let h=location.hash.slice(1);if(h==='work'||h==='hello'||h==='what')h='about';if(h==='consulting')h='kiteworks';if(h==='lab')h='tinkering';const v=SC[h]&&h!=='home'?h:'home';
+  const changed=v!==view;view=v;
+  $$('.view').forEach(e=>e.classList.toggle('on',e.id===v));
+  document.body.classList.toggle('home',v==='home');
+  $$('.top a[href^="#"]').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.title=v==='home'?'Ben Kite':({thinking:'Thinking',tinkering:'Tinkering',about:'About me',kiteworks:'Kite Works'}[v]+' · Ben Kite');
+  scrollTo(0,0);
+  requestAnimationFrame(measureIntro);
+  if(changed){flap();const h2=$('#h-'+v);if(h2)h2.focus({preventScroll:true})}
+}
+addEventListener('hashchange',route);
+
+let mx=0,hasP=false,pulse=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=(e.clientX/W-.5)*2;hasP=true}});
+$$('.tool').forEach(a=>{a.addEventListener('pointerenter',()=>{pulse=1});a.addEventListener('focus',()=>{pulse=1})});
+const rt=document.getElementById('rt');
+const small=matchMedia('(max-width:860px)'),play=$('.play'),fold=()=>{play.open=!small.matches};fold();small.addEventListener('change',fold);
+let introB=0,floor=0,oy=0;
+function measureIntro(){const e=$('#home .intro'),h=$('#home');if(view!=='home'){h.style.minHeight='';return}
+  introB=e.getBoundingClientRect().bottom+scrollY;h.style.minHeight=W<=860?Math.max(H-24,introB+250)+24+'px':''}
+if(window.ResizeObserver)new ResizeObserver(()=>measureIntro()).observe($('#home .intro'));
+addEventListener('resize',measureIntro);
+const labels={};$$('.kl').forEach(a=>labels[a.dataset.for]=a);
+
+let wind=0,aT=0;
+let mood='normal',calm=rm,nextFw=0,flip0=0;const fw=[],COLS=['#E8401C','#2E5BD8','#F2B705','#1F8A55'];
+function launch(x,y){if(rm||fw.length>400)return;fw.push({r:1,x,y:floor||H,tx:x,ty:y})}
+function burst(x,y){const col=COLS[Math.floor(Math.random()*4)],col2=COLS[Math.floor(Math.random()*4)];
+  for(let i=0;i<46;i++){const a=i/46*Math.PI*2,v=(i%2?2.2:4)+Math.random();fw.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,col:i%2?col2:col})}
+  if(sOn&&ac){const t=ac.currentTime;nz(t,.5,'lowpass',900,.7,mus.master,.7);nz(t+.08,.35,'highpass',5000,.7,mus.master,.2)}}
+function fireworks(){
+  for(let i=fw.length-1;i>=0;i--){const p=fw[i];
+    if(p.r){p.y-=11;c.strokeStyle=ink;c.lineWidth=2;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x,p.y+16);c.stroke();if(p.y<=p.ty){fw.splice(i,1);burst(p.tx,p.ty)}continue}
+    p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.07;p.l-=.014;if(p.l<=0){fw.splice(i,1);continue}
+    c.globalAlpha=Math.min(1,p.l*1.6);c.strokeStyle=p.col;c.lineWidth=3;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*3,p.y-p.vy*3);c.stroke()}
+  c.globalAlpha=1;
+}
+$$('[data-mood]').forEach(b=>b.addEventListener('click',()=>{
+  mood=b.dataset.mood;calm=rm||mood==='serious';
+  $$('[data-mood]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  document.body.classList.toggle('serious',mood==='serious');document.body.classList.toggle('silly',mood==='silly');
+  $('#hint').textContent=mood!=='silly'?'':rm?'Reduce motion is on, so I\'ll behave.':'Tap the sky.';
+  if(mood==='silly'&&!rm&&W<=860)setTimeout(()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'}),60);
+  fw.length=0;if(mood==='silly'){flip0=performance.now()/1000+.3;launch(W*(W>860?.62:.5),W>860?H*.3:introB+90);nextFw=T+1.6}
+  requestAnimationFrame(measureIntro);
+}));
+addEventListener('pointerdown',e=>{if(mood==='silly'&&view==='home'&&!e.target.closest('a,button,h1,p,nav,.ctl'))launch(e.clientX,e.clientY+oy)});
+function frame(ms){
+  T=calm?0:ms/1000;const silly=mood==='silly'&&view==='home'&&!rm;const ns=calm?0:Math.floor(T/.11)%3;if(ns!==seed&&view==='tinkering')rt.setAttribute('seed',String(ns+1));seed=ns;
+  oy=W<=860?scrollY:0;
+  const sc=SC[view],ease=calm?1:.05;
+  for(const k of ['lean','tree','wind','run'])cur[k]+=(sc[k]-cur[k])*ease;
+  pulse*=.975;
+  const wt=calm?0:silly?Math.sin(T*1.7)*1.8:(hasP?mx:Math.sin(T*.4)*.4);wind+=(wt-wind)*(calm?1:.05);
+  const windAmt=Math.min(1,cur.wind+pulse);
+  const wide=W>860,s=wide?Math.min(1.2,H/760):Math.min(.85,W/480);
+  const flow=!wide&&view==='home';
+  const fx=wide?W*.6:W*(view==='kiteworks'?.3:.16),gy=flow?Math.max(H-24,introB+250):wide?H-56:document.documentElement.scrollHeight-24,tx=wide?W*.84:W*.78,ty=gy-160*s;
+
+  KITES.forEach((q,i)=>{
+    let x,y,z,a;
+    if(view==='home'){
+      const P=wide?[[.62,.26,28],[.74,.13,28],[.68,.5,28],[.87,.3,42]]:[[.16,.66,20],[.4,.74,18],[.64,.64,22],[.84,.74,21]];
+      const p=P[i];let py=H*p[1];if(!wide&&introB){const top=introB+50,bot=gy-130;py=top+Math.max(0,Math.min(1,(p[1]-.6)/.16))*Math.max(40,bot-top)}
+      x=W*p[0]+wind*18*s+Math.sin(T*.9+i*1.7)*8;y=py+Math.cos(T*1.1+i)*7;z=p[2]*s;a=1;
+      const lab=labels[q.k];if(lab){const L=Math.round(W*p[0])+'px',Tp=Math.round(py-z-48)+'px';if(lab.style.left!==L)lab.style.left=L;if(lab.style.top!==Tp)lab.style.top=Tp}
+    }else if(view===q.k){
+      const alt=sc.alt;x=(wide?W*.86:W*.8)-(1-alt)*W*.05+wind*40*s;y=gy-36*s-alt*((wide?gy-150:230)-36*s)+(rm?0:Math.sin(T*9)*5*s*cur.run);z=38*s*(1-.4*alt);a=1;
+      x+=(tx-12*s-x)*cur.tree;y+=(ty+6*s-y)*cur.tree;
+    }else{x=q.x+30;y=-120;z=q.s;a=0}
+    if(!q.init||calm){q.x=x;q.y=y;q.init=true}
+    else{q.vx=(q.vx+(x-q.x)*.02)*.88;q.vy=(q.vy+(y-q.y)*.02)*.88;q.x+=q.vx;q.y+=q.vy}
+    q.s+=(z-q.s)*ease;q.a+=(a-q.a)*(calm?1:.06);
+    q.lx=0;q.ly=0;q.la=0;if(silly){const ph=(T*.3+i*.27)%1;if(ph<.3){const g=ph/.3*Math.PI*2;q.lx=Math.sin(g)*52*s;q.ly=-(1-Math.cos(g))*40*s;q.la=g}}
+    
+  });
+
+  c.clearRect(0,0,W,H);c.lineCap='round';c.lineJoin='round';
+  if(night&&mood!=='serious'){c.fillStyle=ink;stars.forEach(q=>{c.globalAlpha=.35+.4*Math.abs(Math.sin(T*.8+q[2]*9));c.fillRect(q[0]*W,q[1]*H,1.6,1.6)});c.globalAlpha=1}
+  floor=gy;c.save();c.translate(0,-oy);
+  c.strokeStyle=ink;
+  line([[wide?W*.46:0,gy+2],[W*.7,gy],[W+4,gy+1]],2,700,.8);
+  if(cur.tree>.01){const g=cur.tree;c.globalAlpha=Math.min(1,g*1.5);
+    line([[tx+4*s,gy],[tx,gy-60*s*g],[tx-3*s,gy-120*s*g]],3.2,800);
+    blob(tx-14*s*g,gy-150*s*g,34*s*g,860,bg,.25);blob(tx+18*s*g,gy-158*s*g,38*s*g,880,bg,.25);blob(tx,gy-176*s*g,44*s*g,820,bg,.3);c.globalAlpha=1}
+
+  const vis=KITES.filter(q=>q.a>.02);
+  let ax=0,ay=0,tw=0;vis.forEach(q=>{ax+=q.x*q.a;ay+=q.y*q.a;tw+=q.a});ax/=tw||1;ay/=tw||1;
+  const sh=[fx-cur.lean*12*s,gy-80*s],dx=ax-sh[0],dy=ay-sh[1],dl=Math.hypot(dx,dy)||1;
+  const hand=[sh[0]+34*s,sh[1]-16*s];
+  let fr=0,up=0;
+  if(silly){const t=T-flip0;if(t>=0&&t%3.2<.85){const g=t%3.2/.85,e=g*g*(3-2*g);fr=-e*Math.PI*2;up=Math.sin(g*Math.PI)*95*s}else up=Math.abs(Math.sin(T*5))*14*s}
+  const py0=gy-58*s,cs=Math.cos(fr),sn=Math.sin(fr),hx=hand[0]-fx,hy=hand[1]-py0;
+  const held=[fx+hx*cs-hy*sn,py0-up+hx*sn+hy*cs];
+  vis.forEach(q=>{
+    const ang=calm?0:q.vx*.02+wind*.18+Math.sin(T*1.3+q.id)*.07*(1-cur.tree)+(view==='kiteworks'&&q.k==='kiteworks'?Math.sin(T*14)*.12*cur.tree:0);
+    const kx=q.x+q.lx,ky=q.y+q.ly,ka=ang+q.la;
+    const at=[kx-Math.sin(ka)*q.s*1.2,ky+Math.cos(ka)*q.s*1.2];
+    const d=Math.hypot(at[0]-held[0],at[1]-held[1]),sag=d*(.12+.06*Math.sin(T*.7+q.id))+wind*10;
+    c.globalAlpha=q.a;c.strokeStyle=ink;
+    line([held,[held[0]+(at[0]-held[0])*.35,held[1]+(at[1]-held[1])*.35+sag*.8],[held[0]+(at[0]-held[0])*.7,held[1]+(at[1]-held[1])*.7+sag*.5],at],1.4,900+q.id,.4);
+    q.k==='kiteworks'?box(kx,ky,q.s,ka,q.id):kite(kx,ky,q.s,ka,q.col,q.id);c.globalAlpha=1;
+  });
+  c.save();c.translate(fx,py0-up);c.rotate(fr);c.translate(-fx,-py0);
+  fig(fx,gy,s,cur.lean,hand,200,false,silly&&!fr?1:cur.run);c.restore();
+  if(silly&&T>nextFw){launch(W*(W>860?.52+Math.random()*.4:.15+Math.random()*.7),W>860?H*(.12+Math.random()*.35):introB+40+Math.random()*Math.max(40,gy-introB-160));nextFw=T+1.4+Math.random()*1.6}
+  if(view==='home')fireworks();else fw.length=0;
+  if(cur.tree>.01){c.globalAlpha=cur.tree;fig(fx-60*s,gy,s*.92,0,null,400,true);c.globalAlpha=1}
+  c.restore();
+
+  if(sOn&&ng&&(++aT%6===0)){const t=ac.currentTime,e=EN[view]||EN.home;ng.gain.setTargetAtTime(.05+.3*windAmt,t,.4);ff.frequency.setTargetAtTime(280+900*windAmt,t,.4);mus.mf.frequency.setTargetAtTime(e.cut+windAmt*1600,t,.6);arpP=e.arp*.55+windAmt*.35}
+  requestAnimationFrame(frame);
+}
+route();
+requestAnimationFrame(frame);
+
+// New Substack posts add themselves. The typed list stays if this fails.
+(async()=>{try{
+  const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://benkite.substack.com/feed'),{signal:AbortSignal.timeout(6000)});
+  const d=await r.json(),ul=$('#posts'),M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+  const slug=u=>u.split('?')[0].replace(/\/$/,'').split('/').pop(),have=new Set([...ul.querySelectorAll('a')].map(a=>slug(a.href)));
+  d.items.filter(p=>p.link.startsWith('https://benkite.substack.com/p/')&&p.pubDate.slice(0,10)>ul.dataset.latest&&!have.has(slug(p.link)))
+   .sort((a,b)=>a.pubDate.localeCompare(b.pubDate)).forEach(p=>{
+    const li=document.createElement('li'),when=document.createElement('span'),a=document.createElement('a'),t=document.createElement('textarea');
+    t.innerHTML=p.title;when.className='d';when.textContent=M[+p.pubDate.slice(5,7)-1]+' '+p.pubDate.slice(0,4);a.href=p.link.split('?')[0];a.textContent=t.value;
+    li.append(when,a);ul.prepend(li)});
+}catch(e){}})();
+}
 </script>
-<!-- Vercel Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
