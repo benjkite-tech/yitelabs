@@ -265,3 +265,10 @@ The full voice is in `VOICE.md`. For display copy:
 - **Claude skill:** `brand/skill/ben-kite-brand/`, rebuilt from this folder and uploaded to Claude. Never edit the skill on its own.
 - **Voice:** `VOICE.md` here. The `ben-writing-style` skill is built from it by `build.sh`, so they can't drift apart.
 - **Old brand:** `archive/`, kept for the story.
+
+## Keeping the kites in check
+
+- One kite for one idea. The red diamond is Ben, the box kite is Kite Works.
+- No kite puns in copy. No "soaring", no "take flight".
+- Someone is always holding the string.
+- Banners carry one to three kites.

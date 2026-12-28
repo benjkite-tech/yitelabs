@@ -44,7 +44,7 @@ def linkedin():
 def x():
     random.seed(11); ink='#F1EBDD'; o=''
     o+=text(80,140,"Here to have fun, learn",72,ink)+text(80,222,"and meet people.",72,ink)+text(84,290,"Business, tech, sport, family and AI.",34,ink)
-    for (fx,s,kx,ky,ks,a) in [(540,.7,640,372,.34,30),(690,.95,850,335,.5,22),(880,.75,975,90,.62,-14),(1060,1.15,1215,128,1.05,24),(1250,.85,1395,300,.55,40),(1385,.7,1410,70,.66,18)]:
+    for (fx,s,kx,ky,ks,a) in [(700,.8,860,330,.55,22),(930,1.2,1130,135,1.15,24),(1240,.95,1390,235,.7,34)]:
         k,b=kite(kx,ky,ks,a,'#2E5BD8',ink,tail=ks>.45,w=3); o+=k
         f,h=fig(fx,462,s,ink,lean=4); o+=f+curve(h,((h[0]+b[0])/2+40,(h[1]+b[1])/2+30),(round(b[0]),round(b[1])),ink)
     o+=ground(470,1500,462,ink)
