@@ -33,14 +33,11 @@ def ground(x1,x2,y,ink): return P(wob([(x1+(x2-x1)*i/6,y+random.uniform(-2,2)) f
 def text(x,y,t,sz,ink): return f'<text x="{x}" y="{y}" font-size="{sz}" fill="{ink}">{t}</text>'
 
 def linkedin():
-    random.seed(4); ink='#0D1C29'; o=''
-    o+=text(470,150,"Strategy, ops",86,ink)+text(470,242,"and AI.",86,ink)+text(470,306,"benkite.co",30,ink)
-    k,b=kite(1462,112,1.55,28,'#E8401C',ink); o+=k
-    o+=ground(1080,1584,370,ink)
-    f,h=fig(1270,370,1.25,ink,hand=(38,-86),lean=6); o+=f+curve(h,(1420,250),(round(b[0]),round(b[1])),ink,2.4)
-    f,_=fig(1180,370,1.05,ink,hand=(30,-112),other=(-26,-60)); o+=f
-    f,_=fig(1108,370,.9,ink,hand=(36,-72),other=(-24,-92)); o+=f
-    return 1584,396,'#A9D2EE',o,"Strategy, ops and AI. Three stick figures and a red kite."
+    random.seed(9); ink='#0D1C29'; o=''
+    o+=text(470,150,"Strategy, ops",86,ink)+text(470,242,"and AI.",86,ink)+text(472,310,"Melbourne · benkite.co",30,ink)
+    for kx,ky,ks,a,col in [(1140,230,.8,18,'#2E5BD8'),(1262,120,.9,24,'#F2B705'),(1385,215,.75,28,'#1F8A55'),(1490,95,1.15,30,'#E8401C')]:
+        k,b=kite(kx,ky,ks,a,col,ink,tail=False); o+=k+curve((round(b[0]),round(b[1])),(round(b[0])-70,330),(1060,396),ink,1.6)
+    return 1584,396,'#A9D2EE',o,"Strategy, ops and AI. Melbourne. Four kites in blue, yellow, green and red."
 def x():
     random.seed(11); ink='#F1EBDD'; o=''
     o+=text(80,140,"Here to have fun, learn",72,ink)+text(80,222,"and meet people.",72,ink)+text(84,290,"Business, tech, sport, family and AI.",34,ink)

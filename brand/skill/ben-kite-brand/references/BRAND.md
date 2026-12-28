@@ -255,7 +255,7 @@ The full voice is in `VOICE.md`. For display copy:
 - No AI-only positioning. AI is the current chapter.
 - No cream-paper, Bebas or Space Grotesk look. That was the old brand.
 - No neo-brutalist shadows, sticker piles or gradient washes.
-- No more than one kite colour per piece, apart from the home sky.
+- No more than one kite colour per piece, apart from the home sky and the LinkedIn banner that mirrors it.
 - No fake handwriting fonts. It's Ben's hand or nothing.
 
 ---
