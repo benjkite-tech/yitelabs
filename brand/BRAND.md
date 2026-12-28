@@ -153,7 +153,7 @@ Menu order: Thinking, Tinkering, About me, Kite Works.
 
 ### Banners
 
-`python3 brand/tools/banners.py` draws them. Each tells the channel's job with a picture: a few people and one big kite (LinkedIn), a crowd all flying (X), someone still building their kite (GitHub). Keep words clear of the bottom left, where profile photos sit.
+`python3 brand/tools/banners.py` draws them. Each tells the channel's job with a picture: a few people and one big kite (LinkedIn), three people, three kites (X), someone still building their kite (GitHub). Keep words clear of the bottom left, where profile photos sit.
 
 ### Tool icons
 
@@ -239,6 +239,7 @@ The full voice is in `VOICE.md`. For display copy:
 | Kite Works mark | SVG | `assets/box-kite-mark.svg` |
 | Substack header | 1100 × 220 | `assets/substack-header.png` |
 | Square logo | 512 × 512 | `assets/logo-square.png` |
+| Kite Works LinkedIn logo | 400 × 400 | `assets/kite-works-logo.png` |
 | Profile photo | 400 × 400 | `assets/ben-kite-profile.jpg` |
 | Kite mark / favicon | SVG | `assets/kite-mark.svg` |
 | "Made by Ben Kite" badge | Paste before `</body>` in each tool | `assets/made-by-ben-kite-badge.html` |
