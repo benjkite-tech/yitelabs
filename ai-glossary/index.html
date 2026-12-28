@@ -7,341 +7,64 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="description" content="A no-circus guide to the AI terms that matter when you actually have to buy, build or run this stuff.">
   <style>
-    :root {
-      --bg: #faf7ef;
-      --ink: #1d140f;
-      --muted: #675b51;
-      --line: rgba(29, 20, 15, 0.14);
-      --card: #fffdf8;
-      --card-soft: #f3eadc;
-      --accent: #e85d2a;
-      --accent-dark: #7b2e18;
-      --green: #53654c;
-      --shadow: 0 20px 60px rgba(29, 20, 15, 0.10);
-      --radius: 24px;
-      --max: 1180px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at top left, rgba(232, 93, 42, 0.12), transparent 34rem),
-        radial-gradient(circle at 90% 12%, rgba(83, 101, 76, 0.13), transparent 28rem),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.52;
-    }
-    a { color: inherit; }
-    .shell { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(250, 247, 239, 0.86);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .brand {
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      font-size: 1.08rem;
-    }
-    .updated {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-left: 12px;
-      font-weight: 500;
-      letter-spacing: 0;
-    }
-    .links { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-    .links a {
-      color: var(--muted);
-      text-decoration: none;
-      padding: 8px 10px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-    }
-    .links a:hover { background: rgba(29, 20, 15, 0.07); color: var(--ink); }
-    .hero {
-      padding: clamp(64px, 10vw, 110px) 0 48px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 8px 12px;
-      margin-bottom: 22px;
-      color: var(--muted);
-      background: rgba(255,255,255,.42);
-      font-size: .9rem;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 8px; height: 8px;
-      border-radius: 999px;
-      background: var(--accent);
-    }
-    h1 {
-      font-size: clamp(3.25rem, 9vw, 8.4rem);
-      line-height: .86;
-      letter-spacing: -0.085em;
-      margin: 0;
-      max-width: 980px;
-    }
-    .subtitle {
-      margin-top: 28px;
-      max-width: 850px;
-    }
-    .subtitle p {
-      margin: 0;
-      color: var(--muted);
-      font-size: clamp(1.12rem, 2vw, 1.45rem);
-    }
-    .content-section {
-      padding: 52px 0;
-      border-top: 1px solid var(--line);
-    }
-    .section-kicker {
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: .14em;
-      font-size: .75rem;
-      font-weight: 900;
-      margin-bottom: 12px;
-    }
-    h2 {
-      font-size: clamp(2rem, 4.2vw, 4rem);
-      line-height: .96;
-      letter-spacing: -0.06em;
-      margin: 0 0 16px;
-      max-width: 920px;
-    }
-    .lead {
-      color: var(--muted);
-      max-width: 800px;
-      font-size: 1.08rem;
-      margin: 0 0 26px;
-    }
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: var(--card);
-      box-shadow: 0 12px 30px rgba(29, 20, 15, 0.05);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 720px;
-    }
-    th, td {
-      text-align: left;
-      vertical-align: top;
-      padding: 16px 18px;
-      border-bottom: 1px solid var(--line);
-    }
-    tr:last-child th, tr:last-child td { border-bottom: 0; }
-    th {
-      width: 26%;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      background: rgba(244,234,220,.45);
-    }
-    td { color: var(--muted); }
-    .quote {
-      margin-top: 24px;
-      background: var(--ink);
-      color: var(--bg);
-      border-radius: 30px;
-      padding: clamp(26px, 5vw, 48px);
-      font-size: clamp(1.55rem, 3.5vw, 3.2rem);
-      line-height: 1;
-      letter-spacing: -0.06em;
-      font-weight: 900;
-    }
-    .compressed {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-    .mini-card, .change-card, .dist-card, .term-card {
-      background: rgba(255, 253, 248, .88);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: 0 12px 30px rgba(29, 20, 15, 0.045);
-    }
-    .mini-card {
-      padding: 20px;
-    }
-    .mini-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.12rem;
-      letter-spacing: -0.04em;
-    }
-    .mini-card p { margin: 0; color: var(--muted); }
-    .change-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .change-card {
-      padding: 22px;
-    }
-    .change-card h3 {
-      margin: 0 0 12px;
-      letter-spacing: -0.04em;
-    }
-    .change-card ul {
-      margin: 0;
-      padding-left: 1.1rem;
-      color: var(--muted);
-    }
-    .change-card li { margin: 8px 0; }
-    .term-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .term-card {
-      padding: 24px;
-    }
-    .term-card h3 {
-      margin: 0 0 10px;
-      font-size: 1.6rem;
-      line-height: 1;
-      letter-spacing: -0.055em;
-    }
-    .definition {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
-    .term-section { margin-top: 14px; }
-    .term-section span {
-      display: inline-flex;
-      text-transform: uppercase;
-      letter-spacing: .13em;
-      color: var(--accent);
-      font-size: .68rem;
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-    .term-section p {
-      margin: 0;
-      color: var(--muted);
-    }
-    .owner {
-      border-top: 1px solid var(--line);
-      padding-top: 14px;
-    }
-    .owner span {
-      color: var(--green);
-    }
-    .dist-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .dist-card {
-      padding: 22px;
-    }
-    .dist-card h3 {
-      margin: 0 0 8px;
-      letter-spacing: -0.04em;
-    }
-    .dist-card p {
-      margin: 0;
-      color: var(--muted);
-    }
-    .loop-words {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 26px;
-    }
-    .loop-word {
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--card-soft);
-      padding: 18px;
-    }
-    .loop-word strong {
-      display: block;
-      letter-spacing: -0.04em;
-      font-size: 1.2rem;
-      margin-bottom: 4px;
-    }
-    .loop-word span { color: var(--muted); }
-    .remember-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 14px;
-    }
-    .remember-card {
-      background: var(--ink);
-      color: var(--bg);
-      border-radius: 22px;
-      min-height: 230px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-    }
-    .remember-card span {
-      color: var(--accent);
-      font-weight: 900;
-      font-size: 2.3rem;
-      line-height: 1;
-    }
-    .remember-card h3 {
-      margin: auto 0 10px;
-      font-size: 1.1rem;
-      letter-spacing: -0.04em;
-    }
-    .remember-card p {
-      color: rgba(250,247,239,.72);
-      margin: 0;
-      font-size: .94rem;
-    }
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 34px 0;
-      color: var(--muted);
-      font-size: .92rem;
-    }
-    @media (max-width: 960px) {
-      header { position: static; }
-      .links { display: none; }
-      .compressed, .change-grid, .dist-grid, .remember-grid, .loop-words { grid-template-columns: repeat(2, 1fr); }
-      .term-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 620px) {
-      .shell { width: min(100% - 22px, var(--max)); }
-      .hero { padding-top: 54px; }
-      h1 { font-size: clamp(3.1rem, 18vw, 5.2rem); }
-      .compressed, .change-grid, .dist-grid, .remember-grid, .loop-words { grid-template-columns: 1fr; }
-      .remember-card { min-height: 170px; }
-      th, td { padding: 14px; }
-      .updated { display:block; margin-left:0; margin-top:2px; }
-    }
+    :root{--bg:#A9D2EE;--ink:#0D1C29;--soft:#34495A;--rule:#86B6D6;--card:#D4E8F6;
+      --font:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--max:1080px}
+    [data-sky="dawn"]{--bg:#F4D6BE;--ink:#21160F;--soft:#6B5446;--rule:#E2BFA4;--card:#FBEBDD}
+    [data-sky="dusk"]{--bg:#EFAE86;--ink:#22140C;--soft:#5E3A28;--rule:#D99470;--card:#F7CDB2}
+    [data-sky="night"]{--bg:#1A2136;--ink:#F1EBDD;--soft:#A8B0C6;--rule:#353E5C;--card:#262E47}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 var(--font)}
+    a{color:inherit;text-underline-offset:3px}
+    .shell{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+    .nav{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;padding:22px 0 14px;border-bottom:2px solid var(--ink)}
+    .brand{font-size:24px}.brand a{text-decoration:none}
+    .brand .i{position:relative;display:inline-block;color:transparent}
+    .brand .i::before{content:'ı';position:absolute;left:0;color:var(--ink)}
+    .brand .i svg{color:var(--ink);position:absolute;left:50%;top:-.3em;width:.4em;height:.66em;transform:translateX(-50%);overflow:visible}
+    .updated{color:var(--soft);font-size:15px;margin-left:14px;font-variant:small-caps}
+    .links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:16px}
+    .hero{padding:56px 0 34px}
+    .eyebrow,.section-kicker{color:var(--soft);font-variant:small-caps;font-size:18px;margin:0 0 6px}
+    h1,h2,h3{font-weight:400;line-height:1.1;margin:0 0 .5em}
+    h1{font-size:clamp(46px,7vw,88px)} h2{font-size:clamp(30px,3.6vw,44px)} h3{font-size:25px}
+    .subtitle p,.lead{color:var(--soft);max-width:760px;margin:0 0 24px}
+    .subtitle p{font-size:clamp(21px,2.2vw,26px);line-height:1.45}
+    .content-section{padding:44px 0;border-top:1px solid var(--rule)}
+    .table-wrap{overflow-x:auto;background:var(--card);border:2px solid var(--ink);border-radius:6px}
+    table{width:100%;border-collapse:collapse;min-width:680px;font-size:17px}
+    th,td{text-align:left;vertical-align:top;padding:13px 16px;border-bottom:1px solid var(--rule)}
+    tr:last-child th,tr:last-child td{border-bottom:0} th{width:26%;font-weight:700}
+    .quote{margin:28px 0 0;padding:4px 0 4px 20px;border-left:3px solid var(--ink);font-size:clamp(24px,3vw,34px);line-height:1.3}
+    .compressed,.change-grid,.dist-grid,.remember-grid,.loop-words,.term-grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .term-grid,.compressed{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .loop-words{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:26px}
+    .term-grid+.term-grid{margin-top:16px}
+    .mini-card,.change-card,.dist-card,.term-card,.loop-word,.remember-card{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:20px 22px}
+    .mini-card p,.change-card ul,.dist-card p,.remember-card p,.loop-word span,.term-section p,.definition{margin:0;color:var(--soft);font-size:17px}
+    .change-card ul{padding-left:1.1rem} .definition{margin-bottom:14px;color:var(--ink);font-size:19px}
+    .term-section{margin-top:12px}.term-section span{display:block;font-variant:small-caps;font-size:17px}
+    .owner{border-top:1px solid var(--rule);padding-top:10px}
+    .loop-word strong{display:block;font-size:22px}
+    .remember-card span{display:block;font-size:34px;line-height:1;margin-bottom:12px}
+    footer{border-top:1px solid var(--rule);padding:28px 0 44px;color:var(--soft);font-size:16px}
+    @media(max-width:900px){.change-grid,.dist-grid,.remember-grid,.loop-words{grid-template-columns:repeat(2,minmax(0,1fr))}.term-grid,.compressed{grid-template-columns:1fr}}
+    @media(max-width:620px){body{font-size:18px}.links{display:none}.change-grid,.dist-grid,.remember-grid,.loop-words{grid-template-columns:1fr}.updated{display:block;margin:0}th,td{padding:11px 12px}}
   </style>
+  <script>(function(){var h=+new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',hour:'numeric',hourCycle:'h23'}).format(new Date());
+    var s=h>=5&&h<8?'dawn':h>=8&&h<17?'day':h>=17&&h<20?'dusk':'night';document.documentElement.setAttribute('data-sky',s)})();</script>
+  <link rel="canonical" href="https://benkite.co/ai-glossary/">
+  <meta property="og:title" content="The Operator’s AI Glossary | Ben Kite">
+  <meta property="og:description" content="A no-circus guide to the AI terms that matter when you actually have to buy, build or run this stuff.">
+  <meta property="og:image" content="https://benkite.co/og-image.png">
+  <meta property="og:url" content="https://benkite.co/ai-glossary/">
+  <meta property="og:type" content="article">
 </head>
 <body>
   <header>
     <div class="shell nav">
-      <div class="brand"><a href="/#tinkering" style="color:inherit">Ben Kite</a> <span class="updated">Last updated: 9 July 2026</span></div>
+      <div class="brand"><a href="/" aria-label="Ben Kite, home">Ben K<span class="i">i<svg aria-hidden="true" viewBox="0 0 40 70"><g><path d="M20 3 L36 21 L20 41 L4 21 Z" fill="#E8401C" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 41 C 15 50, 25 55, 18 68" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g></svg></span>te</a> <span class="updated">Last updated: 9 July 2026</span></div>
       <nav class="links" aria-label="Page navigation">
+        <a href="/#tinkering">Back to tinkering</a>
         <a href="#index">Index</a>
         <a href="#stack">Stack</a>
         <a href="#engine">Engine</a>
@@ -981,7 +704,7 @@
     <section class="content-section">
       <div class="shell">
         <div class="section-kicker">Remember this</div>
-        <h2>If you only remember five things</h2>
+        <h2>If you only remember six things</h2>
         <div class="remember-grid">
           <div class="remember-card"><span>1</span><h3>The model is not the system.</h3><p>The system is the model plus context, tools, rules, checks and ownership.</p></div>
           <div class="remember-card"><span>2</span><h3>The harness is where most of the real work lives.</h3><p>Skip it and you ship chaos.</p></div>
