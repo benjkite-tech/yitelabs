@@ -28,7 +28,7 @@ Before anything else, ask what can go and what could be misread.
 
 - "Some work better than others. All in the name of tinkering."
 - "Some of these pieces make me wince, but I guess that's the time capsule working!"
-- "I like being where a business is working out what's next, chaos included."
+- "I love being where a business is working out what comes next, chaos and change included."
 
 ## Feedback
 
