@@ -23,9 +23,9 @@ Keep learning, meet good people and stay able to adapt to whatever comes next. T
 | Place | Job | What goes there | Line | Kite |
 |---|---|---|---|---|
 | benkite.au | Central hub, for visibility and accountability | Writing, tools and links to everything else | the home lead line | all four |
-| X | Learn, and meet people at the edge of the field | Tech, business and AI notes, replies, the odd unfiltered thought | "Learning out loud." | blue |
-| LinkedIn | Stay connected and show I'm current | An occasional post on something I've seen or tried | "Working on what comes next." | red |
-| GitHub | Show I'm a builder, even to non-technical people | The default home for anything I build, explained in plain words | "Not an engineer. Building anyway." | yellow |
+| X | Learn, and meet people at the edge of the field | Tech, business and AI notes, replies, the odd unfiltered thought | "Here to have fun, learn and meet people." | blue |
+| LinkedIn | Stay connected and show I'm current | An occasional post on something I've seen or tried | "Strategy, ops and AI." | red |
+| GitHub | Show I'm a builder, even to non-technical people | The default home for anything I build, explained in plain words | "All in the name of tinkering." | yellow |
 | Substack | The longer thought | What I tried and what broke | "notes from the field" | red, the wordmark kite |
 
 The loop: learn on X, build on GitHub, write what stuck on Substack, share it on LinkedIn, collect it on benkite.au.
@@ -223,7 +223,7 @@ The full voice is in `VOICE.md`. For display copy:
 - "I love being where a business is working out what comes next, chaos and change included."
 - "I'm based in Melbourne. I'm in a full-time role, so I'm not taking on work, but I'm always keen to meet new folks."
 - Kite Works: "Helping businesses build and improve what comes next. Hands-on strategy, ops and AI support. Done around other roles. Not currently taking on work."
-- "Learning out loud." · "Working on what comes next." · "Not an engineer. Building anyway."
+- "Here to have fun, learn and meet people." · "Strategy, ops and AI." · "All in the name of tinkering."
 
 ---
 
