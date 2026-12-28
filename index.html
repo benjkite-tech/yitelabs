@@ -71,6 +71,8 @@ body.silly.home{cursor:crosshair}
 body.home .kl{display:none}
 #home .intro{padding-bottom:12px}
 }
+.play summary{display:none}
+@media(max-width:860px){.play summary{display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:3px}.play summary::-webkit-details-marker{display:none}.play summary::after{content:"+";font-size:20px}.play[open] summary::after{content:"\2212"}#clock{display:none}.picks{margin:.1em 0 .4em}#home .intro{padding-top:28px}}
 </style>
 <section class="view" id="home" aria-label="Home">
   <div class="intro">
@@ -79,12 +81,12 @@ body.home .kl{display:none}
     <p class="lede3">This is where I think and tinker in public. It keeps me honest and keeps me experimenting.</p>
     <nav class="picks" aria-label="Sections"><a href="#thinking"><i class="dm" style="background:var(--blue)"></i>thinking</a><a href="#tinkering"><i class="dm" style="background:var(--yel)"></i>tinkering</a><a href="#about"><i class="dm" style="background:var(--red)"></i>about me</a><a href="#kiteworks"><i class="dm" style="background:var(--red);transform:none"></i>Kite Works</a></nav>
     <p class="else">Find me on <a href="https://x.com/bjkite1">X</a>, <a href="https://www.linkedin.com/in/ben-kite-bizops">LinkedIn</a> and <a href="https://github.com/benjkite-tech">GitHub</a>.</p>
-    <div class="corner">
+    <details class="corner play" open><summary>Play with the sky</summary>
       <p class="small" id="clock">The sky here is roughly the one outside my window in Melbourne.</p>
       <div class="ctl" role="group" aria-label="Sky"><span>Sky</span><button type="button" data-sky="dawn">dawn</button><button type="button" data-sky="day">day</button><button type="button" data-sky="dusk">dusk</button><button type="button" data-sky="night">night</button></div>
       <div class="ctl" role="group" aria-label="Mood"><span>Mood</span><button type="button" data-mood="serious" aria-pressed="false">serious</button><button type="button" data-mood="normal" aria-pressed="true">normal</button><button type="button" data-mood="silly" aria-pressed="false">silly</button><span id="hint" aria-live="polite"></span></div>
       <div class="ctl"><span>Sound</span><button type="button" class="snd" aria-pressed="false">off</button></div>
-    </div>
+    </details>
   </div>
 </section>
 <a class="kl" data-for="thinking" href="#thinking"><i class="dm" style="background:var(--blue)"></i>thinking</a>
@@ -374,7 +376,9 @@ addEventListener('hashchange',route);
 let mx=0,hasP=false,pulse=0;
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=(e.clientX/W-.5)*2;hasP=true}});
 $$('.tool').forEach(a=>{a.addEventListener('pointerenter',()=>{pulse=1});a.addEventListener('focus',()=>{pulse=1})});
-const rt=document.getElementById('rt');let introB=0,floor=0,oy=0;
+const rt=document.getElementById('rt');
+const small=matchMedia('(max-width:860px)'),play=$('.play'),fold=()=>{play.open=!small.matches};fold();small.addEventListener('change',fold);
+let introB=0,floor=0,oy=0;
 function measureIntro(){const e=$('#home .intro'),h=$('#home');if(view!=='home'){h.style.minHeight='';return}
   introB=e.getBoundingClientRect().bottom+scrollY;h.style.minHeight=W<=860?Math.max(H-24,introB+250)+24+'px':''}
 if(window.ResizeObserver)new ResizeObserver(()=>measureIntro()).observe($('#home .intro'));
