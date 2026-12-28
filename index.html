@@ -120,7 +120,8 @@ body:not(.home) .top{display:flex}
 @media(max-width:420px){.shelf{grid-template-columns:minmax(0,1fr)}}
 .d{font-variant:small-caps;letter-spacing:.04em;color:var(--soft);font-size:17px;margin-right:.6em;text-transform:lowercase}
 .me{display:block;width:180px;height:180px;object-fit:cover;border:1.5px solid var(--ink);border-radius:50%;margin:0 0 1em}
-@media(max-width:860px){.top{padding:8px 18px}.sec{width:auto;margin:0 18px;padding:110px 0 55vh}.sec>*{background:var(--bg);box-shadow:0 0 0 18px var(--bg)}}
+@media(pointer:coarse){.top{row-gap:0;padding-top:2px;padding-bottom:2px}.top a,.top button{display:inline-flex;align-items:center;min-height:44px}.sec a:not(.tc),.else a{padding-top:12px;padding-bottom:12px}.sec li{margin:.7em 0}}
+@media(max-width:860px){.top{padding:8px 18px}.sec{width:auto;margin:0 18px;padding:110px 0 300px}.sec>*{background:var(--bg);box-shadow:0 0 0 18px var(--bg)}}
 </style>
 <nav class="top" aria-label="Sections">
   <a class="home" href="#home" aria-label="Ben Kite, home">Ben Kite</a>
@@ -397,14 +398,15 @@ $$('[data-mood]').forEach(b=>b.addEventListener('click',()=>{
   mood=b.dataset.mood;calm=rm||mood==='serious';
   $$('[data-mood]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   document.body.classList.toggle('serious',mood==='serious');document.body.classList.toggle('silly',mood==='silly');
-  $('#hint').textContent=mood==='silly'&&!rm?'Tap the sky.':'';
+  $('#hint').textContent=mood!=='silly'?'':rm?'Reduce motion is on, so I\'ll behave.':'Tap the sky.';
+  if(mood==='silly'&&!rm&&W<=860)setTimeout(()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'}),60);
   fw.length=0;if(mood==='silly'){flip0=performance.now()/1000+.3;launch(W*(W>860?.62:.5),W>860?H*.3:introB+90);nextFw=T+1.6}
   requestAnimationFrame(measureIntro);
 }));
-addEventListener('pointerdown',e=>{if(mood==='silly'&&view==='home'&&!e.target.closest('a,button,.intro'))launch(e.clientX,e.clientY+oy)});
+addEventListener('pointerdown',e=>{if(mood==='silly'&&view==='home'&&!e.target.closest('a,button,h1,p,nav,.ctl'))launch(e.clientX,e.clientY+oy)});
 function frame(ms){
   T=calm?0:ms/1000;const silly=mood==='silly'&&view==='home'&&!rm;const ns=calm?0:Math.floor(T/.11)%3;if(ns!==seed&&view==='tinkering')rt.setAttribute('seed',String(ns+1));seed=ns;
-  oy=W<=860&&view==='home'?scrollY:0;
+  oy=W<=860?scrollY:0;
   const sc=SC[view],ease=calm?1:.05;
   for(const k of ['lean','tree','wind','run'])cur[k]+=(sc[k]-cur[k])*ease;
   pulse*=.975;
@@ -412,7 +414,7 @@ function frame(ms){
   const windAmt=Math.min(1,cur.wind+pulse);
   const wide=W>860,s=wide?Math.min(1.2,H/760):Math.min(.85,W/480);
   const flow=!wide&&view==='home';
-  const fx=wide?W*.6:W*(view==='kiteworks'?.3:.16),gy=flow?Math.max(H-24,introB+250):H-(wide?56:24),tx=wide?W*.84:W*.78,ty=gy-160*s;
+  const fx=wide?W*.6:W*(view==='kiteworks'?.3:.16),gy=flow?Math.max(H-24,introB+250):wide?H-56:document.documentElement.scrollHeight-24,tx=wide?W*.84:W*.78,ty=gy-160*s;
 
   KITES.forEach((q,i)=>{
     let x,y,z,a;
@@ -422,7 +424,7 @@ function frame(ms){
       x=W*p[0]+wind*18*s+Math.sin(T*.9+i*1.7)*8;y=py+Math.cos(T*1.1+i)*7;z=p[2]*s;a=1;
       const lab=labels[q.k];if(lab){const L=Math.round(W*p[0])+'px',Tp=Math.round(py-z-48)+'px';if(lab.style.left!==L)lab.style.left=L;if(lab.style.top!==Tp)lab.style.top=Tp}
     }else if(view===q.k){
-      const alt=sc.alt;x=(wide?W*.86:W*.8)-(1-alt)*W*.05+wind*40*s;y=gy-36*s-alt*(gy-150-36*s)+(rm?0:Math.sin(T*9)*5*s*cur.run);if(!wide&&view!=='kiteworks')y=Math.max(y,H*.45+70);z=38*s*(1-.4*alt);a=1;
+      const alt=sc.alt;x=(wide?W*.86:W*.8)-(1-alt)*W*.05+wind*40*s;y=gy-36*s-alt*((wide?gy-150:230)-36*s)+(rm?0:Math.sin(T*9)*5*s*cur.run);z=38*s*(1-.4*alt);a=1;
       x+=(tx-12*s-x)*cur.tree;y+=(ty+6*s-y)*cur.tree;
     }else{x=q.x+30;y=-120;z=q.s;a=0}
     if(!q.init||calm){q.x=x;q.y=y;q.init=true}
