@@ -34,7 +34,7 @@ def text(x,y,t,sz,ink): return f'<text x="{x}" y="{y}" font-size="{sz}" fill="{i
 
 def linkedin():
     random.seed(4); ink='#0D1C29'; o=''
-    o+=text(470,150,"Strategy, ops",86,ink)+text(470,242,"and AI.",86,ink)+text(470,306,"benkite.au",30,ink)
+    o+=text(470,150,"Strategy, ops",86,ink)+text(470,242,"and AI.",86,ink)+text(470,306,"benkite.co",30,ink)
     k,b=kite(1462,112,1.55,28,'#E8401C',ink); o+=k
     o+=ground(1080,1584,370,ink)
     f,h=fig(1270,370,1.25,ink,hand=(38,-86),lean=6); o+=f+curve(h,(1420,250),(round(b[0]),round(b[1])),ink,2.4)
@@ -51,7 +51,7 @@ def x():
     return 1500,500,'#1A2136',o,"Here to have fun, learn and meet people. A crowd of stick figures flying blue kites."
 def github():
     random.seed(7); ink='#22140C'; o=''
-    o+=text(60,128,"All in the name",76,ink)+text(60,214,"of tinkering.",76,ink)+text(62,272,"Ben Kite · benkite.au",26,ink)
+    o+=text(60,128,"All in the name",76,ink)+text(60,214,"of tinkering.",76,ink)+text(62,272,"Ben Kite · benkite.co",26,ink)
     o+=ground(640,1280,286,ink)
     # builder crouched over a half-made kite
     r=15; o+=P(wob([(742+r*math.cos(i/9*6.283),182+r*math.sin(i/9*6.283)) for i in range(10)],1.5),ink,4)

@@ -22,13 +22,13 @@ Keep learning, meet good people and stay able to adapt to whatever comes next. T
 
 | Place | Job | What goes there | Line | Kite |
 |---|---|---|---|---|
-| benkite.au | Central hub, for visibility and accountability | Writing, tools and links to everything else | the home lead line | all four |
+| benkite.co | Central hub, for visibility and accountability | Writing, tools and links to everything else | the home lead line | all four |
 | X | Learn, and meet people at the edge of the field | Tech, business and AI notes, replies, the odd unfiltered thought | "Here to have fun, learn and meet people." | blue |
 | LinkedIn | Stay connected and show I'm current | An occasional post on something I've seen or tried | "Strategy, ops and AI." | red |
 | GitHub | Show I'm a builder, even to non-technical people | The default home for anything I build, explained in plain words | "All in the name of tinkering." | yellow |
 | Substack | The longer thought | What I tried and what broke | "notes from the field" | red, the wordmark kite |
 
-The loop: learn on X, build on GitHub, write what stuck on Substack, share it on LinkedIn, collect it on benkite.au.
+The loop: learn on X, build on GitHub, write what stuck on Substack, share it on LinkedIn, collect it on benkite.co.
 
 People come first. Posting starts conversations; it doesn't replace them. My employer's work, customers and defence topics stay off all of it unless already public and cleared.
 
@@ -51,9 +51,9 @@ This is where I think and tinker in public. It keeps me honest and keeps me expe
 
 - **In words, it's always Ben Kite.** Site title, Substack, LinkedIn, X, email signature, share cards.
 - **The mark is the kite over the "i" in Kite.** A small red kite on a short string replaces the dot. The joke explains itself because the word already is "kite".
-- **yite is retired.** It survives only in the domain. The site is benkite.au. yitelabs.co only redirects there.
+- **yite is retired.** It survives only in the domain. The site is benkite.co. yitelabs.co only redirects there.
 - **Ben Kite is the public brand.** Site, writing, tools and socials. The tools say "made by Ben Kite".
-- **Kite Works is the consulting brand** (working name): ad-hoc work, done around other roles. For now it's a holding page on benkite.au that says it isn't taking on work. Its mark is a red box kite (`assets/box-kite-mark.svg`): built from parts, with room for more people. It stays off social profiles, print and paid anything until a trademark check clears the name.
+- **Kite Works is the consulting brand** (working name): ad-hoc work, done around other roles. For now it's a holding page on benkite.co that says it isn't taking on work. Its mark is a red box kite (`assets/box-kite-mark.svg`): built from parts, with room for more people. It stays off social profiles, print and paid anything until a trademark check clears the name.
 - **Yite Labs is a name on paperwork only**, for current contracts, invoices and the resume. It retires when that work wraps up.
 - **A tool with real users, money or a co-founder** gets its own new name.
 
