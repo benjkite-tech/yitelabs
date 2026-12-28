@@ -12,7 +12,7 @@ One rule sits above the rest: **faster, simpler, clearer.** It goes for writing,
 
 Keep learning, meet good people and stay able to adapt to whatever comes next. Do it in public, so I'm accountable and keep experimenting.
 
-**Lead line:** "Strategy, ops and AI. I help businesses run day to day, improve operations and quickly evolve to whatever comes next."
+**Lead line:** "Strategy, ops and AI. I like being where a business is working out what's next, chaos included."
 
 AI is the current chapter, never the whole brand. The idea behind the drawings: people hold the string.
 

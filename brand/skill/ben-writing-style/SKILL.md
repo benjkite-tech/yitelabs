@@ -29,6 +29,12 @@ Before anything else, ask what can go and what could be misread.
 - **Keep people in it.** Write about what technology changes for them.
 - **Stop on the best line.** No summing up.
 
+## Sounds like me
+
+- "Some work better than others. All in the name of tinkering."
+- "Some of these pieces make me wince, but I guess that's the time capsule working!"
+- "I like being where a business is working out what's next, chaos included."
+
 ## Feedback
 
 This covers feedback I give, and feedback on my work.
