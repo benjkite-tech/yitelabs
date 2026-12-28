@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ben Kite</title>
-<meta name="claude:search" content="Ben Kite's personal site: thinking, tinkering, experience and say hello, drawn as four hand-drawn kites in a Melbourne sky.">
+<meta name="claude:search" content="Ben Kite's personal site: thinking, tinkering, about me and Kite Works, drawn as four hand-drawn kites in a Melbourne sky.">
 <meta name="description" content="Strategy, ops and AI. I help businesses run day to day, improve operations and evolve to what comes next, quickly.">
 <link rel="canonical" href="https://benkite.au/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -56,6 +56,9 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
 body.home .kl{display:block}
 .lede2,.lede3,#clock{text-wrap:balance}
 .picks{display:none}
+.else{font-size:17px;margin:0 0 1em;color:var(--soft)}
+.else a{display:inline-block;padding:4px 2px;color:var(--ink)}
+@media(max-width:860px){.picks{margin-bottom:.4em}.else{font-size:16px;margin:0 0 .3em}#clock{margin:.3em 0}}
 #home .intro>*{background:var(--bg);box-shadow:0 0 0 18px var(--bg)}
 body.serious .bob{animation:none}
 body.silly.home{cursor:crosshair}
@@ -74,7 +77,8 @@ body.home .kl{display:none}
     <h1 class="wm" aria-label="Ben Kite">Ben K<span class="i">i<svg aria-hidden="true" viewBox="0 0 40 70"><g class="bob"><path d="M20 3 L36 21 L20 41 L4 21 Z" fill="#E8401C" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 41 C 15 50, 25 55, 18 68" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g></svg></span>te</h1>
     <p class="lede2">Strategy, ops and AI. I help businesses run day to day, improve operations and evolve to what comes next, quickly.</p>
     <p class="lede3">This is where I think and tinker in public. It keeps me honest and keeps me experimenting.</p>
-    <nav class="picks" aria-label="Sections"><a href="#thinking"><i class="dm" style="background:var(--blue)"></i>thinking</a><a href="#tinkering"><i class="dm" style="background:var(--yel)"></i>tinkering</a><a href="#work"><i class="dm" style="background:var(--red)"></i>experience</a><a href="#hello"><i class="dm" style="background:var(--grn)"></i>say hello</a></nav>
+    <nav class="picks" aria-label="Sections"><a href="#thinking"><i class="dm" style="background:var(--blue)"></i>thinking</a><a href="#tinkering"><i class="dm" style="background:var(--yel)"></i>tinkering</a><a href="#about"><i class="dm" style="background:var(--red)"></i>about me</a><a href="#kiteworks"><i class="dm" style="background:var(--red);transform:none"></i>Kite Works</a></nav>
+    <p class="else">Find me on <a href="https://x.com/bjkite1">X</a>, <a href="https://www.linkedin.com/in/ben-kite-bizops">LinkedIn</a> and <a href="https://github.com/benjkite-tech">GitHub</a>.</p>
     <div class="corner">
       <p class="small" id="clock">The sky here is roughly the one outside my window in Melbourne.</p>
       <div class="ctl" role="group" aria-label="Sky"><span>Sky</span><button type="button" data-sky="dawn">dawn</button><button type="button" data-sky="day">day</button><button type="button" data-sky="dusk">dusk</button><button type="button" data-sky="night">night</button></div>
@@ -85,8 +89,8 @@ body.home .kl{display:none}
 </section>
 <a class="kl" data-for="thinking" href="#thinking"><i class="dm" style="background:var(--blue)"></i>thinking</a>
 <a class="kl" data-for="tinkering" href="#tinkering"><i class="dm" style="background:var(--yel)"></i>tinkering</a>
-<a class="kl" data-for="work" href="#work"><i class="dm" style="background:var(--red)"></i>experience</a>
-<a class="kl" data-for="hello" href="#hello"><i class="dm" style="background:var(--grn)"></i>say hello</a>
+<a class="kl" data-for="about" href="#about"><i class="dm" style="background:var(--red)"></i>about me</a>
+<a class="kl" data-for="kiteworks" href="#kiteworks"><i class="dm" style="background:var(--red);transform:none"></i>Kite Works</a>
 
 <style>
 .top{position:fixed;top:0;left:0;right:0;z-index:3;display:none;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px clamp(20px,8vw,140px);background:var(--bg);font-size:16px}
@@ -122,8 +126,8 @@ body:not(.home) .top{display:flex}
   <a class="home" href="#home" aria-label="Ben Kite, home">Ben Kite</a>
   <a href="#thinking"><i class="dm" style="background:var(--blue)"></i>thinking</a>
   <a href="#tinkering"><i class="dm" style="background:var(--yel)"></i>tinkering</a>
-  <a href="#work"><i class="dm" style="background:var(--red)"></i>experience</a>
-  <a href="#hello"><i class="dm" style="background:var(--grn)"></i>say hello</a>
+  <a href="#about"><i class="dm" style="background:var(--red)"></i>about me</a>
+  <a href="#kiteworks"><i class="dm" style="background:var(--red);transform:none"></i>Kite Works</a>
   <button type="button" class="snd" aria-pressed="false" aria-label="Sound">sound off</button>
 </nav>
 
@@ -173,11 +177,14 @@ body:not(.home) .top{display:flex}
   </div>
 </section>
 
-<section class="view" id="work" aria-labelledby="h-work">
+<section class="view" id="about" aria-labelledby="h-about">
   <div class="sec">
-    <h2 id="h-work" tabindex="-1">Experience</h2>
+    <h2 id="h-about" tabindex="-1">About me</h2>
+    <img class="me" src="ben.jpg" alt="Ben Kite, smiling, in a checked shirt" width="400" height="400">
+    <p>I'm based in Melbourne. I'm in a full-time role, so I'm not taking on work, but I'm always keen to meet new folks.</p>
+    <p><a href="mailto:benj.kite@gmail.com">benj.kite@gmail.com</a><br><a href="https://www.linkedin.com/in/ben-kite-bizops">LinkedIn</a> · <a href="https://x.com/bjkite1">X</a> · <a href="https://github.com/benjkite-tech">GitHub</a></p>
     <p>I've worked 15+ years across start-ups, big tech, consulting, restructuring and in-house transformation. I specialise in the gap between strategy and execution. I love being where a business is working out what comes next, chaos and change included.</p>
-    <p>That's taken me through Halaxy, Instacart, Trendii, Dentsu, EatClub, PwC and Ferrier Hodgson. Around those roles, I've consulted as Yite Labs.</p>
+    <p>That's taken me through Halaxy, Instacart, Trendii, Dentsu, EatClub, PwC and Ferrier Hodgson. Around those roles, I've also consulted on the side, now under Kite Works.</p>
 
     <h3>Areas of focus</h3>
     <ol class="mus">
@@ -199,15 +206,18 @@ body:not(.home) .top{display:flex}
       <li><b>Embrace tension.</b> It's part of trying to move the needle.</li>
     </ul>
     <p class="small" style="margin-top:1.6em">The CV version, with job titles and dates, lives on <a href="https://www.linkedin.com/in/ben-kite-bizops">LinkedIn</a>.</p>
+    <h3>Say hello</h3>
+    <p><a href="mailto:benj.kite@gmail.com">benj.kite@gmail.com</a><br><a href="https://www.linkedin.com/in/ben-kite-bizops">LinkedIn</a> · <a href="https://x.com/bjkite1">X</a> · <a href="https://github.com/benjkite-tech">GitHub</a></p>
   </div>
 </section>
 
-<section class="view" id="hello" aria-labelledby="h-hello">
+<section class="view" id="kiteworks" aria-labelledby="h-kiteworks">
   <div class="sec">
-    <h2 id="h-hello" tabindex="-1">Say hello</h2>
-    <img class="me" src="ben.jpg" alt="Ben Kite, smiling, in a checked shirt" width="400" height="400">
-    <p>I'm in a full-time role, so I'm not taking on work. But I'm always keen to meet new folks.</p>
-    <p><a href="mailto:benj.kite@gmail.com">benj.kite@gmail.com</a><br><a href="https://www.linkedin.com/in/ben-kite-bizops">LinkedIn</a> · <a href="https://x.com/bjkite1">X</a> · <a href="https://github.com/benjkite-tech">GitHub</a></p>
+    <h2 id="h-kiteworks" tabindex="-1">Kite Works</h2>
+    <p class="lede2">Helping businesses build and improve what comes next.</p>
+    <p>Hands-on strategy, ops and AI support.</p>
+    <p>Done around other roles. Not currently taking on work.</p>
+    <p><a href="#about">More about me</a></p>
   </div>
 </section>
 
@@ -263,6 +273,13 @@ function kite(x,y,s,ang,col,id){
   line(tl,1.4,id+80,.5);
   c.restore();
 }
+function box(x,y,s,ang,id){
+  const k=s*2.4/177;c.save();c.translate(x,y);c.rotate(ang+.5);
+  const P=(X,Y)=>[(X-48)*k,(Y-66)*k];
+  c.fillStyle='#E8401C';[[[0,0],[60,0],[60,45],[0,45]],[[60,0],[96,-22],[96,23],[60,45]],[[0,110],[60,110],[60,155],[0,155]],[[60,110],[96,88],[96,133],[60,155]]].forEach(f=>{c.beginPath();f.forEach((p,i)=>{const q=P(p[0],p[1]);i?c.lineTo(q[0]+2.4,q[1]+1.8):c.moveTo(q[0]+2.4,q[1]+1.8)});c.closePath();c.fill()});
+  c.strokeStyle=ink;[[0,0,60,0],[0,45,60,45],[0,110,60,110],[0,155,60,155],[0,0,0,155],[60,0,60,155],[96,-22,96,133],[0,0,36,-22],[36,-22,96,-22],[60,0,96,-22],[60,45,96,23],[60,110,96,88],[60,155,96,133]].forEach((l,i)=>line([P(l[0],l[1]),P(l[2],l[3])],2.2,id+20+i*4,.6));
+  c.restore();
+}
 function fig(x,gy,s,lean,hand,id,point,run=0){
   const hip=[x-lean*6*s,gy-44*s],sh=[x-lean*12*s,gy-80*s],hd=[x-lean*15*s,gy-96*s];
   c.strokeStyle=ink;blob(hd[0],hd[1],11*s,id,bg);
@@ -275,16 +292,16 @@ function fig(x,gy,s,lean,hand,id,point,run=0){
   line([sh,[(sh[0]+o[0])/2-3*s,(sh[1]+o[1])/2],o],3,id+180);
 }
 
-const KITES=[{k:'thinking',col:'#2E5BD8'},{k:'tinkering',col:'#F2B705'},{k:'work',col:'#E8401C'},{k:'hello',col:'#1F8A55'}];
+const KITES=[{k:'thinking',col:'#2E5BD8'},{k:'tinkering',col:'#F2B705'},{k:'about',col:'#E8401C'},{k:'kiteworks',col:'#E8401C'}];
 KITES.forEach((q,i)=>Object.assign(q,{x:0,y:0,vx:0,vy:0,s:20,a:1,init:false,id:100+i*120}));
-const SC={home:{lean:0,tree:0,wind:.3,run:0},thinking:{alt:.78,lean:0,tree:0,wind:.15,run:0},tinkering:{alt:.5,lean:0,tree:0,wind:1,run:0},work:{alt:.95,lean:1,tree:0,wind:.4,run:0},hello:{alt:.6,lean:0,tree:1,wind:.15,run:0}};
+const SC={home:{lean:0,tree:0,wind:.3,run:0},thinking:{alt:.78,lean:0,tree:0,wind:.15,run:0},tinkering:{alt:.5,lean:0,tree:0,wind:1,run:0},about:{alt:.95,lean:1,tree:0,wind:.4,run:0},kiteworks:{alt:.6,lean:0,tree:1,wind:.15,run:0}};
 const cur={lean:0,tree:0,wind:.3,run:0};
 let view='home';
 
 let ac=null,ng=null,ff=null,noiseBuf=null,sOn=false,timer=null,nextT=0,step=0,arpP=.3,mus={};
 const BPM=118,S16=60/BPM/4;
 const CH=[[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,64]],BASS=[45,41,48,43];
-const EN={home:{kick:.9,hat:.55,clap:.45,bass:.8,arp:.5,pad:.55,cut:1900},thinking:{kick:0,hat:.15,clap:0,bass:.45,arp:.35,pad:.8,cut:1300},tinkering:{kick:1,hat:.95,clap:.75,bass:1,arp:1,pad:.45,cut:4500},work:{kick:1,hat:.7,clap:.55,bass:.9,arp:.7,pad:.6,cut:3000},hello:{kick:0,hat:0,clap:0,bass:.3,arp:.2,pad:.95,cut:520}};
+const EN={home:{kick:.9,hat:.55,clap:.45,bass:.8,arp:.5,pad:.55,cut:1900},thinking:{kick:0,hat:.15,clap:0,bass:.45,arp:.35,pad:.8,cut:1300},tinkering:{kick:1,hat:.95,clap:.75,bass:1,arp:1,pad:.45,cut:4500},about:{kick:1,hat:.7,clap:.55,bass:.9,arp:.7,pad:.6,cut:3000},kiteworks:{kick:0,hat:0,clap:0,bass:.3,arp:.2,pad:.95,cut:520}};
 const hz=m=>440*Math.pow(2,(m-69)/12);
 function initAudio(){
   ac=new(window.AudioContext||window.webkitAudioContext)();
@@ -341,12 +358,12 @@ function flap(){
 }
 
 function route(){
-  let h=location.hash.slice(1);if(h==='what'||h==='consulting')h='work';if(h==='lab')h='tinkering';const v=SC[h]&&h!=='home'?h:'home';
+  let h=location.hash.slice(1);if(h==='work'||h==='hello'||h==='what')h='about';if(h==='consulting')h='kiteworks';if(h==='lab')h='tinkering';const v=SC[h]&&h!=='home'?h:'home';
   const changed=v!==view;view=v;
   $$('.view').forEach(e=>e.classList.toggle('on',e.id===v));
   document.body.classList.toggle('home',v==='home');
   $$('.top a[href^="#"]').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  document.title=v==='home'?'Ben Kite':({thinking:'Thinking',tinkering:'Tinkering',work:'Experience',hello:'Say hello'}[v]+' · Ben Kite');
+  document.title=v==='home'?'Ben Kite':({thinking:'Thinking',tinkering:'Tinkering',about:'About me',kiteworks:'Kite Works'}[v]+' · Ben Kite');
   scrollTo(0,0);
   requestAnimationFrame(measureIntro);
   if(changed){flap();const h2=$('#h-'+v);if(h2)h2.focus({preventScroll:true})}
@@ -395,17 +412,17 @@ function frame(ms){
   const windAmt=Math.min(1,cur.wind+pulse);
   const wide=W>860,s=wide?Math.min(1.2,H/760):Math.min(.85,W/480);
   const flow=!wide&&view==='home';
-  const fx=wide?W*.6:W*(view==='hello'?.3:.16),gy=flow?Math.max(H-24,introB+250):H-(wide?56:24),tx=wide?W*.84:W*.78,ty=gy-160*s;
+  const fx=wide?W*.6:W*(view==='kiteworks'?.3:.16),gy=flow?Math.max(H-24,introB+250):H-(wide?56:24),tx=wide?W*.84:W*.78,ty=gy-160*s;
 
   KITES.forEach((q,i)=>{
     let x,y,z,a;
     if(view==='home'){
-      const P=wide?[[.66,.22,30],[.8,.36,26],[.9,.15,34],[.72,.5,24]]:[[.16,.66,20],[.4,.74,18],[.64,.64,22],[.86,.75,17]];
+      const P=wide?[[.62,.26,28],[.74,.13,28],[.68,.5,28],[.87,.3,42]]:[[.16,.66,20],[.4,.74,18],[.64,.64,22],[.84,.74,21]];
       const p=P[i];let py=H*p[1];if(!wide&&introB){const top=introB+50,bot=gy-130;py=top+Math.max(0,Math.min(1,(p[1]-.6)/.16))*Math.max(40,bot-top)}
       x=W*p[0]+wind*18*s+Math.sin(T*.9+i*1.7)*8;y=py+Math.cos(T*1.1+i)*7;z=p[2]*s;a=1;
       const lab=labels[q.k];if(lab){const L=Math.round(W*p[0])+'px',Tp=Math.round(py-z-48)+'px';if(lab.style.left!==L)lab.style.left=L;if(lab.style.top!==Tp)lab.style.top=Tp}
     }else if(view===q.k){
-      const alt=sc.alt;x=(wide?W*.86:W*.8)-(1-alt)*W*.05+wind*40*s;y=gy-36*s-alt*(gy-150-36*s)+(rm?0:Math.sin(T*9)*5*s*cur.run);if(!wide&&view!=='hello')y=Math.max(y,H*.45+70);z=38*s*(1-.4*alt);a=1;
+      const alt=sc.alt;x=(wide?W*.86:W*.8)-(1-alt)*W*.05+wind*40*s;y=gy-36*s-alt*(gy-150-36*s)+(rm?0:Math.sin(T*9)*5*s*cur.run);if(!wide&&view!=='kiteworks')y=Math.max(y,H*.45+70);z=38*s*(1-.4*alt);a=1;
       x+=(tx-12*s-x)*cur.tree;y+=(ty+6*s-y)*cur.tree;
     }else{x=q.x+30;y=-120;z=q.s;a=0}
     if(!q.init||calm){q.x=x;q.y=y;q.init=true}
@@ -433,13 +450,13 @@ function frame(ms){
   const py0=gy-58*s,cs=Math.cos(fr),sn=Math.sin(fr),hx=hand[0]-fx,hy=hand[1]-py0;
   const held=[fx+hx*cs-hy*sn,py0-up+hx*sn+hy*cs];
   vis.forEach(q=>{
-    const ang=calm?0:q.vx*.02+wind*.18+Math.sin(T*1.3+q.id)*.07*(1-cur.tree)+(view==='hello'&&q.k==='hello'?Math.sin(T*14)*.12*cur.tree:0);
+    const ang=calm?0:q.vx*.02+wind*.18+Math.sin(T*1.3+q.id)*.07*(1-cur.tree)+(view==='kiteworks'&&q.k==='kiteworks'?Math.sin(T*14)*.12*cur.tree:0);
     const kx=q.x+q.lx,ky=q.y+q.ly,ka=ang+q.la;
     const at=[kx-Math.sin(ka)*q.s*1.2,ky+Math.cos(ka)*q.s*1.2];
     const d=Math.hypot(at[0]-held[0],at[1]-held[1]),sag=d*(.12+.06*Math.sin(T*.7+q.id))+wind*10;
     c.globalAlpha=q.a;c.strokeStyle=ink;
     line([held,[held[0]+(at[0]-held[0])*.35,held[1]+(at[1]-held[1])*.35+sag*.8],[held[0]+(at[0]-held[0])*.7,held[1]+(at[1]-held[1])*.7+sag*.5],at],1.4,900+q.id,.4);
-    kite(kx,ky,q.s,ka,q.col,q.id);c.globalAlpha=1;
+    q.k==='kiteworks'?box(kx,ky,q.s,ka,q.id):kite(kx,ky,q.s,ka,q.col,q.id);c.globalAlpha=1;
   });
   c.save();c.translate(fx,py0-up);c.rotate(fr);c.translate(-fx,-py0);
   fig(fx,gy,s,cur.lean,hand,200,false,silly&&!fr?1:cur.run);c.restore();

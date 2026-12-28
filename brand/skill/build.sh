@@ -6,7 +6,9 @@ set -e
 # 1. ben-kite-brand: visual brand, with the full references
 SKILL=brand/skill/ben-kite-brand
 mkdir -p "$SKILL/references"
-cp brand/BRAND.md brand/VOICE.md brand/tokens.css brand/assets/kite-mark.svg "$SKILL/references/"
+cp brand/BRAND.md brand/VOICE.md brand/tokens.css brand/assets/kite-mark.svg brand/assets/box-kite-mark.svg "$SKILL/references/"
+mkdir -p "$SKILL/references/assets"
+cp brand/assets/linkedin-banner.png brand/assets/x-header.png brand/assets/github-header.png "$SKILL/references/assets/"
 
 # 2. ben-writing-style: an exact copy of VOICE.md with skill frontmatter
 W=brand/skill/ben-writing-style

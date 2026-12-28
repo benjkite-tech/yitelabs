@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -28 112 192" role="img" aria-label="Kite Works box kite">
+<path fill="#E8401C" d="M3 2H63V47H3Z M63 2L99 -20V25L63 47Z M3 112H63V157H3Z M63 112L99 90V135L63 157Z"/>
+<path fill="none" stroke="#0D1C29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M0 0H60V45H0Z M60 0L96 -22V23L60 45 M0 0L36 -22H96 M0 110H60V155H0Z M60 110L96 88V133L60 155 M0 45V110 M60 45V110 M96 23V88"/>
+</svg>
