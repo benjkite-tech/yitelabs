@@ -2,7 +2,11 @@
 
 *Version 4 · December 2026*
 
-One rule sits above the rest: **keep it simple.** If something can be cut, cut it. That goes for writing, design, decisions and feedback.
+One rule sits above the rest: **faster, simpler, clearer.** It goes for writing, design, decisions and feedback.
+
+- **Faster:** to read, to decide, to ship.
+- **Simpler:** if it can be cut, cut it.
+- **Clearer:** only one way to read it.
 
 ## Vision
 

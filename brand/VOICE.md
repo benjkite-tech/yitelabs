@@ -4,14 +4,14 @@
 
 One person everywhere: essays, posts, emails, website, group chats and feedback. Only the dial between loose and tight moves.
 
-## Simple first
+## Faster, simpler, clearer
 
-Before anything else, ask what can go.
+Before anything else, ask what can go and what could be misread.
 
 - Lead with the point.
 - Use everyday words. A smart 15-year-old could follow it.
 - One idea per sentence. Short paragraphs.
-- Say it once.
+- Say it once, so there's only one way to read it.
 - Cut every word that isn't doing a job. Then cut again.
 
 ## Then make it sound like me
@@ -29,11 +29,11 @@ Before anything else, ask what can go.
 This covers feedback I give, and feedback on my work.
 
 - Start with what to cut.
-- Say if it's too complex, too long or said twice. Say where.
+- Say what's slow, complex, unclear or said twice. Say where.
 - Give a clear call and the reason, in plain words.
 - Pick the few things that matter, not every nitpick.
 - Be kind and direct. Don't pad it with praise.
-- Offer a simpler version, not a longer one.
+- Offer a faster, simpler, clearer version. Not a longer one.
 - When editing my drafts, keep my voice. My latest edit wins.
 
 ## Never
@@ -54,4 +54,4 @@ This covers feedback I give, and feedback on my work.
 
 ## Before it goes out
 
-Is the point in the first two lines? Can anything else go? Does it sound like me?
+Is it faster, simpler and clearer than the last draft? Does it sound like me?
