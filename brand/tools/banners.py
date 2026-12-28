@@ -38,14 +38,6 @@ def linkedin():
     for kx,ky,ks,a,col in [(1140,230,.8,18,'#2E5BD8'),(1262,120,.9,24,'#F2B705'),(1385,215,.75,28,'#1F8A55'),(1490,95,1.15,30,'#E8401C')]:
         k,b=kite(kx,ky,ks,a,col,ink,tail=False); o+=k+curve((round(b[0]),round(b[1])),(round(b[0])-70,330),(1060,396),ink,1.6)
     return 1584,396,'#A9D2EE',o,"Strategy, ops and AI. Melbourne. Four kites in blue, yellow, green and red."
-def x():
-    random.seed(11); ink='#F1EBDD'; o=''
-    o+=text(80,140,"Here to have fun, learn",72,ink)+text(80,222,"and meet people.",72,ink)+text(84,290,"Business, tech, sport, family and AI.",34,ink)
-    for (fx,s,kx,ky,ks,a) in [(700,.8,860,330,.55,22),(930,1.2,1130,135,1.15,24),(1240,.95,1390,235,.7,34)]:
-        k,b=kite(kx,ky,ks,a,'#2E5BD8',ink,tail=ks>.45,w=3); o+=k
-        f,h=fig(fx,462,s,ink,lean=4); o+=f+curve(h,((h[0]+b[0])/2+40,(h[1]+b[1])/2+30),(round(b[0]),round(b[1])),ink)
-    o+=ground(470,1500,462,ink)
-    return 1500,500,'#1A2136',o,"Here to have fun, learn and meet people. A crowd of stick figures flying blue kites."
 def github():
     random.seed(7); ink='#22140C'; o=''
     o+=text(60,128,"All in the name",76,ink)+text(60,214,"of tinkering.",76,ink)+text(62,272,"Ben Kite · benkite.co",26,ink)
@@ -63,7 +55,7 @@ def github():
 
 with sync_playwright() as p:
     br=p.chromium.launch()
-    for fn,name in [(linkedin,'linkedin-banner'),(x,'x-header'),(github,'github-header')]:
+    for fn,name in [(linkedin,'linkedin-banner'),(github,'github-header')]:
         w,h,bg,body,alt=fn()
         pg=br.new_page(viewport={'width':w,'height':h})
         pg.set_content(f'<body style="margin:0"><svg width="{w}" height="{h}" style="display:block;background:{bg};font-family:\'Iowan Old Style\',Palatino,Georgia,serif">{body}</svg>')

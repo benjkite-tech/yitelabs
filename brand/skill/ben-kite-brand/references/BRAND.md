@@ -234,7 +234,6 @@ The full voice is in `VOICE.md`. For display copy:
 | Share image | 1200 × 630 | `assets/og-image.png` (needs a full web address in the page tags) |
 | Social cards | 1080 × 1080, one per sky | `assets/post-*.png` |
 | LinkedIn banner | 1584 × 396, text kept right of 450px for the profile photo | `assets/linkedin-banner.png` |
-| X header | 1500 × 500 | `assets/x-header.png` |
 | GitHub profile README header | 1280 × 320 | `assets/github-header.png` |
 | Kite Works mark | SVG | `assets/box-kite-mark.svg` |
 | Substack header | 1100 × 220 | `assets/substack-header.png` |
