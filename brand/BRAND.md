@@ -35,7 +35,7 @@ This is where I think and tinker in public. It keeps me honest and keeps me expe
 
 - **In words, it's always Ben Kite.** Site title, Substack, LinkedIn, X, email signature, share cards.
 - **The mark is the kite over the "i" in Kite.** A small red kite on a short string replaces the dot. The joke explains itself because the word already is "kite".
-- **yite is retired.** It survives only in the domain. yitelabs.co is an address, not a brand.
+- **yite is retired.** It survives only in the domain. The site is benkite.au. yitelabs.co only redirects there.
 - **One brand: Ben Kite.** Site, writing, tools and socials. The tools say "made by Ben Kite".
 - **Yite Labs is a name on paperwork.** It covers current contracts and invoices, the resume entry and one line on the Experience page. No look or site of its own. It retires when the current work wraps up.
 - **Future consulting** goes under Ben Kite.
