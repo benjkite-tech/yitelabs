@@ -1,6 +1,48 @@
 {
   "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "www.yitelabs.co" }], "destination": "https://benkite.co/:path*", "permanent": false },
-    { "source": "/:path*", "has": [{ "type": "host", "value": "yitelabs.co" }], "destination": "https://benkite.co/:path*", "permanent": false }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.yitelabs.co"
+        }
+      ],
+      "destination": "https://benkite.co/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "yitelabs.co"
+        }
+      ],
+      "destination": "https://benkite.co/",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.yitelabs.co"
+        }
+      ],
+      "destination": "https://benkite.co/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "yitelabs.co"
+        }
+      ],
+      "destination": "https://benkite.co/:path*",
+      "permanent": false
+    }
   ]
 }
