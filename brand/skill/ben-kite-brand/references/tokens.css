@@ -7,11 +7,11 @@
   --text: 19px;
   --leading: 1.6;
 
-  /* Kites: colour only ever lives in a kite */
-  --kite-red: #E8401C;    /* work, and the wordmark kite */
+  /* Colour: kites and small spots on icons. See BRAND.md */
+  --kite-red: #E8401C;    /* me, experience, default, wordmark kite */
   --kite-blue: #2E5BD8;   /* thinking and writing */
-  --kite-yellow: #F2B705; /* tinkering */
-  --kite-green: #1F8A55;  /* banner and tool icons */
+  --kite-yellow: #F2B705; /* tinkering and building */
+  --kite-green: #1F8A55;  /* fourth colour and icons */
 
   /* Drawing */
   --line: 3px;            /* ink line weight */

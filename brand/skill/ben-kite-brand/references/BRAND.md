@@ -34,13 +34,43 @@ Plain, direct and a bit quirky. Never sound like a consultancy. The full rules, 
 
 - **Name:** Ben Kite. A small red kite replaces the dot on the "i" (`assets/kite-mark.svg`).
 - **Background:** a sky. Dawn, day, dusk or night (`tokens.css`).
-- **Colour:** only in kites and small spots on icons. Red `#E8401C`, blue `#2E5BD8`, yellow `#F2B705`, green `#1F8A55`. A piece with one kite uses one colour.
-- **Type:** one plain book serif (Iowan Old Style, Palatino, Georgia). No display or monospace fonts.
+- **Colour:** see below.
+- **Type and layout:** see below.
 - **Drawing:** ink stick figures and kites, slightly uneven, colour a touch off the outline. Kites fly up and to the right. No faces on objects. My own hand beats vectors.
 - **Photo:** real and a bit informal. No studio headshots.
 - **Avoid:** robots, glowing brains, circuit boards, gradients, sticker piles, fake handwriting.
 
 Copy the finished files in `assets/` before drawing anything new.
+
+### Colour
+
+Text is always ink on the sky. Colour goes in kites and small spots on icons. The topic picks it.
+
+| Colour | Use it for |
+|---|---|
+| Red `#E8401C` | Me, my experience, LinkedIn, Kite Works. Also the default |
+| Blue `#2E5BD8` | Thinking and writing |
+| Yellow `#F2B705` | Tinkering and building |
+| Green `#1F8A55` | A fourth colour, when four kites fly or an icon needs it |
+
+A piece with one kite uses one colour. The kite on the "i" stays red.
+
+### Type
+
+One plain book serif (Iowan Old Style, Palatino, Georgia). No display or monospace fonts.
+
+- **Title:** regular weight, about three times body size.
+- **Subheading:** bold, body size.
+- **Body:** 19px on screen, line height 1.6. At least 24pt on slides.
+- **Small print:** about 0.8 of body. Dates in small caps.
+
+### Layout
+
+- One idea per page, slide or card.
+- Words on the left, left aligned. Drawing on the right.
+- Margins about 8% of the width. When in doubt, leave space.
+- Kites fly up and to the right. Nothing sits on top of the words.
+- Boxes: thin ink outline, small rounded corners, no shadows.
 
 ## Channels
 
