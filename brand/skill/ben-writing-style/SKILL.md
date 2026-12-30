@@ -35,6 +35,11 @@ Before anything else, ask what can go and what could be misread.
 - "Some of these pieces make me wince, but I guess that's the time capsule working!"
 - "I love being where a business is working out what comes next, chaos and change included."
 
+## Two checks I always run
+
+- **MECE:** does anything overlap, and is anything missing?
+- **First principles:** what problem are we solving, and would we do it this way if we started today?
+
 ## Feedback
 
 This covers feedback I give, and feedback on my work.
