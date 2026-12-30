@@ -22,7 +22,10 @@ AI is the current chapter, never the whole brand. The idea behind the drawings: 
 2. **Boring is sexy.** Clear goals, simple approaches, honest numbers, good habits.
 3. **Fix it upstream.** Follow the issue or complaint back to where it broke.
 4. **Get in the trenches and have fun.** Work is most fun and most effective when side by side, making it happen.
-5. **Embrace tension.** It's part of trying to move the needle and do big things.
+5. **Clear north stars.** Take the best, fastest path. Move the goal if you learn it's wrong.
+6. **Cut ruthlessly.** If it's not a hell yes, it's probably a no.
+7. **Work in the open.** Be as transparent as you safely can with information and work. Teams get better and faster, and the agents get context too.
+8. **Embrace tension.** It's part of trying to move the needle and do big things.
 
 My employer's work, customers and defence topics stay off everything public unless already public and cleared.
 
