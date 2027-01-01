@@ -37,7 +37,7 @@ module.exports = async (req, res) => {
   }
   try {
     if (!userId) userId = (await x('/users/by/username/' + USERNAME, token)).data.id;
-    const d = await x('/users/' + userId + '/tweets?max_results=5&exclude=replies,retweets' +
+    const d = await x('/users/' + userId + '/tweets?max_results=15&exclude=replies,retweets' +
       '&tweet.fields=created_at,entities,note_tweet,referenced_tweets' +
       '&expansions=referenced_tweets.id,referenced_tweets.id.author_id&user.fields=name,username', token);
     const inc = d.includes || {}, tweets = inc.tweets || [], users = inc.users || [];
