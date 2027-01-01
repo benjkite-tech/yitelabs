@@ -110,6 +110,16 @@ body:not(.home) .top{display:flex}
 .list{list-style:none;padding:0!important}
 #thinking .list li{display:flex;align-items:baseline;gap:10px}#thinking .list .d{flex:0 0 4.7em;margin:0;white-space:nowrap}#thinking .list{font-size:17px}
 @media(min-width:1150px){#thinking .sec{width:min(600px,50vw)}}
+.xfeed{display:grid;gap:12px;margin:.6em 0 1em}
+.xp{background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:12px 16px 8px;transition:transform .2s}
+.xp:nth-child(odd):hover{transform:rotate(-.6deg)}.xp:nth-child(even):hover{transform:rotate(.6deg)}
+.xt{font-size:17px;line-height:1.5;margin:0 0 .35em;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.xq{display:block;font-size:15px;line-height:1.45;color:var(--soft);text-decoration:none;border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:0 0 .6em}
+.xq b{font-weight:400;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.xq:hover b{text-decoration-thickness:2px}
+.xqt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.xl{display:inline-block;font-size:16px;margin:0 0 .3em}
+.xp .xd{display:block;font-size:15px;margin:0;font-variant:normal;text-transform:none;letter-spacing:0}
 .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:1.2em}
 .tc{display:grid;gap:2px;text-decoration:none;background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:10px 14px 14px;transition:transform .2s;min-height:44px}
 .tc:hover,.tc:focus-visible{transform:rotate(-1.2deg) translateY(-3px)}
@@ -156,6 +166,18 @@ body:not(.home) .top{display:flex}
       <li><span class="d">Jul 2018</span><a href="https://benkite.substack.com/p/transformation-lessons-from-glamping-5ad2ffa42bdc">Transformation lessons from glamping…</a></li>
     </ul>
     <p><a href="https://benkite.substack.com/subscribe">Get new ones by email on Substack</a></p>
+    <h3>On X</h3>
+    <p>Shorter thoughts as they come. I'm there for fun, to learn and to meet people.</p>
+    <div class="xfeed" id="xposts">
+      <article class="xp"><p class="xt">Agree with this - gap between ai-pilled and incumbent teams going to get so big. Many folks positioning AI transformation as solution. But in many cases - I think the gap will be increasingly too big and too expensive to close.
+
+After few waves of burning investment on transformation - I suspect we’ll see more of a Yellow Pages approach flourish. Run business for cash flows (likely with light touch AI efforts) and then separately / elsewhere start afresh on the next evolution (product, teams, tech and systems, structure etc).
+
+In other words - starting from scratch will be faster, cheaper, better. Sans some areas like brand and distribution (albeit may be transferable).</p><a class="xq" href="https://x.com/levie/status/2134492217263935788"><b>Aaron Levie</b> <span>@levie</span><span class="xqt">It’s pretty wild seeing the delta between how an AI-pilled team or startup can adopt and design agentic workflows from scratch compared to the work of changing complex workflows in existing enterprises.</span></a><a class="d xd" href="https://x.com/bjkite1/status/2134858247333085674">21 Dec 2026 on X</a></article>
+      <article class="xp"><p class="xt">AI is not the goal: get on the field, then change the game</p><a class="xl" href="https://benkite.substack.com/p/ai-is-not-the-goal-get-on-the-field">benkite.substack.com</a><a class="d xd" href="https://x.com/bjkite1/status/2072910256624263395">3 Jul 2026 on X</a></article>
+      <article class="xp"><p class="xt">The next transformation playbook: becoming AI-native</p><a class="xl" href="https://benkite.substack.com/p/ai-killed-the-digital-star-d785aa9f7af0">AI Killed the Digital Star</a><a class="d xd" href="https://x.com/bjkite1/status/1980880964105695453">22 Oct 2025 on X</a></article>
+    </div>
+    <p><a href="https://x.com/bjkite1">Follow me on X</a></p>
   </div>
 </section>
 
@@ -364,6 +386,7 @@ function route(){
   scrollTo(0,0);
   requestAnimationFrame(measureIntro);
   if(changed){flap();const h2=$('#h-'+v);if(h2)h2.focus({preventScroll:true})}
+  if(v==='thinking')loadX();
 }
 addEventListener('hashchange',route);
 
@@ -470,6 +493,20 @@ function frame(ms){
 }
 route();
 requestAnimationFrame(frame);
+
+// Latest X posts, loaded the first time Thinking opens. The typed posts stay if this fails.
+async function loadX(){if(loadX.t)return;loadX.t=1;try{
+  const r=await fetch('/api/x',{signal:AbortSignal.timeout(6000)});if(!r.ok)return;
+  const posts=((await r.json()).posts||[]).filter(p=>/^\d+$/.test(p.id)&&(p.text||p.quote||p.links.length)).slice(0,3);if(!posts.length)return;
+  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},
+    ln=(c,h,x)=>{const a=el('a',c,x);a.href=h;return a},
+    day=d=>new Date(d).toLocaleDateString('en-AU',{timeZone:'Australia/Melbourne',day:'numeric',month:'short',year:'numeric'});
+  $('#xposts').replaceChildren(...posts.map(p=>{
+    const a=el('article','xp');if(p.text)a.append(el('p','xt',p.text));
+    if(p.quote){const q=ln('xq',p.quote.url);q.append(el('b',null,p.quote.name),' ',el('span',null,'@'+p.quote.username),el('span','xqt',p.quote.text));a.append(q)}
+    const l=p.links[0];if(l)a.append(ln('xl',l.href,l.label&&l.label!==p.text?l.label:new URL(l.href).hostname.replace(/^www\./,'')));
+    a.append(ln('d xd','https://x.com/bjkite1/status/'+p.id,day(p.date)+' on X'));return a}));
+}catch(e){}}
 
 // New Substack posts add themselves. The typed list stays if this fails.
 (async()=>{try{
