@@ -62,24 +62,44 @@
   ],
   "rewrites": [
     {
-      "source": "/tinkering/groundwork/:path*",
-      "destination": "https://usegroundwork.vercel.app/tinkering/groundwork/:path*"
+      "source": "/tinkering/groundwork",
+      "destination": "https://usegroundwork.vercel.app/tinkering/groundwork"
     },
     {
-      "source": "/tinkering/ptize/:path*",
-      "destination": "https://ptize.vercel.app/tinkering/ptize/:path*"
+      "source": "/tinkering/groundwork/:path+",
+      "destination": "https://usegroundwork.vercel.app/tinkering/groundwork/:path+"
     },
     {
-      "source": "/tinkering/weave/:path*",
-      "destination": "https://weave-values.vercel.app/tinkering/weave/:path*"
+      "source": "/tinkering/ptize",
+      "destination": "https://ptize.vercel.app/tinkering/ptize"
     },
     {
-      "source": "/tinkering/ai-fast-start/:path*",
-      "destination": "https://ai-fast-start.vercel.app/tinkering/ai-fast-start/:path*"
+      "source": "/tinkering/ptize/:path+",
+      "destination": "https://ptize.vercel.app/tinkering/ptize/:path+"
     },
     {
-      "source": "/tinkering/continuous-org/:path*",
-      "destination": "https://thecontinuousorg.vercel.app/tinkering/continuous-org/:path*"
+      "source": "/tinkering/weave",
+      "destination": "https://weave-values.vercel.app/tinkering/weave"
+    },
+    {
+      "source": "/tinkering/weave/:path+",
+      "destination": "https://weave-values.vercel.app/tinkering/weave/:path+"
+    },
+    {
+      "source": "/tinkering/ai-fast-start",
+      "destination": "https://ai-fast-start.vercel.app/tinkering/ai-fast-start"
+    },
+    {
+      "source": "/tinkering/ai-fast-start/:path+",
+      "destination": "https://ai-fast-start.vercel.app/tinkering/ai-fast-start/:path+"
+    },
+    {
+      "source": "/tinkering/continuous-org",
+      "destination": "https://thecontinuousorg.vercel.app/tinkering/continuous-org"
+    },
+    {
+      "source": "/tinkering/continuous-org/:path+",
+      "destination": "https://thecontinuousorg.vercel.app/tinkering/continuous-org/:path+"
     }
   ]
 }
