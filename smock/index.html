@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<title>Smock: daycare, kinder and work days</title>
+<meta name="claude:search" content="Smock helps Australian families work out how many days to work, how much care they need, and daycare versus sessional kinder, all together. Enter your kids, pay and fees to compare each mix of work days and kinder by what you have left each month, then see costs year by year until school. Bright yellow page with poster paint colours. Also called a childcare cost or CCS calculator.">
+<meta name="description" content="Work out how many days to work, how much care you need, and daycare versus sessional kinder, together. Free, for Australian families.">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="canonical" href="https://benkite.co/smock">
+<link rel="icon" type="image/svg+xml" href="/smock/favicon.svg">
+<meta property="og:title" content="Smock: daycare, kinder and work days"><meta property="og:description" content="Work out how many days to work, how much care you need, and daycare versus sessional kinder, together. Free, for Australian families."><meta property="og:image" content="https://benkite.co/smock/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://benkite.co/smock"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Figtree";font-weight:400;font-display:swap;src:url(/smock/fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:600;font-display:swap;src:url(/smock/fonts/figtree-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:700;font-display:swap;src:url(/smock/fonts/figtree-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Gabarito";font-weight:700;font-display:swap;src:url(/smock/fonts/gabarito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Gabarito";font-weight:800;font-display:swap;src:url(/smock/fonts/gabarito-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Playwrite AU VIC";font-weight:400;font-display:swap;src:url(/smock/fonts/playwrite-au-vic-latin-400-normal.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#fff;--field:#fff;--hero:#FFD23F;--ink:#231942;--soft:#574F70;--rule:#DDD7EA;--card:#F5F2FB;--red:#E63F24;--blue:#2F66F0;--pink:#FF9CC2;--green:#0B8560;--sub:#C9BFE6;--lt:#fff;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#19132F;--field:#19132F;--hero:#33285F;--ink:#FFF6D8;--soft:#C6BEDD;--rule:#4B4074;--card:#251D45;--red:#FF6A4D;--blue:#86A8FF;--green:#4CC79B;--sub:#6A5DA0;--lt:#19132F;--on:#19132F}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#19132F;--field:#19132F;--hero:#33285F;--ink:#FFF6D8;--soft:#C6BEDD;--rule:#4B4074;--card:#251D45;--red:#FF6A4D;--blue:#86A8FF;--green:#4CC79B;--sub:#6A5DA0;--lt:#19132F;--on:#19132F}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,"Avenir Next",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3,.big{font-family:Gabarito,Figtree,"Avenir Next",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em}h1{font-size:clamp(34px,8.6vw,56px);line-height:1.02;text-wrap:balance}h2{font-size:26px;line-height:1.12}h3{font-size:20px;line-height:1.2}.hand{font-family:"Playwrite AU VIC","Bradley Hand",cursive;font-weight:400}
+.w{max-width:1120px;margin:auto;padding:0 16px}.soft{color:var(--soft)}.sm{font-size:15px;line-height:1.45}a{color:inherit}
+button,select,input,textarea{font:inherit;color:var(--ink);border-radius:12px}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{cursor:pointer;min-height:44px;padding:6px 16px;font-weight:600;border-radius:99px;background:var(--field);border:2px solid var(--ink)}button.main{background:var(--ink);color:var(--bg)}button:disabled{opacity:.35;cursor:default}
+button.link{border-radius:0;background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+select,input,textarea{width:100%;min-height:44px;font-size:16px;padding:6px 10px;background:var(--field);border:2px solid var(--rule)}
+input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--ink)}input[type=range]{padding:0;border:0;background:none;accent-color:var(--red)}
+.num{font-variant-numeric:tabular-nums}
+.stack>*+*{margin-top:14px}.card{background:var(--card);border-radius:22px;padding:20px 18px}.hero{background:var(--hero);box-shadow:0 0 0 100vmax var(--hero);clip-path:inset(0 -100vmax);padding:26px 0 24px}.hero .soft{color:var(--ink)}section[data-tab]>*+*{margin-top:26px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--hero);padding-top:14px}.brand{display:flex;align-items:center;gap:10px}.brand svg{width:44px;height:44px;flex:none}.brand .hand{font-size:25px;line-height:1.7}.logo{display:flex;align-items:center;gap:10px;text-decoration:none}.brand>button{margin-left:auto;background:none}.brand>i{font-size:15px;margin-left:auto;text-align:right;line-height:1.25}
+nav{position:sticky;top:0;z-index:5;background:var(--hero)}
+nav ol.w{display:flex;list-style:none;max-width:620px;margin:0;margin-left:max(0px,calc((100vw - 1120px)/2));padding-block:8px;justify-content:space-between;position:relative}nav li+li{margin:0}
+nav a{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;text-decoration:none;border-radius:99px;font-size:15px;font-weight:600;white-space:nowrap;min-height:40px}nav i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);font-size:14px}nav a[aria-current]{background:var(--ink);color:var(--hero)}nav a[aria-current] i{background:var(--hero);color:var(--ink);border-color:var(--hero)}nav a.ok i{background:var(--green);border-color:var(--green);color:var(--on)}
+@media(max-width:380px){nav a{font-size:14px;gap:5px;padding-right:8px}nav i{width:22px;height:22px}}
+main.w{padding-bottom:56px}
+</style>
+<header><div class="w brand"><a href="#start" class="logo" aria-label="Smock, start page"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 5c3 5 13 5 16 0l9 5 5 13-8 4v16q0 3-3 3H13q-3 0-3-3V27l-8-4 5-13z" fill="#2F66F0"/><path d="M16 5c3 5 13 5 16 0l2 1.2c-3.500 7-16.500 7-20 0z" fill="#231942"/><path d="M15 30h8v6q0 3-4 3t-4-3zM25 30h8v6q0 3-4 3t-4-3z" fill="#1E49B8"/><path d="M29 15c4-2 7 1 5 4 2 3-2 5-4 3-4 1-5-4-1-7z" fill="#FF9CC2"/><circle cx="17" cy="20" r="3.200" fill="#FFD23F"/><circle cx="21.500" cy="24.500" r="1.700" fill="#E63F24"/><circle cx="36" cy="26" r="1.500" fill="#FFD23F"/></svg><span class="hand">smock</span></a><button data-go="save" id="hs">Save or share</button></div></header>
+<nav id="nav" aria-label="Your steps"><ol class="w"><li><a href="#setup"><i>1</i>Family</a></li><li><a href="#plan"><i>2</i>Answers</a></li><li><a href="#try"><i>3</i>Try changes</a></li></ol></nav>
+<main class="w">
+<style>
+.qs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:stretch}.qa{background:var(--card);border-radius:22px;padding:18px;color:var(--ink)}.qa h2{font:600 16px/1.3 Figtree,system-ui,sans-serif;letter-spacing:0;color:var(--soft)}.qa .ans{font:800 29px/1.08 Gabarito,Figtree,sans-serif;margin:4px 0 8px;letter-spacing:-.01em}.qa .part{height:22px;margin:12px 0 6px}.qa .key{justify-content:space-between}.qa label{display:block;margin-top:12px}.pw{padding:10px 0 12px}.pw+.pw{border-top:1px solid var(--rule)}.pw h3{font-size:18px}.pw .ans{font-size:26px;margin:2px 0 6px}.nw{background:var(--hero);margin:0 -10px;padding-inline:10px!important;border-radius:10px;border-top:0!important}.nw .soft{color:var(--ink)}.nw+.wl{border-top:0}.wd>summary{font-weight:600}.wl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-top:1px solid var(--rule)}.td{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--rule)}.td b{color:var(--red)}
+.gw{background:var(--bg);border-radius:22px;padding:16px;max-width:720px}.gr{width:100%;border-collapse:separate;border-spacing:5px;table-layout:fixed}.gr th{font-weight:600;font-size:15px;text-align:left;padding:4px 2px;line-height:1.2}.gr th:first-child{width:76px}.gr td{padding:0}.gr .c{display:block;width:100%;min-height:62px;border-radius:14px;border:3px solid transparent;padding:6px 10px;text-align:left;line-height:1.2;font-weight:400}.gr .c b{display:block;font-size:20px;font-family:Gabarito,Figtree,sans-serif}.gr .c[aria-pressed=true]{border-color:var(--ink)}.gr .c span{font-size:13px;white-space:nowrap}.gr .c .wr{white-space:normal;display:block;line-height:1.15}.gr th span{display:block;font-weight:400;font-size:13px}.gr .nofit{border:2px dashed var(--rule);background:none;color:var(--soft)}.gr .nofit b{font-size:15px}@media(max-width:480px){.gw{padding:14px 10px}.gr .c{padding:6px 8px}.gr .c b{font-size:19px}}
+@media(min-width:920px){.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:48px;align-content:start;grid-template-rows:auto auto auto 1fr}.split>*{grid-column:1}.split>.gw{grid-column:2;grid-row:1/span 5;margin-top:0}}
+.warn{border:2px solid var(--ink)}.more{background:var(--card);border-radius:22px;padding:4px 18px}.more>summary{text-decoration:none;font:800 20px/1.2 Gabarito,Figtree,sans-serif;min-height:54px}.more[open]{padding-bottom:16px}.lt{border:2px dashed var(--rule);border-radius:22px;padding:6px 18px}.lt[open]{padding-bottom:18px}.lt>summary{text-decoration:none;font:800 24px/1.15 Gabarito,Figtree,sans-serif;padding:12px 0}.lt small,.lt em{display:block;font:400 15px/1.4 Figtree,system-ui,sans-serif;color:var(--soft)}.lt em{margin-top:4px}.why{display:grid;gap:14px;align-content:center}.why p{padding-left:16px;border-left:0}.part{display:flex;height:40px;gap:3px;margin:14px 0 6px}.part i{border-radius:9px;min-width:4px}
+.lead{font-size:19px;max-width:34em}.hero .acts{margin-top:20px}.acts .main{min-height:52px;padding-inline:24px;font-size:18px}
+.three{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.three .card{display:flex;flex-direction:column;gap:8px}.three .bar{padding:5px 0}.three .card>div{margin-top:auto}
+.how{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));padding:0;margin:16px 0 0;list-style:none}.how li{margin:0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}.how i{font-style:normal;width:40px;height:40px;border-radius:56% 44% 52% 48%/48% 58% 42% 52%;display:grid;place-items:center;font:800 20px Gabarito,sans-serif;color:#fff}.how p{grid-column:2}
+</style>
+<section data-tab="start" id="t-start">
+<div class="hero stack"><h1>Three days or four? Daycare or kinder?</h1><p class="lead">Work out how much you each work, how much care you need and which kinder suits. Each choice changes the others, so Smock works them out together, as a family.</p>
+<div class="acts" id="cta"></div></div>
+<div class="stack"><div><h2>What you’ll find out</h2><p class="sm soft">Answers for an example family.</p></div><div class="qs" id="qs0"></div></div>
+<div><h2>How it works</h2><ol class="how"><li><i style="background:#2F66F0">1</i><h3>Tell it what you expect</h3><p>Birthdays, pay, work days and your daycare’s fee. Three short steps. Best guesses are fine.</p></li><li><i style="background:#0B8560">2</i><h3>Get your answers</h3><p>Work days, kinder, your weekly bill, start dates and what to do next.</p></li><li><i style="background:#E63F24">3</i><h3>Go further if you like</h3><p>Compare every mix, try changes, or plan for the long term. All optional.</p></li></ol></div>
+<div class="card stack"><h2>Why trust the numbers</h2><p>It uses the 2026-27 Child Care Subsidy rates and 2027 kinder rules for every state, checked on 1-Jan-27. <a href="#rules">See the rules and sources</a>.</p><p>What you type, including your pay, stays on your device. <a href="#save">Where your data goes</a>.</p><p>It’s an estimate, so check with Services Australia before you sign anything.</p></div>
+</section>
+
+<style>
+.dabs{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:6px}.dabs button{min-height:44px;padding:0;border:0;background:none;border-radius:8px;font-size:14px;font-weight:600;text-align:left;line-height:1.15;display:flex;flex-direction:column;gap:6px;justify-content:flex-start}.dabs button::before{content:"";display:block;width:100%;height:10px;border-radius:6px;background:var(--ink);opacity:.18}.dabs .on::before,.dabs .was::before{opacity:1}.dabs .on::before{background:var(--red)}@media(max-width:600px){.dabs button{font-size:0;min-height:30px;justify-content:center}}
+.err{color:var(--red);font-weight:600}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.as{padding:14px 0;border-top:1px solid var(--rule)}.as:first-of-type{border:0}.as .row{flex-wrap:nowrap}.as input[type=range]{margin-top:2px}
+.sofar{background:var(--hero);border-radius:16px;padding:12px 16px}
+</style>
+<section data-tab="setup" id="t-setup" hidden>
+<div class="hero stack"><div class="dabs" id="dabs" role="group" aria-label="Steps"></div><p id="stepn" class="sm" style="font-weight:600"></p><h1 id="sh"></h1><p class="soft" id="sp"></p></div>
+<div id="form" class="stack"></div>
+<div class="stack"><p id="sofar" class="sofar" role="status"></p><p class="err" id="err" role="alert"></p><div class="row"><button id="prev">Back</button><button class="main" id="next">Next</button></div><button class="link" id="more">Add more detail first (optional)</button></div>
+</section>
+
+<style>
+.ex{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.ex p{flex:1 1 220px}
+.ch{display:block;width:100%;touch-action:pan-y;cursor:pointer}.ch text{fill:var(--ink);font-family:inherit}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}.key i{display:inline-block;width:15px;height:14px;border-radius:58% 42% 52% 48%/48% 60% 40% 52%;margin-right:6px;vertical-align:-2px}
+.two{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.kidrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--rule)}.kidrow:first-of-type{border:0}
+.wk{display:flex;gap:4px;margin-top:4px}.wk b{width:38px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:14px;font-weight:600}
+.daycare{background:var(--blue);color:var(--lt)}.k{background:var(--pink);color:#231942}.k4{background:var(--green);color:var(--on)}.home{border:2px dashed var(--soft);color:var(--soft)}.scl{background:var(--ink);color:var(--bg)}
+.big{font-size:34px;line-height:1.1}
+.lev{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--rule)}.lev select{width:auto;max-width:168px;flex:none}.step{flex:none}.two{align-items:start}
+.step{display:inline-flex;align-items:center;gap:8px}.step button{width:44px;padding:0;font-size:24px;line-height:1}.step b{min-width:58px;text-align:center}
+.ev{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--rule)}.ev b{white-space:nowrap}.ev span:first-child{white-space:nowrap;font-size:15px;padding-top:2px}
+.tip{padding:12px 0;border-top:1px solid var(--rule)}.tip h3{margin-bottom:2px}
+.bar{padding:9px 0}.bar .t{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.bar .t b{white-space:nowrap}.bar .g{display:flex;height:24px;margin-top:4px}.bar .g{gap:3px}.bar .g i{display:block;height:100%;border-radius:7px;min-width:3px}
+button.bar{display:block;width:100%;text-align:left;background:none;border:2px solid transparent;border-radius:16px;font-weight:400;padding:9px 10px;margin:0 -10px;width:calc(100% + 20px)}button.bar[aria-pressed=true]{border-color:var(--ink);background:var(--field)}
+.pay{background:var(--red)}.subc{background:var(--sub)}.kin{background:var(--pink)}.inkc{background:var(--green)}
+</style>
+<section data-tab="plan" id="t-plan" hidden>
+<div class="hero stack"><h1 id="oh">Your answers</h1><p id="ol"></p></div>
+<div id="owarn" class="card warn stack"></div>
+<div class="qs" id="qs"></div>
+<details class="lt" id="cmp"><summary><span><small>Optional</small>Compare every mix<em>Each number of work days, with each kind of kinder.</em></span></summary>
+<div class="stack" style="padding-top:8px"><div class="two"><div class="gw" style="padding-inline:0"><div class="row" style="gap:10px;justify-content:flex-start" id="opick"></div><p class="sm" style="margin:10px 0 2px" id="ocap"></p><div id="grid"></div><p class="sm soft" id="onote"></p></div><div class="stack"><div class="card" id="odet" aria-live="polite"></div>
+<div class="card"><h3>What fits your week?</h3><p class="sm soft">Set your limits and the mixes that can’t work grey out.</p><div class="f" id="ofit" style="margin-top:12px"></div></div></div></div></div></details>
+<details class="lt" id="lt"><summary><span><small>Optional</small>Plan for the long term<em>See what care could cost each month until everyone’s at school.</em></span></summary>
+<div class="stack" style="padding-top:12px"><h3 id="head"></h3><p id="lede" class="soft"></p><svg id="chart" class="ch" role="img" aria-label="Each child's path to school, above what you pay each month"></svg>
+<label class="sm" for="scrub">Slide to any month</label><input type="range" id="scrub" min="0" step="1">
+<div class="key" id="key"></div></div>
+<div id="ex" class="card ex"></div>
+<div class="stack"><details class="more"><summary id="mnS"></summary><div id="month"></div></details>
+<details class="more"><summary>What changes, and when</summary><p class="sm soft">The effect on what you pay a month.</p><div id="events"></div></details>
+<details class="more"><summary>Worth knowing</summary><p class="sm soft">From your numbers.</p><div id="tips"></div></details>
+<details class="more"><summary>Year by year</summary><p class="sm soft">Full fees, and who pays them.</p><div class="key" style="margin-top:8px"><span><i class="pay"></i>You</span><span><i class="subc"></i>Child Care Subsidy</span><span><i class="kin"></i>State kinder money</span></div><div id="years"></div></details></div>
+</details>
+<div class="acts"><button class="main" data-go="try">Try changes</button><button data-go="save">Save or share</button></div>
+</section>
+
+<style>
+.strip{position:sticky;top:56px;z-index:4;background:var(--ink);color:var(--bg);border-radius:18px;padding:10px 14px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;align-items:center}.strip svg{width:92px;height:42px;display:block}.strip b{font-size:18px}.strip p{line-height:1.25}
+.sub{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.sub button{flex:none}.sub [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}.cg button{min-height:40px;padding:2px 14px;font-size:15px}.good{color:var(--green)}.badc{color:var(--red)}.sav{background:var(--green)}.cos{background:var(--red)}
+</style>
+<section data-tab="try" id="t-try" hidden>
+<div class="hero stack"><h1 id="th"></h1><p class="soft" id="tp"></p><svg id="chart2" class="ch" role="img" aria-label="Your plan as a dashed line, with your changes as bars"></svg><div class="key" id="key2"></div></div>
+<div class="strip" id="strip" role="status"></div>
+<div class="card" id="changed"></div>
+<div><div class="sub" id="sub" role="group" aria-label="What to change"></div></div>
+<div id="v-top" class="two"><div class="card"><h2>Things you can choose</h2><p class="sm soft">What each one does to the money you keep after tax and daycare, over your whole plan. Tap to try it.</p><div id="lv1"></div></div><div class="card"><h2>Things you’re guessing</h2><p class="sm soft">How far off you’d be if your guess is wrong. Tap to try it.</p><div id="lv2"></div></div></div>
+<div id="v-days"><div class="stack"><h2>How many daycare days?</h2><p class="sm soft">What the whole family pays in the year you pick. Tap one to try it.</p><label class="row" style="justify-content:flex-start">Year <select id="dyr2" style="width:auto"></select></label><div class="two" id="kdays"></div></div></div>
+<div id="v-work" class="stack"><h2 id="dhead"></h2><p class="soft" id="dlede"></p>
+<div class="two"><div class="card"><div class="row"><div id="dwho"></div><label>Year <select id="dyr"></select></label></div><h3 style="margin-top:14px">What each extra work day adds</h3><p class="sm soft">After tax and daycare, over a year. Super is on top.</p><div id="extra"></div></div>
+<div class="card"><h3>What’s left at each number of days</h3><p class="sm soft">Take-home pay after daycare. Tap one to try it.</p><div id="keep"></div></div></div></div>
+<div id="v-kinder" class="stack"><h2>Which kinder, and where?</h2><p class="soft" id="klede"></p><div id="kin" class="two"></div></div>
+<div id="v-prices" class="card"><h2>Fees and prices</h2><p class="sm soft">Drag one and watch the bar above.</p><div id="prices"></div></div>
+</section>
+
+<style>
+.f{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,148px),1fr));align-items:end}.f label,.fl{display:block;font-size:15px;line-height:1.3}.f label>input,.f label>select{margin-top:4px}
+.chk{display:flex!important;gap:10px;align-items:center;min-height:44px}.f .wide{grid-column:1/-1}.ct{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}details .f{padding-top:6px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}li+li{margin-top:8px}ul{padding-left:20px;margin:10px 0 0}
+</style>
+<style>
+.priv{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;border:2px solid var(--ink)}.priv svg{width:44px}#chartx{position:absolute;left:-9999px;width:640px}.flow{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:14px}.flow>div{border-radius:16px;padding:14px;background:var(--bg)}#msg{min-height:1.5em;font-weight:600}input[type=file]{padding:8px}
+</style>
+<section data-tab="save" id="t-save" hidden>
+<div class="hero stack"><h1>Save it, share it, and where your data goes</h1><p>Your plan lives on this device. You choose if any of it leaves.</p><p id="msg" role="status"></p></div>
+<p id="svn" class="card" hidden>You haven’t finished a plan yet, so these use what’s on screen now.</p>
+<div class="card"><h2>Where your data goes</h2><div class="flow"><div><h3>It stays here</h3><p class="sm">Your pay, names and birthdays are kept in this browser, on this device. The sums happen here too.</p></div><div><h3>Nobody gets a copy</h3><p class="sm">There’s no Smock account or database. Ben Kite can’t see what you type. Vercel hosts the page, and like any web host it sees that someone visited. It never gets your answers.</p></div><div><h3>You can wipe it</h3><p class="sm">Anyone who uses this browser could open your plan. On a shared computer, turn off remembering or delete it when you’re done.</p></div></div>
+<label class="chk" style="margin-top:12px"><input type="checkbox" id="rem" data-rem="1">Remember my answers on this device</label><button id="wipe">Delete everything from this device</button></div>
+<div class="two"><div class="card stack"><h2>Save a copy</h2><p class="sm" id="auto"></p><div class="row" style="flex-wrap:nowrap"><label style="flex:1" class="fl">Name it<input id="pname" maxlength="40" placeholder="e.g. Four days from March" autocomplete="off"></label><button id="savecopy" style="align-self:end">Save</button></div><div id="saved"></div></div>
+<div class="card stack"><h2>Share the plan, without your pay</h2><p class="sm">These show what you’d pay, plus names and kinder dates. They leave out your income, birthdays and subsidy rate. A 3-year-old kinder start can still hint at a birthday.</p><div class="acts"><button id="cpsum">Copy a summary</button><button id="dlpng">Download a picture</button><button id="dlcsv">Download a spreadsheet</button></div></div></div>
+<div class="card stack"><h2>Move the whole plan</h2><p><b>This one has your pay and birthdays in it.</b> Use it for your own backup, another phone or your partner. Treat it like a payslip.</p><div class="acts"><button id="dlplan">Download plan file</button><button id="copy">Copy plan code</button></div>
+<div class="f" style="margin-top:8px"><label>Open a plan file<input type="file" id="pfile" accept=".json,application/json"></label><label>Or paste a plan code<textarea id="code" rows="1"></textarea></label><button id="load">Open this code</button></div></div>
+<svg id="chartx" class="ch" aria-hidden="true"></svg>
+</section>
+
+<section data-tab="rules" id="t-rules" hidden>
+<div class="hero stack"><h1>The rules behind it</h1><p class="soft">Rules last checked 1-Jan-27. Subsidy rates move each July and kinder money each January.</p></div>
+<div class="two"><div class="card"><h2>Child Care Subsidy, 2026-27</h2><div id="curve"></div></div><div class="card" id="srules"></div></div>
+<div class="card"><h2>How it’s worked out</h2><ul>
+<li><b>Rate.</b> 90% up to $88,520 of family income, then 1 point less for every $5,000. Nothing from $538,520.</li>
+<li><b>Younger children.</b> With two or more children aged 5 or under in approved care, the eldest gets the standard rate and the others a higher one. That stops at $370,727 of family income.</li>
+<li><b>Hourly cap.</b> The subsidy counts up to $15.19 an hour at daycare, $14.08 at family day care and $13.30 at school-age care. You pay the rest.</li>
+<li><b>Hours.</b> 72 a fortnight for each child. It’s 100 if each parent does more than 48 hours of work, study, volunteering or approved leave.</li>
+<li><b>Held back.</b> 5% of the subsidy is usually kept until your tax is done. Costs here count it as yours. Your bills will be a bit higher until then.</li>
+<li><b>Sessional kinder gaps.</b> If you’d pay someone, it adds $100 for each holiday day and $40 for each short day. Those are guesses you can change. Only days you need care are counted.</li><li><b>State kinder money</b> comes off after the subsidy, and can only be used at one service.</li>
+<li><b>Family payments</b> only count if you tick the box in Family, step 2. That adds Family Tax Benefit Part A and B, and Parenting Payment (youngest under 14 if single, under 6 in a couple). It uses your yearly income spread evenly, so your real fortnights will differ.</li><li><b>Take-home pay</b> uses resident tax rates, the 2% Medicare levy and the low income offset. The 15% rate drops to 14% in July 2027.</li></ul></div>
+<div class="card"><h2>What this leaves out</h2><ul><li>Rent Assistance, child support, JobSeeker and tests on savings and assets.</li><li>The Medicare levy surcharge, salary packaging and the $1,000 standard deduction.</li><li>Waitlists, minimum days and bond payments. Ask your centre.</li><li>In-home care, shared care between two homes and extra funded years for additional needs.</li><li>Career progress, super and time with your kids. They matter more than some of these numbers.</li></ul>
+<p class="sm" style="margin-top:14px">An estimate, not financial advice. Check with Services Australia before you sign anything.</p></div>
+<div class="card"><h2>Sources</h2><ul id="src"></ul></div>
+</section>
+</main>
+<style>
+footer{background:#231942;color:#FFF6D8;padding:34px 0 38px}footer .w{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}footer .hand{font-size:30px;line-height:1.7;color:#FFD23F}
+.by{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:18px}.by svg{width:20px;height:35px}.by b{text-decoration:underline;text-underline-offset:4px}.by{text-decoration:none}
+</style>
+<footer><div class="w"><div><p class="hand">smock</p><p>An estimate to plan with, not financial advice.</p></div><div><a class="by" href="https://benkite.co"><svg viewBox="0 0 40 70" aria-hidden="true"><path d="M22.5 5 38.5 23 22.5 43 6.5 23Z" fill="#E8401C"/><path d="M20 3 36 21 20 41 4 21ZM20 41C15 50 25 55 18 68" fill="none" stroke="#FFF6D8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Made by <b>Ben Kite</b></span></a><p class="sm" style="color:#C6BEDD">Strategy, ops and AI. More at benkite.co</p><p class="sm" style="margin-top:8px"><a href="#rules" style="color:#FFD23F">How it’s worked out</a> · <a href="#save" style="color:#FFD23F">Where your data goes</a></p></div></div></footer>
+<script>
+{
+/* ---------- Rules, checked 1-Jan-27. Change these when the rules change. ---------- */
+const RULES={
+  checked:'1-Jan-27',
+  ccs:{free:88520,zero:538520,cap:{daycare:15.19,fdc:14.08,school:13.30},hi1:146437,hi3:270727,base:72,full:100,need:48,hold:5},
+  // Family payments. FTB from 1-Jul-26 (yearly), Parenting Payment from 20-Sep-26 (fortnightly)
+  ben:{aMax:6139.30,aBase:1971,aSup:970.90,supLim:80000,a1:69131,a2:123078,b0:5701.30,b5:4124.50,bPrim:124327,bFree:7154,
+    pps:1087.20,ppsFree:232.60,ppsKid:24.60,ppp:763,own1:150,own2:256,partner:1440,sapto:2230,levyS:28011,levyP:44268,levyF:47238,levyFP:61623,levyK:4338},
+  help:{a:69528,b:129717,c:186051},
+  // k3/k4: can a child do that year, and what comes off daycare fees. cut = month*100+day by which they turn 3, 4 or 5.
+  states:{
+    VIC:{n:'Victoria',cut:430,k3:'3-year-old kinder',k4:'4-year-old kinder',sc:'Prep',off:{k3:2154,k4:2154},perHour:1,hrs:15,sess:0,note:'Free at a sessional kinder. At daycare, $2,154 comes off your fees in 2027 for 15 hours a week, and less for fewer hours.'},
+    NSW:{n:'New South Wales',cut:731,k3:'3-year-old preschool',k4:'4-year-old preschool',sc:'Kindergarten',off:{k3:788,k4:2625},byAge:1,hrs:15,sess:20,note:'Public preschools are free. Many community preschools are capped at $20 a day. At daycare, up to $2,625 comes off in 2027 for a 4-year-old and $788 for a 3-year-old.'},
+    QLD:{n:'Queensland',cut:630,k4:'Kindy',sc:'Prep',off:{k4:0},free:{k4:15},hrs:15,sess:0,note:'Free Kindy is 15 hours a week for 40 weeks, in the year before Prep only. At daycare it covers your gap for those hours.'},
+    WA:{n:'Western Australia',cut:630,k4:'Kindergarten',sc:'Pre-primary',off:{k4:0},hrs:15,sess:0,note:'Kindergarten is at public schools, about 15 hours a week. No state money comes off daycare fees.'},
+    SA:{n:'South Australia',cut:430,mid:1031,k3:'3-year-old preschool',k4:'Preschool',sc:'Reception',off:{k3:0,k4:0},hrs:15,sess:0,note:'Children who turn 4 or 5 from May to October start mid-year. 3-year-old preschool is rolling out to 2032, so check your area. Government preschools may charge a small fee.'},
+    TAS:{n:'Tasmania',cut:101,k4:'Kindergarten',sc:'Prep',off:{k4:0},hrs:15,sess:0,note:'Kindergarten is at local schools, at least 15 hours a week. Levies may apply. No state money comes off daycare fees.'},
+    ACT:{n:'ACT',cut:430,k3:'3-year-old preschool',k4:'Preschool',sc:'Kindergarten',off:{k3:0,k4:0},free:{k3:7.5},hrs:15,sess:0,note:'Free for 15 hours a week at public preschools. 3-year-olds can get up to 300 free hours a year at partner daycares.'},
+    NT:{n:'Northern Territory',cut:630,k4:'Preschool',sc:'Transition',off:{k4:0},hrs:15,sess:0,note:'Government preschool is about 15 hours a week. Very remote areas can start from 3.'}
+  },
+  // Victoria: most hours of 4-year-old kinder a week, by area and year
+  vic:{
+    metro:['Metro Melbourne',[[2034,20],[2035,25],[2036,30]]],
+    cities:['Ballarat, Bendigo or Geelong',[[2032,25],[2033,30]]],
+    r28:['Regional, from 2028',[[2028,20],[2029,25],[2031,30]]],
+    r27:['Regional, from 2027',[[2027,20],[2029,25],[2031,30]]],
+    r26:['Regional, from 2026',[[2026,20],[2029,25],[2031,30]]],
+    r25:['First six councils, from 2025',[[2025,30]]],
+    prio:['Priority group, anywhere in Victoria',[[2026,25],[2028,30]]],
+    card:['Concession card, anywhere in Victoria',[[2028,25],[2030,30]]]
+  }
+};
+/* ---------- Dates. All UTC midnight, in days. ---------- */
+const DAY=864e5,dn=(y,m,d)=>Math.round(Date.UTC(y,m-1,d)/DAY),ymd=n=>{const d=new Date(n*DAY);return[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()]};
+const parse=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?dn(+m[1],+m[2],+m[3]):null};
+const addY=(n,y)=>{const a=ymd(n);return dn(a[0]+y,a[1],a[2])};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fD=n=>{const a=ymd(n);return a[2]+'-'+MON[a[1]-1]+'-'+String(a[0]).slice(2)},fM=n=>{const a=ymd(n);return MON[a[1]-1]+'-'+String(a[0]).slice(2)};
+const fyOf=n=>{const a=ymd(n);return a[1]>=7?a[0]+1:a[0]},fyA=fy=>dn(fy-1,7,1),fyB=fy=>dn(fy,7,1),fyN=fy=>(fy-1)+'-'+String(fy).slice(2);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),r2=x=>Math.round(x*100)/100;
+/* ---------- Subsidy and tax ---------- */
+const up=(pc,n)=>Math.pow(1+pc/100,Math.max(0,n));
+function stdRate(inc,k){return r2(clamp(90-(inc-RULES.ccs.free*k)/5000,0,90))/100}
+function hiRate(inc,k){const a=RULES.ccs.hi1*k,b=a+RULES.ccs.hi3-RULES.ccs.hi1;let r; // only the first limit is indexed; the gaps stay fixed
+  
+  if(inc<=a)r=95;else if(inc<a+45000)r=95-(inc-a)/3000;else if(inc<b)r=80;else if(inc<b+90000)r=80-(inc-b)/3000;else if(inc<b+100000)r=50;else return stdRate(inc,k);
+  return Math.max(r2(r)/100,stdRate(inc,k))}
+function incTax(g,fy){const lo=fy>=2028?.14:.15;let t=0;[[18200,45000,lo],[45000,135000,.3],[135000,190000,.37],[190000,1e12,.45]].forEach(b=>{if(g>b[0])t+=(Math.min(g,b[1])-b[0])*b[2]});
+  const off=g<=37500?700:g<=45000?700-.05*(g-37500):g<=66667?325-.015*(g-45000):0;return Math.max(0,t-off)}
+function takeHome(g,fy,help,k){if(g<=0)return 0;const t=incTax(g,fy);
+  const med=clamp(.1*(g-28011),0,.02*g),H=RULES.help;let hp=0;
+  if(help){const a=H.a*k,b=H.b*k;if(g>H.c*k)hp=.1*g;else if(g>b)hp=.15*(b-a)+.17*(g-b);else if(g>a)hp=.15*(g-a)}
+  return g-t-med-hp}
+/* ---------- A child's path: daycare, kinder years, school ---------- */
+function path(c,st){const R=RULES.states[st],b=parse(c.dob),a=ymd(b),md=a[1]*100+a[2];
+  const canWait=R.cut>101&&md<=R.cut,mid=!!(R.mid&&md>R.cut&&md<=R.mid);
+  let y=a[0]+5+(md>R.cut&&!mid?1:0);if(canWait&&c.wait)y++;
+  const school=mid?dn(y,7,20):dn(y,1,28),k4=mid?dn(y-1,7,20):dn(y-1,1,1),k3y=mid?dn(y-2,7,20):dn(y-2,1,1);
+  return{b,canWait,mid,school,k4,k3:R.k3?Math.max(k3y,addY(b,3)):null,six:addY(b,6),start:Math.max(b,parse(c.start)||b)}}
+function at(c,p,d){ // what this child does in a normal week on day d
+  if(d<p.b)return{s:'none',care:0,sess:0};
+  if(d>=p.school)return{s:'school',care:0,sess:0,osh:c.osh};
+  const s=d>=p.k4?'k4':p.k3&&d>=p.k3?'k3':'care',mode=s==='care'?0:c[s];
+  let days=d<p.start?0:c.days;if(d>=p.start)(c.chg||[]).forEach(x=>{const f=parse(x.from);if(f&&f<=d)days=x.days});
+  const sess=mode===2?c.sess:0;
+  return{s:s==='care'&&!days?'home':s,mode:mode===1&&(!days||c.type!=='daycare')?0:mode,care:clamp(c.swap?days-sess:days,0,5-sess),sess,need:c.swap?Math.min(sess,days):0}}
+function vicHours(area,y){let h=15;((RULES.vic[area]||RULES.vic.metro)[1]).forEach(x=>{if(y>=x[0])h=x[1]});return h}
+/* ---------- Income ---------- */
+function income(S,p,fy){const P=S.par[p];if(!P||(p&&S.single))return 0;
+  const g=P.pay*up(S.wage,fy-2027),w=g*P.days/5;if(!P.leave)return w;
+  const a=fyA(fy),b=fyB(fy),f=parse(P.from)||a,u=parse(P.until)||a,l=clamp(Math.min(b,u)-Math.max(a,f),0,b-a)/(b-a);
+  return w*(1-l)+g*P.pct/100*l}
+const earned=(S,fy)=>S.useEst?S.est*up(S.wage,fy-2027):income(S,0,fy)+income(S,1,fy)+S.other;
+const famIncome=(S,fy)=>earned(S,fy)+(S.ben?parenting(S,fy).pp:0);
+/* ---------- Optional: Family Tax Benefit and Parenting Payment. Leaves out Rent Assistance, assets and child support ---------- */
+const kidsIn=(S,fy)=>{const m=fyA(fy)+182;return S.kids.map(c=>parse(c.dob)).filter(b=>b<=m).map(b=>(m-b)/365.25)};
+function parenting(S,fy){const B=RULES.ben,k=up(S.index,fy-2027),F=365/14,ages=kidsIn(S,fy),y=Math.min(99,...ages),a=income(S,0,fy),b=income(S,1,fy);
+  if(S.single)return{who:0,pp:y<14?F*Math.max(0,B.pps*k-.4*Math.max(0,(a+S.other)/F-(B.ppsFree+B.ppsKid*(ages.length-1))*k)):0};
+  const who=a<b?0:1,own=Math.min(a,b)/F,oth=Math.max(a,b)/F,cut=.5*clamp(own-B.own1,0,B.own2-B.own1)+.6*Math.max(0,own-B.own2)+.6*Math.max(0,oth-B.partner*k);
+  return{who,pp:y<6?F*Math.max(0,B.ppp*k-cut):0}}
+function ftb(S,fy){const B=RULES.ben,k=up(S.index,fy-2027),ages=kidsIn(S,fy),n=ages.length,P=parenting(S,fy),inc=famIncome(S,fy);if(!n)return 0;
+  const sup=inc<=B.supLim?B.aSup*k:0,mx=(B.aMax*k+sup)*n,bs=(B.aBase*k+sup)*n,over=.3*Math.max(0,inc-B.a2*k),
+    A=P.pp>0?mx:Math.max(0,mx-.2*clamp(inc-B.a1*k,0,(B.a2-B.a1)*k)-over,bs-over),y=Math.min(...ages),top=(y<5?B.b0:B.b5)*k;
+  let b=0;const i=[income(S,0,fy),income(S,1,fy)];
+  if(S.single)b=P.pp>0||inc<=B.bPrim*k?top:0;
+  else if(y<13&&Math.max(...i)<=B.bPrim*k)b=Math.max(0,top-.2*Math.max(0,Math.min(...i)+P.pp-B.bFree*k));
+  return A+b}
+/* The family's money after tax for a year, with the payments if they're ticked */
+function home(S,fy){const k=up(S.index,fy-2027),I=[income(S,0,fy),income(S,1,fy)],plain=I.reduce((t,g,i)=>t+takeHome(g,fy,S.par[i]&&S.par[i].help,k),0);if(!S.ben)return plain;
+  const B=RULES.ben,P=parenting(S,fy),n=kidsIn(S,fy).length,lo=fy>=2028?.14:.15,G=I.slice();G[P.who]+=P.pp;let net=0,levy=0;
+  G.forEach((g,i)=>{if(g<=0)return;const rec=i===P.who&&P.pp>0,sap=rec&&S.single,t=incTax(g,fy),
+      off=!rec?0:sap?Math.max(0,B.sapto-.125*Math.max(0,g-(18200+(B.sapto+445)/lo))):Math.max(0,.15*(P.pp-6000)),th=sap?B.levyP:B.levyS,own=clamp(.1*(g-28011),0,.02*g);
+    levy+=clamp(.1*(g-th),0,.02*g);net+=takeHome(g,fy,S.par[i]&&S.par[i].help,k)+own+t-Math.max(0,t-off)});
+  const fam=G[0]+G[1],lim=(S.single&&P.pp>0?B.levyFP:B.levyF)+B.levyK*n;
+  return net-Math.min(levy,Math.max(0,.1*(fam-lim)))+ftb(S,fy)}
+const payments=(S,fy)=>S.ben?parenting(S,fy).pp+ftb(S,fy):0;
+function hoursFn(S){if(S.exempt||S.accs==='full')return RULES.ccs.full;
+  const ok=P=>P.days*P.hrs*2+P.extra>RULES.ccs.need;return ok(S.par[0])&&(S.single||ok(S.par[1]))?RULES.ccs.full:RULES.ccs.base}
+/* ---------- One day's run rate, as yearly dollars for each child ---------- */
+function rateAt(S,d,P,inc){const fy=fyOf(d),n=fy-2027,k=up(S.index,n),fg=up(S.feeUp,n),R=RULES.states[S.state],ent=hoursFn(S)/2,cy=ymd(d)[0],C=RULES.ccs;
+  inc=inc===undefined?famIncome(S,fy):inc;
+  const W=S.kids.map((c,i)=>at(c,P[i],d));
+  const inCare=(c,i)=>(W[i].care>0&&c.type!=='nanny')||W[i].osh>0;
+  const young=S.kids.map((c,i)=>i).filter(i=>inCare(S.kids[i],i)&&d<P[i].six).sort((a,b)=>P[a].b-P[b].b||a-b);
+  return S.kids.map((c,i)=>{const w=W[i],o={s:w.s,care:w.care,sess:w.sess,mode:w.mode||0,osh:w.osh||0,fee:0,sub:0,off:0,other:0,lost:0,rate:0,hi:0,std:0};
+    if(inCare(c,i)){const h=young.indexOf(i)>0;o.std=stdRate(inc,k);o.rate=h?hiRate(inc,k):o.std;o.hi=h?1:0;
+      if(S.accs==='full')o.rate=1;if(S.accs==='work')o.rate=Math.max(o.rate,.95)}
+    if(S.elig==='no')o.rate=o.std=0;const capX=S.accs==='full'?1.2:1;
+    if(w.care){const f=(c.fee>0?c.fee:S.fee)*fg,H=S.hours,hrs=w.care*H;o.fee=w.care*f*S.weeks;
+      if(c.type!=='nanny'){const ph=Math.min(f/H,C.cap[c.type==='fdc'?'fdc':'daycare']*k*capX),sh=Math.min(hrs,ent);o.sub=sh*ph*o.rate*S.weeks;o.lost=(hrs-sh)*ph*o.rate*S.weeks}
+      if(w.mode===1){const gap=o.fee-o.sub,ks=w.s,g=up(S.index,cy-2027);let A;
+        if(S.offOwn>=0)A=S.offOwn*g;
+        else if(R.free&&R.free[ks])A=Math.min(R.free[ks],hrs)*40*gap/(hrs*S.weeks);
+        else{let base=(R.off[ks]||0)*g;
+          if(R.byAge){const a=ymd(P[i].b);base=(cy-a[0]>4||(cy-a[0]===4&&a[1]*100+a[2]<=R.cut)?R.off.k4:R.off.k3)*g}
+          if(R.perHour)base*=(ks==='k4'?vicHours(S.area,cy):S.k3h)/R.hrs;
+          A=base*Math.min(1,w.care/2)}
+        o.off=Math.min(gap,A)}}
+    if(w.sess)o.other=(w.sess*(S.sessFee>=0?S.sessFee:R.sess)*40+0)*fg+(S.who==='pay'?w.need*(12*S.cover+40*S.short)*fg:0);
+    if(w.osh){const f=S.oshFee*fg;o.fee+=w.osh*f*40;const ph=Math.min(f/S.oshHrs,C.cap.school*k*capX);o.sub+=Math.min(w.osh*S.oshHrs,ent)*ph*o.rate*40}
+    o.cost=o.fee-o.sub-o.off+o.other;return o})}
+/* ---------- Run the plan from day a to day b, split at every date something changes ---------- */
+function run(S,a,b){const P=S.kids.map(c=>path(c,S.state)),cut={},inc={};
+  let m=ymd(a);for(let d=a;d<b;){cut[d]=1;m=m[1]===12?[m[0]+1,1]:[m[0],m[1]+1];d=dn(m[0],m[1],1)}cut[b]=1;
+  P.forEach((p,i)=>[p.b,p.start,p.k3,p.k4,p.school,p.six].concat((S.kids[i].chg||[]).map(x=>parse(x.from))).forEach(d=>{if(d>a&&d<b)cut[d]=1}));
+  const T=Object.keys(cut).map(Number).sort((x,y)=>x-y),months=[],tot={fee:0,sub:0,off:0,other:0,cost:0,lost:0},kid=S.kids.map(()=>({fee:0,sub:0,off:0,other:0,cost:0,lost:0}));
+  for(let i=0;i<T.length-1;i++){const d=T[i],q=ymd(d),key=q[0]*12+q[1],fy=fyOf(d),ml=dn(q[1]===12?q[0]+1:q[0],q[1]%12+1,1)-dn(q[0],q[1],1);
+    if(inc[fy]===undefined)inc[fy]=famIncome(S,fy);
+    const r=rateAt(S,d,P,inc[fy]),f=(T[i+1]-d)/ml/12;let M=months[months.length-1];
+    if(!M||M.key!==key){M={key,d:dn(q[0],q[1],1),fy,fee:0,sub:0,off:0,other:0,cost:0,kids:S.kids.map(()=>0)};months.push(M)}
+    r.forEach((o,j)=>{for(const x in tot){tot[x]+=o[x]*f;kid[j][x]+=o[x]*f;if(x in M)M[x]+=o[x]*f}M.kids[j]+=o.cost*f})}
+  return{months,tot,kid,P}}
+const clone=o=>JSON.parse(JSON.stringify(o));
+/* Daycare days needed when work days go from w to n. Spare daycare days get used first. */
+const shift=(x,w,n)=>n>w?Math.min(5,x>w?Math.max(x,n):x+n-w):x>0?Math.max(0,x-(w-n)):0;
+/* Weekdays when nobody's home, if a couple takes different days off */
+const need=(S,d)=>S.single?d[0]:Math.max(0,d[0]+d[1]-5),daysOf=S=>S.par.map(p=>p.days);
+/* What each number of work days leaves after daycare, for parent p in financial year fy */
+function workDays(S,p,fy){const out=[];for(let n=0;n<=5;n++){const T=clone(S),dl=n-S.par[p].days;T.par.forEach(x=>{x.leave=false});T.useEst=false;T.par[p].days=n;
+    if(S.follow)T.kids.forEach(c=>{const z=c.days===0,f=x=>shift(x,need(S,daysOf(S)),need(S,daysOf(T)));c.days=f(c.days);if(z&&c.days>0)c.swap=false;(c.chg||[]).forEach(x=>{x.days=f(x.days)})});
+    const k=up(S.index,fy-2027),pay=[0,1].map(i=>takeHome(income(T,i,fy),fy,T.par[i]&&T.par[i].help,k)),r=run(T,fyA(fy),fyB(fy)).tot;
+    if(S.ben)pay[p]=home(T,fy)-pay[1-p];out.push({n,pay:pay[p],cost:r.cost,left:pay[p]-r.cost,sub:r.sub,hours:hoursFn(T),inc:famIncome(T,fy),T})}
+  out.forEach((o,i)=>{const q=out[i-1];if(q){o.dPay=o.pay-q.pay;o.dCost=o.cost-q.cost;o.add=o.left-q.left}});return out}
+
+/* ---------- State ---------- */
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $$=n=>{n=Math.round(n)||0;return(n<0?'−$':'$')+Math.abs(n).toLocaleString('en-AU')},sg=n=>(Math.round(n)>0?'+':'')+$$(n),pc=r=>Math.round(r*1000)/10+'%',pl=(n,w)=>n+' '+w+(n===1?'':'s');
+const nw=new Date(),TODAY=dn(nw.getFullYear(),nw.getMonth()+1,nw.getDate()),NOW=dn(nw.getFullYear(),nw.getMonth()+1,1),iso=d=>{const a=ymd(d);return a[0]+'-'+String(a[1]).padStart(2,'0')+'-'+String(a[2]).padStart(2,'0')};
+const newKid=(name,dob,start)=>({name,dob,start,days:3,type:'daycare',k3:1,k4:1,sess:2,swap:true,wait:false,osh:0,fee:0,chg:[]});
+const sample=()=>({v:1,ex:true,state:'VIC',area:'metro',single:false,par:[{name:'Parent 1',pay:115000,days:5,hrs:7.6,extra:0,help:false,leave:false,from:'',until:'',pct:0},{name:'Parent 2',pay:98000,days:3,hrs:7.6,extra:0,help:false,leave:true,from:iso(addY(NOW,0)-120),until:iso(NOW+212),pct:35}],
+  other:0,useEst:false,ben:false,est:190000,exempt:false,accs:'none',fee:165,hours:10,weeks:50,feeUp:4,index:3,wage:3,k3h:15,offOwn:-1,sessFee:-1,cover:100,short:40,who:'pay',elig:'yes',maxCare:5,oshFee:35,oshHrs:3,follow:true,
+  kids:[Object.assign(newKid('First child',iso(addY(NOW,-3)+75),iso(addY(NOW,-1))),{days:3}),newKid('Second child',iso(NOW-150),iso(NOW+212))]});
+const fresh=()=>{const o=sample();o.ex=false;o.askFee=true;o.par.forEach(p=>{p.pay=0;p.ask=true;p.leave=false;p.days=p.name==='Parent 1'?5:3;p.from=p.until='';p.pct=40});o.kids=[Object.assign(newKid('','',''),{ask:true,auto:true,dob:iso(NOW-400),start:iso(NOW)})];return o};
+const num=(v,a,b,d)=>{v=parseFloat(v);return isFinite(v)?clamp(v,a,b):d},txt=(v,d)=>typeof v==='string'?v.slice(0,30):d,dt=(v,d)=>parse(v)!==null&&parse(v)>dn(2010,1,1)&&parse(v)<dn(2045,1,1)?v:d,one=(v,l,d)=>l.indexOf(v)>=0?v:d;
+function clean(o){o=o||{};const z=sample(),S={v:1,ex:!!o.ex,askFee:!!o.askFee};
+  S.state=one(o.state,Object.keys(RULES.states),'VIC');S.area=one(o.area,Object.keys(RULES.vic),'metro');S.accs=one(o.accs,['none','full','work'],'none');
+  ['single','useEst','exempt','follow','ben'].forEach(k=>S[k]=!!o[k]);
+  [['other',0,2e6],['est',0,5e6],['fee',0,600],['hours',4,13],['weeks',1,53],['feeUp',-5,20],['index',-5,20],['wage',-5,20],['k3h',0,30],['offOwn',-1,20000],['sessFee',-1,300],['cover',0,400],['short',0,300],['maxCare',1,5],['oshFee',0,200],['oshHrs',1,8]].forEach(a=>S[a[0]]=num(o[a[0]],a[1],a[2],z[a[0]]));
+  if(o.who===undefined&&!(o.cover>0))S.cover=z.cover;S.who=one(o.who,['pay','family','home'],'pay');S.elig=one(o.elig,['yes','unsure','no'],'yes');S.par=[0,1].map(i=>{const p=(o.par||[])[i]||{},q=z.par[i];return{ask:!!p.ask,name:txt(p.name,q.name),pay:num(p.pay,0,3e6,0),days:num(p.days,0,5,0),hrs:num(p.hrs,1,14,7.6),extra:num(p.extra,0,120,0),min:num(p.min,0,5,0),max:num(p.max,0,5,5),help:!!p.help,leave:!!p.leave,from:dt(p.from,''),until:dt(p.until,''),pct:num(p.pct,0,100,0)}});
+  S.kids=(Array.isArray(o.kids)?o.kids:z.kids).slice(0,6).map((c,i)=>{const dob=dt(c.dob,iso(NOW));return{ask:!!c.ask,auto:!!c.auto,name:txt(c.name,''),dob,start:dt(c.start,dob),days:num(c.days,0,5,0),type:one(c.type,['daycare','fdc','nanny'],'daycare'),k3:num(c.k3,0,2,0)|0,k4:num(c.k4,0,2,0)|0,sess:num(c.sess,1,5,2),swap:!!c.swap,wait:!!c.wait,osh:num(c.osh,0,5,0),fee:num(c.fee,0,600,0),chg:(Array.isArray(c.chg)?c.chg:[]).slice(0,6).map(x=>({from:dt(x.from,iso(NOW)),days:num(x.days,0,5,0)}))}});
+  if(!S.kids.length)S.kids=[newKid('First child',iso(NOW),iso(addY(NOW,1)))];return S}
+let S,base,done=false,step=0,sub='top',sel=0,who=1,dfy=0,R0,tab='start',NM=new Map();
+const KEY='kinderplan1';
+const save=()=>{if(!remember)return;try{localStorage.setItem(KEY,JSON.stringify({S,base,done,step}))}catch(e){}};
+const R=()=>RULES.states[S.state],nm=c=>esc(c.name||'Child '+(S.kids.indexOf(c)+1||1)),pn=p=>esc(p.name||'Parent');
+const SCH=()=>R().sc,stage=(s,m,c)=>s==='k3'?R().k3:s==='k4'?R().k4:s==='school'?SCH():s==='care'?(c&&c.type==='fdc'?'Family day care':c&&c.type==='nanny'?'Nanny':'Daycare'):'At home';
+function span(T){const e=Math.max(...T.kids.map(c=>path(c,T.state).school)),q=ymd(Math.max(e,NOW+365));return Math.min(dn(q[0],q[1]+1,1),addY(NOW,9))}
+/* ---------- Draw ---------- */
+const perMonth=(T,d)=>{const P=T.kids.map(c=>path(c,T.state));return rateAt(T,d,P).reduce((a,o)=>a+o.cost,0)/12};
+const view=f=>{const l=S;if(tab!=='try')S=base;try{return f()}finally{S=l}};
+const both=()=>Math.max(span(base),span(S)),last=T=>Math.max(...T.kids.map(c=>path(c,T.state).school));
+function keepTotal(T,e,r){r=r||run(T,NOW,e);const h={};return r.months.reduce((a,m)=>{if(h[m.fy]===undefined)h[m.fy]=home(T,m.fy);return a+h[m.fy]/12-m.cost},0)}
+function draw(){save();document.querySelectorAll('nav a').forEach((a,i)=>a.classList.toggle('ok',i===0?done:i===1&&done&&tab==='try'));
+  view(()=>{R0=run(S,NOW,tab==='try'?both():span(S));sel=clamp(sel,0,R0.months.length-1);({start:dStart,setup:dSetup,plan:dPlan,try:dTry,rules:dRules,save:dSave}[tab])()})}
+function dPlan(){const M=R0.months,tot=R0.tot,peak=M.reduce((a,m)=>m.cost>a.cost?m:a,M[0]),lst=last(S);
+  $('ex').hidden=!S.ex;$('ex').style.display=S.ex?'':'none';$('ex').innerHTML='<p>This is an example family. Yours will look different.</p><button class="main" data-new="1">Get my answers</button>';
+  const y1=M.slice(0,12).reduce((a,m)=>a+m.cost,0);
+  $('head').textContent=tot.cost<1?'No care costs in this plan':'You’ll pay about '+$$(y1/12)+' a month for the next year';
+  $('lede').innerHTML=tot.cost<1?'Add daycare days to your family to see what it costs.':'It peaks at <b>'+$$(peak.cost)+'</b> in '+fM(peak.d)+'. By the time everyone’s at school in '+fM(lst)+', you’ll have paid <b>'+$$(tot.cost)+'</b> and the government <b>'+$$(tot.sub+tot.off)+'</b>.';
+  const used={};R0.P.forEach((p,i)=>M.forEach(m=>{const w=at(S.kids[i],p,m.d+14);used[w.s]=1}));
+  $('key').innerHTML=(used.care?'<span><i class="daycare"></i>Daycare</span>':'')+(used.k3?'<span><i class="k"></i>'+R().k3+'</span>':'')+(used.k4?'<span><i class="k4"></i>'+R().k4+'</span>':'')+'<span><i class="scl"></i>School</span><span><i class="pay"></i>The month you picked</span>';
+  $('scrub').max=M.length-1;$('scrub').value=sel;$('scrub').setAttribute('aria-valuetext',fM(M[sel].d));
+  dOpt();chart('chart',M,null);dMonth();dEv();dTips();$('mnS').textContent='A normal week in '+fM(M[sel].d);
+  const ys={};M.forEach(m=>{const y=ys[m.fy]||(ys[m.fy]={fy:m.fy,n:0,fee:0,sub:0,off:0,other:0,cost:0});y.n++;for(const k of['fee','sub','off','other','cost'])y[k]+=m[k]});
+  const L=Object.values(ys).filter(y=>y.fee+y.other>1),mx=Math.max(1,...L.map(y=>y.fee+y.other));
+  $('years').innerHTML=L.map(y=>bar(fyN(y.fy)+(y.n<12?', '+pl(y.n,'month'):''),'You pay '+$$(y.cost),[['pay',y.cost],['subc',y.sub],['kin',y.off]],mx,'Subsidy '+$$(y.sub)+(y.off>1?', kinder money '+$$(y.off):'')+'. Family income '+$$(famIncome(S,y.fy))+'.')).join('')}
+function bar(t,v,parts,mx,sub,btn){return'<'+(btn?'button '+btn:'div')+' class="bar"><span class="t"><span>'+t+'</span><b class="num">'+v+'</b></span>'+(sub?'<span class="sm soft" style="display:block">'+sub+'</span>':'')+'<span class="g" aria-hidden="true">'+parts.filter(p=>p[1]>mx*.002).map(p=>'<i class="'+p[0]+'" style="width:'+(p[1]/mx*100).toFixed(2)+'%"></i>').join('')+'</span></'+(btn?'button':'div')+'>'}
+const CX={};
+function chart(id,M,PM,mark){if(mark===undefined)mark=1;const W=Math.max(280,$(id).clientWidth||340),n=M.length,L=2,Rr=W-4,X=i=>L+(Rr-L)*i/n,k=S.kids.length,LH=54,top=k*LH+6,H=top+216,y0=H-26,yT=top+62,d0=M[0].d,d1=M[n-1].d+31,xd=d=>clamp(L+(Rr-L)*(d-d0)/(d1-d0),L,Rr);
+  const mx=Math.max(100,...M.map(m=>m.cost),...(PM||[]).map(m=>m.cost)),Y=v=>y0-(y0-yT)*v/mx,col={care:'var(--blue)',k3:'var(--pink)',k4:'var(--green)',school:'var(--ink)'};let s='';
+  M.forEach((m,i)=>{const q=ymd(m.d);if(q[1]===1||i===0){if(i)s+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="4" y2="'+y0+'" stroke="var(--ink)" opacity=".16"/>';if(i===0?ymd(M[Math.min(n-1,Math.ceil(44/((Rr-L)/n)))].d)[0]===q[0]:X(i)<W-36)s+='<text x="'+(X(i)+3)+'" y="'+(H-6)+'" font-size="14">'+q[0]+'</text>'}});
+  S.kids.forEach((c,i)=>{const p=R0.P[i],y=i*LH+26;s+='<text x="'+L+'" y="'+(y-8)+'" font-size="13" style="font-family:&quot;Playwrite AU VIC&quot;,&quot;Bradley Hand&quot;,cursive">'+nm(c)+'</text>';
+    const pts=[d0,p.b,p.start,p.k3,p.k4,p.school].concat(c.chg.map(x=>parse(x.from))).filter(d=>d&&d>=d0&&d<d1).sort((a,b)=>a-b).filter((d,j,a)=>d!==a[j-1]),seg=[];
+    pts.forEach((d,j)=>{const w=at(c,p,d),e=pts[j+1]||d1,q=seg[seg.length-1];if(q&&q.s===w.s)q.b=e;else seg.push({s:w.s,a:d,b:e})});
+    seg.forEach(g=>{if(g.s==='none')return;const a=xd(g.a),w=xd(g.b)-a,h=g.s==='home';if(w<.6)return;s+='<rect x="'+(a+1)+'" y="'+y+'" width="'+Math.max(1,w-2)+'" height="20" rx="'+Math.min(7,w/3)+'" '+(h?'fill="none" stroke-dasharray="4 4" stroke="var(--ink)" stroke-width="1.5"':'fill="'+col[g.s]+'"')+'/>';
+      const t=g.s==='school'?'School':g.s==='home'?'Home':g.s==='care'?stage('care',0,c):(w>150?stage(g.s):g.s==='k3'?'3yo':R().k3?'4yo':'Kinder');if(w>t.length*7.6+14)s+='<text x="'+(a+w/2)+'" y="'+(y+14.6)+'" text-anchor="middle" font-size="13" font-weight="600" style="fill:'+(h?'var(--ink)':g.s==='k3'?'#231942':g.s==='school'?'var(--bg)':g.s==='care'?'var(--lt)':'var(--on)')+'">'+esc(t)+'</text>'})});
+  s+='<line x1="'+L+'" x2="'+Rr+'" y1="'+y0+'" y2="'+y0+'" stroke="var(--ink)" stroke-width="2"/>';
+  const bw=(Rr-L)/n;M.forEach((m,i)=>{const h=y0-Y(m.cost);if(h>.5)s+='<rect x="'+(X(i)+.5)+'" y="'+(y0-h)+'" width="'+Math.max(1,bw-1)+'" height="'+h+'" fill="'+(mark&&i===sel?'var(--red)':'var(--ink)')+'" rx="'+Math.min(3,bw/4)+'"/>'});
+  if(PM)s+=['stroke="var(--ink)" stroke-width="6"','stroke="var(--hero)" stroke-width="3" stroke-dasharray="6 4"'].map(st=>'<path d="'+PM.map((m,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(m.cost).toFixed(1)+'L'+X(i+1).toFixed(1)+' '+Y(m.cost).toFixed(1)).join('')+'" fill="none" '+st+'/>').join('');
+  if(mark){const kx=clamp(X(sel)+bw/2,16,W-16),ky=top+4,by=Y(M[sel].cost),lb=$$(M[sel].cost),rt=kx<W-90;
+  const bx=X(sel)+bw/2,tip=by-2,hy=Math.min(ky,tip-52);
+  s+='<g transform="translate('+clamp(bx,8,W-8)+' '+tip+')"><path d="M-3.500 -28L-2.300 '+(hy-tip+5)+'Q0 '+(hy-tip-2)+' 2.300 '+(hy-tip+5)+'L3.500 -28Z" fill="var(--blue)"/><rect x="-5" y="-30" width="10" height="9" rx="1.500" fill="var(--ink)"/><path d="M-5 -21H5C9 -12 3 -7 0 2C-3 -7 -9 -12 -5 -21Z" fill="var(--red)"/></g><text x="'+(rt?kx+20:kx-20)+'" y="'+(ky+21)+'" font-size="18" font-weight="700" text-anchor="'+(rt?'start':'end')+'">'+lb+', '+fM(M[sel].d)+'</text>';
+  }const g=$(id);g.setAttribute('height',H);g.setAttribute('viewBox','0 0 '+W+' '+H);g.innerHTML=s;CX[id]={L,r:Rr,n}}
+function dMonth(){const m=R0.months[sel],d=m.d+14,r=rateAt(S,d,R0.P,famIncome(S,fyOf(d))),held=r.reduce((a,o)=>a+o.sub,0)*.05/12;
+  $('mnS').textContent='A normal week in '+fM(m.d);$('month').innerHTML='<p class="big num">'+$$(m.cost)+' a month</p>'+(held>1?'<p class="sm soft">Bills will run about '+$$(held)+' higher. That’s the 5% held back until tax time.</p>':'')+'<div style="margin-top:8px">'+S.kids.map((c,i)=>{const o=r[i],kd=o.mode===1,a=[];
+    if(o.s==='none')return'<div class="kidrow"><b>'+nm(c)+'</b><span class="sm">Not born yet</span></div>';
+    const cl=o.s==='k3'?'k':'k4';for(let j=0;j<5;j++)a.push(o.s==='school'?['scl','school']:j<o.sess?[cl,'sessional kinder']:j<o.sess+o.care?[kd&&j-o.sess<Math.min(3,Math.ceil(15/S.hours))?cl:'daycare',kd?'daycare with kinder':'daycare']:['home','home']);
+    return'<div class="kidrow"><b>'+nm(c)+'</b><b class="num">'+$$(o.cost/12)+'</b><div class="wk">'+a.map((x,j)=>'<b class="'+x[0]+'" title="'+x[1]+'" aria-label="'+['Monday','Tuesday','Wednesday','Thursday','Friday'][j]+': '+x[1]+'">'+'MTWTF'[j]+'</b>').join('')+'</div><span class="sm" style="grid-column:1/-1">'+(o.s==='school'?SCH()+(o.osh?', '+pl(o.osh,'day')+' of after-school care':''):o.care?stage(o.mode?o.s:'care',0,c)+(o.sess?' '+pl(o.sess,'day')+', daycare '+pl(o.care,'day'):o.mode?' at daycare, '+pl(o.care,'day'):', '+pl(o.care,'day'))+(c.type!=='nanny'?'. '+pc(o.rate)+' subsidy'+(o.hi&&o.rate>o.std?', the younger child rate':''):'. No subsidy'):o.sess?stage(o.s)+', '+pl(o.sess,'day'):'At home')+'.</span></div>'}).join('')+'</div>'}
+const stepper=(id,p,v,a,b,un)=>'<span class="step"><button id="'+id+'m" data-set="'+p+'" data-v="'+(v-1)+'" '+(v<=a?'disabled':'')+' aria-label="One fewer '+un+'">−</button><b class="num">'+pl(v,'day')+'</b><button id="'+id+'p" data-set="'+p+'" data-v="'+(v+1)+'" '+(v>=b?'disabled':'')+' aria-label="One more '+un+'">+</button></span>';
+const kOpts=(v,c)=>[[0,'No kinder'],[1,'At daycare'],[2,'Sessional kinder']].filter(o=>o[0]!==1||c.type==='daycare').map(o=>'<option value="'+o[0]+'"'+(v===o[0]?' selected':'')+'>'+o[1]+'</option>').join('');
+const as=(T,f)=>{const a=S,r=R0,l=sel;S=T;R0=run(S,NOW,span(S));sel=0;try{return f()}finally{S=a;R0=r;sel=l}};
+function dStart(){const mine=!base.ex,E=clean(sample());
+  $('cta').innerHTML=(mine?'<button class="main" data-go="'+(done?'plan':'setup')+'">'+(done?'Go to my answers':'Carry on where I left off')+'</button>':'<button class="main" data-new="1">Get my answers</button>')+(mine?'':'<button data-go="plan">Look around the example</button>');
+  as(E,()=>{const ks=kYears(),y=ks[1]||ks[0];$('qs0').innerHTML=answers(1,y,0).slice(0,3).join('')+'<div class="qa"><h2>And also</h2><p style="margin-top:8px"><b>When can they start</b> kinder and school?</p><p style="margin-top:8px"><b>What do we need to do,</b> and when?</p><p style="margin-top:8px"><b>What could the years ahead cost?</b> That one’s optional.</p></div>'})}
+/* ---------- Options: work days by kinder ---------- */
+let oP=-1,oK=-1,oC=null;
+const kYears=()=>{const L=[];S.kids.forEach((c,i)=>{const p=R0.P[i];['k3','k4'].forEach(k=>{const a=p[k],b=k==='k3'?p.k4:p.school;if(a&&b>NOW+30)L.push({i,k,a:Math.max(a,NOW),b})})});return L.sort((x,y)=>x.a-y.a)};
+const kYearsOf=T=>as(T,kYears),payIn=(T,a,b)=>{let t=0;for(let f=fyOf(a);fyA(f)<b;f++)t+=home(T,f)*(Math.min(b,fyB(f))-Math.max(a,fyA(f)))/365.25;return t},benIn=(T,a,b)=>{let t=0;for(let f=fyOf(a);fyA(f)<b;f++)t+=payments(T,f)*(Math.min(b,fyB(f))-Math.max(a,fyA(f)))/365.25;return t};
+const mixT=(p,y,n,m)=>{let T=clone(S);const z=y&&S.kids[y.i].days===0;T.par.forEach(x=>{x.leave=false});T.useEst=false;T=withWork(T,p,n);if(y){const c=T.kids[y.i];c[y.k]=m;if(z&&m===1)c.days=Math.max(2,c.days);if(m===2){if(S.who==='home')c.swap=false;else c.swap=c.days>0&&!z}}return T};
+const workFrom=()=>{const st=S.kids.map((c,i)=>({c,p:R0.P[i]})).filter(x=>x.c.days>0&&x.p.school>NOW).map(x=>x.p.start),lv=S.par.map((p,i)=>(!i||!S.single)&&p.leave&&parse(p.until)||0);return Math.max(NOW,...lv,st.length?Math.min(...st):0)};
+function options(p,y,a0){const a=y?y.a:a0||NOW,b=y?y.b:addY(a,1),mo=(b-a)/30.4375,c=y&&S.kids[y.i],dc=!c||c.type==='daycare',cols=y?[dc?[1,'Kinder at daycare']:[0,'Stay in care'],[2,'Sessional kinder']]:[[0,'Daycare']],rows=[],mid=Math.round((a+b)/2),P=S.par[p];
+  const cell=(n,m,nm)=>{const T=mixT(p,y,n,m),t=run(T,a,b).tot,pay=payIn(T,a,b),ws=T.kids.map(k=>at(k,path(k,T.state),mid)),w=y?ws[y.i]:{care:0,sess:0,need:0};let no='';
+    if(n>P.max)no='More than '+pl(P.max,'work day');else if(n<P.min)no='Fewer than '+pl(P.min,'work day');else if(ws.some(k=>k.care>S.maxCare))no='Needs '+pl(Math.max(...ws.map(k=>k.care)),'daycare day');else if(m===2&&S.who==='home'&&n+w.sess>5)no='No one home on kinder days';
+    return{n,m,nm,no,T,cost:t.cost/mo,cover:t.other/mo,left:(pay-t.cost)/mo,hours:hoursFn(T),care:w.care,sess:w.sess,need:w.need||0}};
+  for(let n=1;n<=5;n++)rows.push({n,cells:cols.map(m=>cell(n,m[0],m[1]))});
+  const now=cell(Math.round(P.days),y?c[y.k]:0,'');return{p,y,a,b,cols,rows,now,all:rows.flatMap(x=>x.cells)}}
+const dif=v=>Math.abs(v)<1?'Same':(v>0?'+':'−')+$$(Math.abs(v));
+function gridHtml(g,live){const mx=Math.max(1,...g.all.map(c=>Math.abs(c.left-g.now.left))),name=pn(S.par[g.p]);return'<table class="gr"><thead><tr><th scope="col">Work days</th>'+g.cols.map(c=>'<th scope="col">'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+g.rows.map(x=>'<tr><th scope="row">'+pl(x.n,'day')+'<span>'+(x.n<5?pl(5-x.n,'day')+' home':'0 days home')+'</span></th>'+x.cells.map(c=>{const d=c.left-g.now.left,me=c.n===g.now.n&&c.m===g.now.m,h=Math.round(7+34*Math.abs(d)/mx),st=c.no?'':'style="background:color-mix(in srgb,var(--'+(me?'sub':d<0?'red':'green')+') '+(me?60:h)+'%,var(--bg))"',
+    tx=c.no?'<b>Doesn’t fit</b><span class="wr">'+c.no+'</span>':me?'<b>Now</b><span>Care '+$$(c.cost)+'</span>':'<b class="num">'+dif(d)+'</b><span>Care '+$$(c.cost)+'</span>';
+    return'<td>'+(live?'<button class="c'+(c.no?' nofit':'')+'" id="o'+c.n+c.m+'" data-oc="'+c.n+'.'+c.m+'" aria-pressed="'+(oC&&oC[0]===c.n&&oC[1]===c.m)+'" aria-label="'+name+' works '+pl(c.n,'day')+', '+c.nm+': '+(c.no?'doesn’t fit. '+c.no:me?'your plan now':dif(d)+' a month compared with now')+'" '+st+'>'+tx+'</button>':'<div class="c" '+st+'>'+tx+'</div>')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>'}
+const ord=n=>['','1st','2nd','3rd','4th','5th'][n];
+function dOpt(){const Y=kYears(),L=S.par.map((p,i)=>i).filter(i=>(!i||!S.single)&&S.par[i].pay>0);if(oP<0||L.indexOf(oP)<0)oP=L.slice().sort((a,b)=>S.par[a].days-S.par[b].days||S.par[a].pay-S.par[b].pay)[0]||0;
+  if(oK<0||oK>=Y.length){const w=Math.max(0,...S.par.map((p,i)=>(!i||!S.single)&&p.leave&&parse(p.until)||0)),k=Y.findIndex(y=>y.a>=w-31);oK=k<0?0:k}
+  const y=Y[oK],g=options(oP,y),P=S.par[oP],who=pn(P),now=g.now,key=now.m===2?2:g.cols[0][0],pick=(n,m)=>g.all.find(c=>c.n===n&&c.m===m);
+  if(!oC||!pick(oC[0],oC[1]))oC=[clamp(now.n,1,5),key];
+  $('ol').textContent=S.ex?'These are for an example family.':'From what you told us. Change anything and they update.';$('qs').innerHTML=answers(oP,y,1).join('')+todo()+starts();
+  const lab=z=>nm(S.kids[z.i])+', '+R()[z.k]+', '+(ymd(z.a)[0]===ymd(z.b-60)[0]?ymd(z.a)[0]:fM(z.a));
+  $('opick').innerHTML=(L.length>1?'<label class="sm">Whose work days<select id="op">'+L.map(i=>'<option value="'+i+'"'+(i===oP?' selected':'')+'>'+pn(S.par[i])+'</option>').join('')+'</select></label>':'')+(Y.length>1?'<label class="sm">Which kinder year<select id="ok">'+Y.map((z,i)=>'<option value="'+i+'"'+(i===oK?' selected':'')+'>'+lab(z)+'</option>').join('')+'</select></label>':'');
+  $('ocap').innerHTML='<b>Money left each month, compared with now.</b>'+(Y.length===1?' For '+lab(y)+'.':'')+' Tap a mix for the detail. '+(y?'These are for that kinder year, so they can differ from the work answer above.':'');$('grid').innerHTML=gridHtml(g,1);
+  $('onote').textContent=(S.follow?'Daycare days follow work days.':'Daycare days stay the same.')+(S.par.some((p,i)=>(!i||!S.single)&&p.leave)?' Ignores parental leave.':'')+(now.n<1||y&&!g.cols.some(c=>c[0]===now.m)?' “Now” is '+(now.n?pl(now.n,'work day'):'not working')+(y&&!now.m?' and no kinder':'')+'.':'');
+  const inc=famIncome(S,fyOf(g.a)),W=[];if(!S.ben&&famIncome(S,fyOf(workFrom()))<150000)W.push('<b>Do you get Family Tax Benefit or Parenting Payment?</b> They can drop as you earn more, so they can change the work answer. <button data-set="ben" data-v="1" id="benb" style="margin-top:8px;display:block">Count them</button>');
+  if(S.ben)W.push('<b>Family payments are counted.</b> Right now that’s about '+$$(payments(S,fyOf(workFrom()))/365*14)+' a fortnight, before tax. Rent Assistance, savings and child support aren’t included, so check your real amount with Services Australia. <button class="link" data-set="ben" data-v="0" id="benb">Stop counting them</button>');
+  if(famIncome(S,fyOf(workFrom()))<150000&&S.par.some((p,i)=>(!i||!S.single)&&!p.days&&!p.leave))W.push('Moving from income support to work? You may get extra subsidy. Choose it in Family, step 3, under Extra subsidy.');
+  if(S.elig!=='no'&&nosub(NOW))W.push('<b>No subsidy at your income.</b> It stops at '+$$(RULES.ccs.free+45e4)+' of family income in 2026-27.');
+  if(S.elig==='unsure')W.push('<b>Check you can get the subsidy.</b> These numbers assume you can. Without it you’d pay full fees.');if(S.elig==='no')W.push('<b>No Child Care Subsidy.</b> You told us you can’t get it, so these use full fees.');
+  $('owarn').hidden=!W.length;$('owarn').innerHTML=W.map(x=>'<p class="sm">'+x+'</p>').join('');
+  const sel1=(l,p,v,o)=>fS(l,p,v,o).replace('<label>','<label class="sm">'),a='par.'+oP+'.';
+  $('ofit').innerHTML=sel1('Most daycare days you can get','maxCare',S.maxCare,[[5,'Any'],[4,'4 days'],[3,'3 days'],[2,'2 days'],[1,'1 day']])+(y?sel1('Who covers kinder’s short days and holidays?','who',S.who,WHO):'')+sel1('Fewest days '+who+' can work',a+'min',P.min,[[0,'Any']].concat([1,2,3,4,5].map(n=>[n,pl(n,'day')])))+sel1('Most days '+who+' can work',a+'max',P.max,[[5,'Any']].concat([4,3,2,1].map(n=>[n,pl(n,'day')])));
+  const c=pick(oC[0],oC[1]),mine=c.n===now.n&&c.m===now.m,d=c.left-now.left,xd=c.n-now.n,f=(a,b)=>'<div class="row as"><span>'+a+'</span><b class="num">'+b+'</b></div>';
+  $('odet').innerHTML='<h2>'+who+' works '+pl(c.n,'day')+(y?', '+(c.m===2?'sessional kinder':c.m===1?'kinder at daycare':'stays in care'):'')+'</h2>'+(c.no?'<p style="margin-top:6px"><b>Doesn’t fit.</b> '+c.no+'. Change your limits below if that’s wrong.</p>':'<p class="sm soft" style="margin-bottom:6px">'+(mine?'This is your plan now.':Math.abs(d)<1?'The same money as now.':$$(Math.abs(d))+' a month '+(d>0?'more':'less')+' than now'+(xd&&c.m===now.m?', or '+$$(Math.abs(d*12/46/xd))+' for each '+(xd>0?'extra day worked':'day you’d have back'):'')+'.')+'</p>'+f('Care you’d pay a month',$$(c.cost))+(c.cover>1?f('Of that, short days and holidays',$$(c.cover)):'')+(y?f(nm(S.kids[y.i])+'’s week',(c.sess?pl(c.sess,'kinder day')+', ':'')+pl(c.care,'daycare day')):'')+f(who+' at home',c.n<5?pl(5-c.n,'weekday'):'No weekdays')+f('Subsidised hours',c.hours+' a fortnight')+'<p class="sm soft" style="margin:10px 0">Ask the centre if it has those days before you count on them.</p>'+(mine?'':'<button class="main" id="usemix">Try this mix</button>'))}
+const grossIn=(T,a,b)=>{let t=0;for(let f=fyOf(a);fyA(f)<b;f++)t+=(income(T,0,f)+income(T,1,f))*(Math.min(b,fyB(f))-Math.max(a,fyA(f)))/365.25;return t};
+const nosub=d=>{const f=fyOf(d);return famIncome(S,f)>=RULES.ccs.free*up(S.index,f-2027)+45e4};
+const qa=(h,a,b)=>'<div class="qa"><h2>'+h+'</h2><p class="ans">'+a+'</p>'+b+'</div>';
+const billAt=d=>rateAt(S,d,R0.P).reduce((a,o)=>a+o.fee-o.sub*.95-o.off,0)/S.weeks;
+/* What one more work day (or the 5th) really adds, for parent p. All figures are per day worked. */
+function workDay(p){const P=S.par[p],wa=workFrom(),w=options(p,null,wa),wn=w.now,wp=n=>w.all.find(c=>c.n===n);
+  const cl=f=>{const k=up(S.index,f-2027);return RULES.ccs.hi1*k+RULES.ccs.hi3-RULES.ccs.hi1+1e5};const up1=wn.n<5,hi=wp(clamp(wn.n+1,1,5)),lo=up1?wn:wp(4),per=x=>x/((w.b-w.a)/365.25)/46,dk=per((hi.left-lo.left)*(w.b-w.a)/30.4375),dg=per(grossIn(hi.T,w.a,w.b)-grossIn(Object.assign(clone(lo.T)),w.a,w.b)),dc=per((hi.cost-lo.cost)*(w.b-w.a)/30.4375),dp=S.ben?per(benIn(lo.T,w.a,w.b)-benIn(hi.T,w.a,w.b)):0,tx=dg-dk-dc-dp;
+  const f9=fyOf(w.b-1),two=S.kids.filter((c,i)=>c.days>0&&c.type!=='nanny'&&R0.P[i].six>w.a).length>1,why=S.elig!=='no'&&two&&famIncome(lo.T,f9)<cl(f9)&&famIncome(hi.T,f9)>=cl(f9)?' <b>That day takes your family over about '+$$(Math.round(cl(f9)/1000)*1000)+', where the higher subsidy for younger children stops.</b>':'';
+  return{who:pn(P),n:hi.n,up1,no:hi.no,dk,dg,dc,dp,tx,why,mo:hi.left-lo.left,wa}}
+function workBit(x,oth,solo){const lose=x.dk<0,ans=x.no?'Doesn’t fit your week':lose?(solo?'You’d lose ':'Lose ')+$$(-x.dk)+' a day':(solo?'You’d keep ':'Keep ')+(oth?'up to ':'')+$$(x.dk)+' a day',P=[['inkc',solo?'You':'Keep',x.dk],['pay','Care',x.dc],['kin','Payments lost',x.dp],['subc','Tax',x.tx]];
+  return{ans,body:x.no?'<p class="sm">'+x.no+'.</p>':'<p class="sm">Out of '+$$(x.dg)+' earned before tax.'+(x.up1?' '+(lose?'−':'')+$$(Math.abs(x.mo))+' a month, for one less day at home.':'')+x.why+'</p>'+(lose?'':'<div class="part" aria-hidden="true">'+P.filter(z=>z[2]>=.5).map(z=>'<i class="'+z[0]+'" style="flex:'+z[2].toFixed(1)+'"></i>').join('')+'</div>')+'<div class="key">'+P.filter((z,i)=>i<2||(i===2?z[2]>=.5:Math.abs(z[2])>=.5)).map(z=>'<span><i class="'+z[0]+'"></i>'+z[1]+' '+$$(z[2])+'</span>').join('')+'</div>'}}
+function workCard(){const ps=[0,1].filter(i=>(!i||!S.single)&&S.par[i].pay>0),wa=workFrom(),oth=!S.ben&&famIncome(S,fyOf(wa))<150000,note=(wa>NOW+31?'From '+fM(wa)+'.':'Over the next year.')+(oth?' <b>Less if it cuts your Family Tax Benefit'+(S.single?' or Parenting Payment':'')+'.</b>':'');
+  if(!ps.length)return qa('Is another work day worth it?','Add your pay to see','<p class="sm"><a href="#setup">Go to Family</a></p>');
+  if(ps.length===1){const x=workDay(ps[0]),b=workBit(x,oth,1);return qa((x.up1?(x.n===1?'Is one work day worth it':'Is a '+ord(x.n)+' work day worth it'):'Is the 5th work day worth it')+(S.single?'':' for '+x.who)+'?',b.ans,b.body+'<p class="sm soft" style="margin-top:8px">'+note+'</p>')}
+  const X=splits(wa),now=X[0],top=X[1],amt=v=>(Math.abs(v)<5?'Same':(v>0?'+':'−')+$$(Math.abs(v))),two=d=>d[0]===d[1]?d[0]+' days each':S.par.map((p,i)=>pn(p)+': '+pl(d[i],'day')).join(', '),v=top?top.left-now.left:0;
+  return'<div class="qa"><h2>How many days should we work?</h2><p class="ans">'+(top?(top.d[0]===top.d[1]?top.d[0]+' days each':two(top.d))+(Math.abs(v)<5?' comes out about the same':v>0?' leaves you '+$$(v)+' a month ahead':' costs you '+$$(-v)+' a month'):'Your split works')+'</p><p class="sm">Money left as a family after tax and care, next to your week now.</p><div style="margin-top:8px">'+X.slice().sort((a,b)=>a.d[0]+a.d[1]-b.d[0]-b.d[1]||a.d[1]-b.d[1]).map(x=>'<div class="wl'+(x===now?' nw':'')+'"><span>'+two(x.d)+'<br><span class="sm soft">'+pl(x.care,'care day')+', '+pl(10-x.d[0]-x.d[1],'parent day')+' at home</span></span><b class="num">'+(x===now?'Now':amt(x.left-now.left))+'</b></div>').join('')+'</div><p class="sm soft" style="margin-top:8px">A month. '+note+' Assumes you take different days off.</p><details class="wd"'+(wOpen?' open':'')+'><summary class="sm">Where one more day’s pay goes</summary>'+ps.map(i=>{const x=workDay(i),b=workBit(x,oth,0);return'<div class="pw" data-p="'+i+'"><h3>'+x.who+'’s '+(x.up1&&x.n===1?'first':ord(x.n))+' day</h3><p class="ans">'+b.ans+'</p>'+b.body+'</div>'}).join('')+'</details></div>'}
+let wOpen=false;
+/* A few realistic ways for a couple to split the week. First is the week now, second is the fairest or next step */
+function splits(wa){const b=addY(wa,1),c0=daysOf(S).map(x=>Math.round(x)),[A,B]=c0,hi=A>=B?0:1,f=(d)=>{const T=withDays(Object.assign(clone(S),{useEst:false}),d);T.par.forEach(x=>{x.leave=false});const mo=(b-wa)/30.4375;return{d,care:Math.max(0,...T.kids.map(k=>k.days)),left:(payIn(T,wa,b)-run(T,wa,b).tot.cost)/mo}},at=(x,y)=>hi===0?[x,y]:[y,x],H=Math.max(A,B),L=Math.min(A,B),t=A+B,
+  C=[t%2===0&&H!==L?[t/2,t/2]:null,H===5&&L===5?[4,4]:null,at(H,L+1),at(H-1,L),at(H+1,L),[4,4],[5,5]],seen={[c0.join()]:1},out=[];
+  C.forEach(d=>{if(!d||out.length>=3||d.some((x,i)=>x<0||x>5||x<S.par[i].min||x>S.par[i].max)||seen[d.join()])return;seen[d.join()]=1;const r=f(d);if(r.care<=S.maxCare)out.push(r)});
+  return[f(c0)].concat(out)}
+function answers(p,y,live){const g=options(p,y),P=S.par[p],who=pn(P),now=g.now,key=now.m===2?2:g.cols[0][0],pick=(n,m)=>g.all.find(c=>c.n===n&&c.m===m),yr=(g.b-g.a)/365.25,L=[];
+  /* 1. work */
+  L.push(workCard());
+  /* 2. kinder */
+  if(y&&g.cols.length>1){const c=S.kids[y.i],n=clamp(now.n,1,5),d=pick(n,2).left-pick(n,g.cols[0][0]).left,no=pick(n,2).no,A=g.cols[0][0]?'Kinder at daycare':'Staying in care',nmk='Daycare or sessional kinder for '+nm(c)+' in '+ymd(y.a)[0]+'?';let t='';
+    if(S.who==='pay'){const f=as(Object.assign(clone(S),{who:'family'}),()=>{const G=options(p,y),z=(a,b)=>G.all.find(c=>c.n===a&&c.m===b);return z(n,2).left-z(n,G.cols[0][0]).left});t=pick(n,2).need?'That counts paying '+$$(S.short)+' for each short day and '+$$(S.cover)+' for each holiday day. '+(d<0&&f>0?'<b>If family covered those for free, sessional would win by '+$$(f)+'.</b>':''):''}
+    else t=S.who==='family'?'That counts on family covering short days and holidays for free.':'That counts on one of you being home on kinder days.';
+    L.push(qa(nmk,no?A+' fits better':Math.abs(d)<5?'About the same':(d>0?'Sessional kinder':A)+', by '+$$(Math.abs(d))+' a month','<p class="sm">'+(no?'Sessional doesn’t fit: '+no.toLowerCase()+'. ':'')+t+'</p>'+(live?fS('Who’d cover short days and holidays?','who',S.who,WHO).replace('id="f-who"','id="q-who"').replace('<label>','<label class="sm">'):'')))}
+  /* 3. bill */
+  const ev=events().map(e=>({d:e.d,t:e.t,b:billAt(e.d)})),b0=billAt(NOW),first=b0>1?{b:b0,d:0}:ev.find(e=>e.b>1);
+  if(first){let pv=first.b;const rs=ev.filter(e=>e.d>first.d&&e.d<NOW+760).filter(e=>{const k=Math.abs(e.b-pv)>=8;if(k)pv=e.b;return k}).slice(0,3);
+    L.push(qa('What will our daycare bill be?',$$(first.b)+' a week'+(first.d?' from '+fM(first.d):''),'<p class="sm" style="margin-bottom:8px">'+(S.elig==='no'?'Full fees, as you said you can’t get the subsidy':nosub(NOW)?'Full fees. There’s no subsidy at your income':'After the subsidy')+'. An average for the weeks you’re charged.</p>'+rs.map(e=>'<div class="wl"><span class="sm">'+fD(e.d)+': '+e.t.replace('New financial year. Fees and your subsidy reset','fees and subsidy reset')+'</span><b class="num">'+$$(e.b)+'</b></div>').join('')))}
+  else L.push(qa('What will our daycare bill be?','Nothing','<p class="sm">You haven’t added any daycare days.</p>'));
+  return L}
+function starts(){const K=S.kids.map((c,i)=>{const p=R0.P[i];if(p.school<=NOW)return'';const st=(k,f)=>'<div class="wl"><span class="sm">'+cap(k)+'</span><b>'+f+'</b></div>',w=d=>d<=NOW?'Now':ymd(d)[1]===1&&ymd(d)[2]===1?'Start of '+ymd(d)[0]:fD(d);return'<h3 style="margin-top:10px">'+nm(c)+'</h3>'+(p.k3&&p.k4>NOW?st(R().k3,w(p.k3)):'')+st(R().k4,p.mid?'Mid '+ymd(p.k4)[0]:w(p.k4))+st(SCH(),(p.mid?'Mid ':'')+ymd(p.school)[0])+(p.canWait?'<p class="sm soft">'+(c.wait?'You’ve chosen to wait a year for school.':'Their birthday means you could also wait a year.')+'</p>':'')}).join('');return K?'<div class="qa"><h2>When can they start?</h2>'+K+'</div>':''}
+function todo(){const T=[],Y0=ymd(NOW)[0],add=(d,w,t)=>T.push({d,w,t}),when=y=>y<=Y0?'Now':String(y);
+  const soon=S.kids.filter((c,i)=>c.days>0&&R0.P[i].start>NOW&&R0.P[i].school>NOW),any=S.kids.some((c,i)=>c.days>0&&R0.P[i].start<=NOW&&R0.P[i].school>NOW);
+  soon.forEach(c=>{if(c.type!=='nanny')add(0,'Now','Join waitlists for '+nm(c)+', for '+fM(path(c,S.state).start)+'. Try more than one centre, and ask which days they have.')});
+  if(S.elig==='unsure')add(1,'Now','Check with Services Australia if you can get the subsidy.');if(soon.length&&!any&&S.elig!=='no')add(2,'Now','Claim Child Care Subsidy through myGov before care starts.');
+  S.kids.forEach((c,i)=>{const p=R0.P[i];if(p.school<=NOW)return;['k3','k4'].forEach(k=>{if(!p[k]||p[k]<=NOW||!c[k])return;if(c[k]===1){if(c._p)return;c._p=1}const y=ymd(p[k])[0]-1;add(dn(Math.max(y,Y0),k==='k3'?2:3,1),when(y),c[k]===2?'Register '+nm(c)+' for sessional '+R()[k]+'. Check the closing date with your council or kinder.':'Ask '+nm(c)+'’s daycare if its kinder is in the state program. Only those pass the money on.')});delete c._p;const y=ymd(p.school)[0]-1;add(dn(Math.max(y,Y0),6,1),when(y),'Enrol '+nm(c)+' for '+SCH()+' in '+(y+1)+'.')});
+  if(S.elig!=='no'&&(any||soon.length))add(1e9,'Anytime','If your pay or hours change, update your estimate with Services Australia. It can save you a bill at tax time.');
+  T.sort((a,b)=>a.d-b.d);return'<div class="qa"><h2>What do we need to do?</h2><div style="margin-top:8px">'+T.slice(0,6).map(x=>'<div class="td"><b class="sm">'+x.w+'</b><span class="sm">'+x.t+'</span></div>').join('')+'</div></div>'}
+const WHO=[['pay','We’d pay'],['family','Family, free'],['home','One of us']];
+/* ---------- What moves it ---------- */
+let LV=[];
+function withWork(T,p,n){const d=daysOf(T);d[p]=n;return withDays(T,d)}
+function withDays(T,d){const w=need(T,daysOf(T)),n=need(T,d);T=clone(T);d.forEach((x,i)=>{T.par[i].days=x});if(T.follow)T.kids.forEach(c=>{const z=c.days===0,f=x=>shift(x,w,n);c.days=f(c.days);if(z&&c.days>0)c.swap=false;c.chg.forEach(x=>{x.days=f(x.days)})});return T}
+function levers(kind){const L=[],add=(t,f)=>{const T=clone(S),x=f(T),R=x&&x.kids?x:T,e=Math.max(span(S),span(R)),d=keepTotal(R,e)-keepTotal(S,e);if(Math.abs(d)>50)L.push({t,T:R,d})},k0=S;
+  if(kind===1){S.kids.forEach((c,i)=>{const p=R0.P[i],n=nm(c);if(p.school<=NOW)return;
+      if(!c.chg.length&&c.days>1)add(n+': '+pl(c.days-1,'day')+' of daycare, not '+c.days,T=>{T.kids[i].days--});if(!c.chg.length&&c.days<5&&c.days)add(n+': '+pl(c.days+1,'day')+' of daycare, not '+c.days,T=>{T.kids[i].days++});
+      ['k3','k4'].forEach(k=>{const e=k==='k3'?p.k4:p.school;if(!p[k]||e<=NOW)return;if(c[k]!==2)add(n+': sessional '+R()[k],T=>{T.kids[i][k]=2});if(c[k]!==1&&c.type==='daycare')add(n+': '+R()[k]+' at daycare',T=>{T.kids[i][k]=1})});
+      if(p.canWait)add(c.wait?n+': start school a year earlier':n+': wait a year for school',T=>{T.kids[i].wait=!c.wait})});
+    S.par.forEach((p,i)=>{if(i&&S.single||!p.pay)return;[-1,1].forEach(x=>{const n=p.days+x;if(n>=0&&n<=5)add(pn(p)+': work '+pl(n,'day')+', not '+p.days,T=>withWork(T,i,n))})})}
+  else{add('The daily fee is $10 higher',T=>{T.fee+=10;T.kids.forEach(c=>{if(c.fee)c.fee+=10})});add('Fees go up '+(S.feeUp+2)+'% a year, not '+S.feeUp+'%',T=>{T.feeUp+=2});if(S.index>=1.5)add('Subsidy limits go up '+(S.index-1.5)+'% a year, not '+S.index+'%',T=>{T.index-=1.5});if(S.wage>=2)add('Pay goes up '+(S.wage-2)+'% a year, not '+S.wage+'%',T=>{T.wage-=2})}
+  return L.sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,kind===1?8:4)}
+const lvRows=L=>{const mx=Math.max(1,...L.map(x=>Math.abs(x.d)));return L.map(x=>{LV.push(x.T);return bar(x.t,'<span class="'+(x.d>0?'good':'badc')+'">'+(x.d>0?'+':'−')+$$(Math.abs(x.d))+'</span>',[[x.d>0?'sav':'cos',Math.abs(x.d)]],mx,'','data-lv="'+(LV.length-1)+'"')}).join('')||'<p class="tip">Nothing here moves much.</p>'};
+/* ---------- Try changes ---------- */
+const SC=[['fee','Daily fee',v=>$$(v)],['hours','Session hours',v=>v],['weeks','Weeks charged a year',v=>v],['feeUp','Fees go up each year by',v=>v+'%'],['index','Subsidy limits and kinder money go up each year by',v=>v+'%'],['wage','Pay goes up each year by',v=>v+'%'],['cover','Holiday cover, a day',v=>$$(v)],['short','Short-day cover, a kinder day',v=>$$(v)]];
+function changes(){const L=[],B=base,add=(t,f)=>L.push({t,f}),KN=['no kinder','at daycare','sessional'];
+  S.kids.forEach((c,i)=>{const b=B.kids[i],n=nm(c);if(!b)return;if(c.days!==b.days||JSON.stringify(c.chg)!==JSON.stringify(b.chg))add(n+': daycare days '+b.days+' → '+c.days,T=>{T.kids[i].days=b.days;T.kids[i].chg=clone(b.chg)});
+    ['k3','k4'].forEach(k=>{if(c[k]!==b[k])add(n+': '+(R()[k]||'kinder')+' '+KN[b[k]]+' → '+KN[c[k]],T=>{T.kids[i][k]=b[k]})});
+    if(c.sess!==b.sess)add(n+': sessional days '+b.sess+' → '+c.sess,T=>{T.kids[i].sess=b.sess});if(c.swap!==b.swap)add(n+': kinder days '+(c.swap?'replace':'add to')+' daycare days',T=>{T.kids[i].swap=b.swap});
+    if(c.wait!==b.wait)add(n+(c.wait?': waits a year for school':': starts school a year earlier'),T=>{T.kids[i].wait=b.wait})});
+  S.par.forEach((p,i)=>{if(p.days!==B.par[i].days)add(pn(p)+': work days '+B.par[i].days+' → '+p.days,T=>{T.par[i].days=B.par[i].days})});
+  SC.forEach(x=>{if(S[x[0]]!==B[x[0]])add(x[1]+' '+x[2](B[x[0]])+' → '+x[2](S[x[0]]),T=>{T[x[0]]=B[x[0]]})});
+  if(S.fee!==B.fee&&0)add('');return L}
+let CH=[];
+const mini=(M,B)=>{const mx=Math.max(1,...M.map(m=>m.cost),...B.map(m=>m.cost)),n=Math.max(M.length,B.length),w=92/n;return'<svg viewBox="0 0 92 42" aria-hidden="true">'+M.map((m,i)=>'<rect x="'+(i*w).toFixed(2)+'" y="'+(42-38*m.cost/mx).toFixed(1)+'" width="'+w.toFixed(2)+'" height="'+(38*m.cost/mx).toFixed(1)+'" fill="var(--blue)"/>').join('')+'<path d="'+B.map((m,i)=>(i?'L':'M')+(i*w).toFixed(1)+' '+(42-38*m.cost/mx).toFixed(1)).join('')+'" fill="none" stroke="#FFB800" stroke-width="2.5"/></svg>'};
+function dTry(){const e=both(),B=run(base,NOW,e),M=R0.months;CH=changes();const dc=R0.tot.cost-B.tot.cost,dk=keepTotal(S,e,R0)-keepTotal(base,e,B),by=fM(Math.max(last(S),last(base))),say=Math.abs(dc)<1?'Care costs the same':'Care costs '+$$(Math.abs(dc))+(dc<0?' less':' more'),say2=Math.abs(dk)<1?'You keep the same':'You keep '+$$(Math.abs(dk))+(dk>0?' more':' less');
+  $('th').textContent=CH.length?say2+' by '+by:'Change one thing and watch what it does';
+  $('tp').textContent=CH.length?say+'. That’s after tax and daycare, next to your original plan.':'Your plan stays safe as the dashed line. Nothing changes for good until you tap Keep.';
+  chart('chart2',M,CH.length?B.months:null);$('key2').innerHTML=CH.length?'<span>- - Your plan</span><span><i class="scl"></i>With your changes</span>':'';
+  $('strip').innerHTML=mini(M,B.months)+'<p>'+(CH.length?'<b>'+say2+'</b><br><span class="sm">'+say+' by '+by+'</span>':'<b>No changes yet</b><br><span class="sm">Yellow line: your plan</span>')+'</p>';
+  $('changed').hidden=!CH.length;if(CH.length)$('changed').innerHTML='<h2>What you’ve changed</h2><p class="sm soft">What each one does to the money you keep.'+(CH.length>1?' They affect each other, so they won’t add up exactly.':'')+'</p>'+CH.map((c,i)=>{const T=clone(S);c.f(T);const d=keepTotal(S,e,R0)-keepTotal(T,e);return'<div class="cg"><span>'+c.t+'</span><b class="num '+(Math.abs(d)<1?'':d>0?'good':'badc')+'">'+(Math.abs(d)<1?'No effect':sg(d))+'</b><button data-un="'+i+'" aria-label="Undo: '+c.t+'">Undo</button></div>'}).join('')+'<div class="acts" style="margin-top:14px"><button class="main" id="keepit">Keep as my plan</button><button id="undoall">Undo all</button></div>';
+  $('sub').innerHTML=[['top','Biggest movers'],['days','Daycare days'],['work','Work days'],['kinder','Kinder'],['prices','Fees and prices']].map(x=>'<button id="u-'+x[0]+'" data-sub="'+x[0]+'" aria-pressed="'+(sub===x[0])+'">'+x[1]+'</button>').join('');
+  ['top','days','work','kinder','prices'].forEach(x=>$('v-'+x).hidden=x!==sub);
+  if(sub==='top'){LV=[];$('lv1').innerHTML=lvRows(levers(1));$('lv2').innerHTML=lvRows(levers(2))}
+  if(sub==='days')dKd();if(sub==='work')dWork();if(sub==='kinder')dKin();
+  if(sub==='prices'){const a=$('prices');if(!a.contains(document.activeElement))a.innerHTML=[['fee',50,300,1],['hours',6,12.5,.5],['weeks',46,53,1],...(S.who==='pay'?[['cover',0,200,5],['short',0,120,5]]:[]),['feeUp',0,10,.5],['index',0,10,.5],['wage',0,10,.5]].map(x=>slide('t',x)).join('')}outs()}
+const slide=(pre,x,why)=>{const c=SC.find(y=>y[0]===x[0]);return'<div class="as"><label for="'+pre+'-'+x[0]+'" class="row"><span>'+c[1]+'</span><b class="num" data-o="'+x[0]+'"></b></label>'+(why?'<p class="sm soft">'+why+'</p>':'')+'<input type="range" id="'+pre+'-'+x[0]+'" data-set="'+x[0]+'" min="'+x[1]+'" max="'+x[2]+'" step="'+x[3]+'" value="'+S[x[0]]+'"></div>'};
+const outs=()=>document.querySelectorAll('[data-o]').forEach(e=>{e.textContent=SC.find(y=>y[0]===e.dataset.o)[2](S[e.dataset.o])});
+
+function events(){const E={},end=R0.months[R0.months.length-1].d+28,add=(d,t)=>{if(d>NOW&&d<end)(E[d]=E[d]||[]).push(t)};
+  S.kids.forEach((c,i)=>{const p=R0.P[i],n=nm(c);if(p.b>TODAY)add(p.b,n+' is due');if(p.start>p.b&&c.days)add(p.start,n+' starts '+stage('care',0,c).toLowerCase());
+    c.chg.forEach(x=>{const f=parse(x.from);if(f>p.start&&f<p.school)add(f,n+' moves to '+pl(x.days,'day'))});
+    [['k3',p.k3,p.k4],['k4',p.k4,p.school]].forEach(k=>{if(k[1]&&c[k[0]]&&!(c[k[0]]===1&&!c.days))add(k[1],n+' starts '+R()[k[0]]+(k[1]===p.k3&&k[1]===addY(p.b,3)?', on turning 3':''))});
+    add(p.school,n+' starts '+SCH());
+    if(p.six<end&&(w=>w.care>0||w.osh>0)(at(c,p,p.six-1))&&S.kids.some((x,j)=>j!==i&&R0.P[j].b>p.b&&at(x,R0.P[j],p.six).care))add(p.six,n+' turns 6, so stops counting towards the younger child rate')});
+  S.par.forEach((p,i)=>{if((!i||!S.single)&&p.leave&&parse(p.until))add(parse(p.until),pn(p)+' goes back to work')});
+  for(let y=ymd(NOW)[0];y<ymd(end)[0]+1;y++)add(dn(y,7,1),'New financial year. Fees and your subsidy reset');
+  return Object.keys(E).map(Number).sort((a,b)=>a-b).map(d=>({d,t:E[d].join('. '),e:perMonth(S,d)-perMonth(S,d-1)}))}
+function dEv(){const E=events();$('events').innerHTML=E.length?E.map(e=>'<div class="ev"><span>'+fD(e.d)+'</span><span>'+e.t+'.</span><b class="num">'+(Math.abs(e.e)<1?'':sg(e.e))+'</b></div>').join(''):'<p class="ev">Nothing changes.</p>'}
+function tips(){const T=[],P=R0.P,d=R0.months[sel].d+14,fy=fyOf(d),inc=famIncome(S,fy),r=rateAt(S,d,P,inc),y=o=>run(o,NOW,span(S)).tot.cost,c0=run(S,NOW,span(S)).tot.cost,H=hoursFn(S),k=up(S.index,fy-2027);
+  if(!S.single&&S.kids.length<1)return T;
+  const lost=R0.tot.lost,mxd=Math.max(...r.map(o=>o.care));
+  if(lost>200&&H===72){const fit=36/Math.max(1,mxd);T.push(['You’re over your subsidised hours','At '+S.hours+' hours a day, '+pl(mxd||4,'day')+' goes past 72 hours a fortnight. That costs you about '+$$(lost)+' over the plan. '+(mxd>=4&&fit>=8?'Ask if your centre has a '+Math.floor(fit)+'-hour session.':'More than 48 hours of work or study each a fortnight lifts it to 100.')]);
+    const ps=S.par.filter((p,i)=>!i||!S.single),sh=ps.map(p=>48-(p.days*p.hrs*2+p.extra)).filter(x=>x>=0);if(sh.length===1&&sh[0]<8){T.push(['You’re close to 100 hours','One of you is '+(Math.round((sh[0]+.1)*10)/10)+' hours a fortnight short of the line. Study and volunteering count too.'])}}
+  const f=S.fee*up(S.feeUp,fy-2027),over=f/S.hours-RULES.ccs.cap.daycare*k;if(over>.02&&S.accs!=='full'&&S.kids.some(c=>c.type==='daycare'&&!c.fee&&c.days))T.push(['Your fee is over the cap','You pay '+$$(over*S.hours)+' of each day’s fee with no subsidy at all.']);
+  S.kids.forEach((c,i)=>{const p=P[i];if(p.canWait&&p.school>NOW+365){const A=clone(S);A.kids[i].wait=!c.wait;const e=Math.max(span(S),span(A)),x=run(A,NOW,e).tot.cost-run(S,NOW,e).tot.cost;T.push([(c.wait?'Starting '+nm(c)+' at school a year earlier':nm(c)+' could wait a year for school'),'Birthdays like this one can go either way. '+(c.wait?'Going earlier':'Waiting')+' '+(x>0?'costs about '+$$(x)+' more':'saves about '+$$(-x))+' in care. Test it under Try changes.'])}});
+  let sd=0;S.kids.forEach((c,i)=>{if(sd)return;['k3','k4'].forEach(q=>{const a=P[i][q],b=q==='k3'?P[i].k4:P[i].school;if(sd||!a||c[q]!==2||b<NOW)return;const m=Math.max(a,NOW)+30,w=at(c,P[i],m);if(w.sess&&!w.care&&S.kids.some((z,j)=>P[j].b>P[i].b&&at(z,P[j],m).care)&&hiRate(famIncome(S,fyOf(m)),1)>stdRate(famIncome(S,fyOf(m)),1)){sd=1;T.push(['Sessional kinder only can cost you twice','With no daycare days, '+nm(c)+' stops counting as a child in care. The next child drops to the standard subsidy.'])}})});
+  const lim=RULES.ccs.hi1*k+RULES.ccs.hi3-RULES.ccs.hi1+1e5;if(S.kids.length>1&&inc>lim-15000&&inc<lim+15000)T.push(['You’re near a cliff','At '+$$(lim)+' of family income, the higher rate for younger children stops. Your income is '+$$(inc)+' in '+fyN(fy)+'.']);
+  if(inc>=RULES.ccs.free*k+45e4)T.push(['No subsidy at this income','It stops at '+$$(RULES.ccs.free*k+45e4)+' of family income.']);
+  const held=R0.months.slice(0,12).reduce((a,m)=>a+m.sub,0)*.05;if(held>50)T.push(['Money back at tax time','About '+$$(held)+' of your next year’s subsidy is held back. You get it once you’ve both done your tax, if your income estimate was right.']);
+  if(S.state==='VIC'&&S.area==='metro'&&S.kids.some((c,i)=>P[i].k4>NOW))T.push(['Don’t bank on 30 hours of kinder','Extra 4-year-old hours are now due in metro Melbourne from 2034.']);
+  return T}
+function dTips(){$('tips').innerHTML=tips().map(t=>'<div class="tip"><h3>'+t[0]+'</h3><p class="sm">'+t[1]+'</p></div>').join('')||'<p class="tip">Nothing stands out.</p>'}
+/* ---------- Days ---------- */
+function years(){const f0=fyOf(NOW),f1=fyOf(R0.months[R0.months.length-1].d),fs=[];for(let f=f0;f<=f1;f++)fs.push(f);if(fs.indexOf(dfy)<0)dfy=fs.slice().sort((a,b)=>run(S,fyA(b),fyB(b)).tot.fee-run(S,fyA(a),fyB(a)).tot.fee)[0];
+  return fs.map(f=>'<option value="'+f+'"'+(f===dfy?' selected':'')+'>'+fyN(f)+'</option>').join('')}
+function dWork(){if(S.single)who=0;$('dyr').innerHTML=years();
+  $('dwho').innerHTML='<label>Who <select id="dw">'+S.par.filter((p,i)=>!i||!S.single).map((p,i)=>'<option value="'+i+'"'+(who===i?' selected':'')+'>'+pn(p)+'</option>').join('')+'</select></label>';
+  const W=workDays(S,who,dfy),me=S.par[who],best=W.slice(1).reduce((a,o)=>o.left>a.left?o:a,W[1]),low=W.slice(1).reduce((a,o)=>o.add<a.add?o:a,W[1]);
+  if(!me.pay){$('dhead').textContent='How many days should you work?';$('dlede').innerHTML='Add '+pn(me)+'’s full-time pay under Family to see this.';$('extra').innerHTML=$('keep').innerHTML=''}
+  else{$('dhead').textContent=low.add<0?'Day '+low.n+' leaves you worse off':'Day '+low.n+' is worth the least: '+$$(low.add/46)+' a day';
+  $('dlede').innerHTML='In '+fyN(dfy)+', day '+low.n+' brings '+pn(me)+' '+$$(low.dPay)+' more take-home pay and '+$$(low.dCost)+' more daycare. '+(S.follow?'Daycare days go up and down with work days.':'Daycare days stay the same.');
+  const mx=Math.max(1,...W.slice(1).map(o=>Math.max(o.dPay,o.dCost)));
+  $('extra').innerHTML='<div class="key" style="margin-top:8px"><span><i class="inkc"></i>You keep</span><span><i class="pay"></i>Extra daycare</span></div>'+W.slice(1).map(o=>bar('Day '+o.n,(o.add<0?'Lose '+$$(-o.add):'Keep '+$$(o.add)),[['inkc',Math.max(0,o.add)],['pay',Math.max(0,Math.min(o.dCost,Math.max(o.dPay,o.dCost)))]],mx,$$(o.add/46)+' for each day worked'+(o.hours!==W[o.n-1].hours?'. Subsidised hours go to '+o.hours+' a fortnight':''))).join('')+'<label class="chk sm"><input type="checkbox" id="fol" data-set="follow"'+(S.follow?' checked':'')+'>Daycare days follow work days</label>';
+  const m2=Math.max(1,...W.map(o=>o.pay));$('keep').innerHTML=W.map(o=>bar(o.n?pl(o.n,'day')+' a week':'Not working',$$(o.left),[['inkc',Math.max(0,o.left)],['pay',Math.min(o.cost,o.pay)]],Math.max(m2,W[0].cost),'Takes home '+$$(o.pay)+', daycare '+$$(o.cost),'data-work="'+o.n+'" aria-pressed="'+(o.n===me.days)+'"')).join('')}
+}
+function dKd(){$('dyr2').innerHTML=years();
+  $('kdays').innerHTML=S.kids.map((c,i)=>{if(R0.P[i].school<=fyA(dfy)||R0.P[i].start>=fyB(dfy))return'';const q=[1,2,3,4,5].map(n=>{const T=clone(S);T.kids[i].days=n;T.kids[i].chg=[];return run(T,fyA(dfy),fyB(dfy)).tot.cost}),x=Math.max(1,...q);return'<div class="card"><h3>'+nm(c)+', '+fyN(dfy)+'</h3>'+(c.chg.length?'<p class="sm soft">You’ve set days to change later. Tapping one here clears that.</p>':'')+q.map((v,j)=>bar(pl(j+1,'day'),$$(v),[['pay',v]],x,'','data-kd="'+i+'.'+(j+1)+'" aria-pressed="'+(!c.chg.length&&c.days===j+1)+'"')).join('')+'</div>'}).join('')||'<p>No one’s in daycare that year.</p>'}
+/* ---------- Kinder ---------- */
+function dKin(){$('klede').textContent=R().note;
+  $('kin').innerHTML=S.kids.map((c,i)=>{const p=R0.P[i];if(p.school<=NOW)return'<div class="card"><h2>'+nm(c)+'</h2><p>Already at school.</p></div>';let h='<div class="card"><h2>'+nm(c)+'</h2><p class="sm">'+(p.k3?cap(R().k3)+' from <b>'+(ymd(p.k3)[1]===1&&ymd(p.k3)[2]===1?'the start of '+ymd(p.k3)[0]:fD(p.k3))+'</b>. ':'')+cap(R().k4)+' from <b>'+(p.mid?'mid '+ymd(p.k4)[0]:'the start of '+ymd(p.k4)[0])+'</b>. '+SCH()+' from <b>'+(p.mid?'mid ':'')+ymd(p.school)[0]+'</b>.</p>';
+    if(p.canWait)h+='<label class="chk sm"><input type="checkbox" id="w'+i+'" data-set="kids.'+i+'.wait"'+(c.wait?' checked':'')+'>Wait a year before school</label>';
+    ['k3','k4'].forEach(k=>{const a=p[k],b=k==='k3'?p.k4:p.school;if(!a||b<=NOW)return;const o=[0,1,2].filter(m=>m!==1||(c.type==='daycare'&&c.days)).map(m=>{const T=clone(S);T.kids[i][k]=m;if(m===2&&!T.kids[i].days)T.kids[i].swap=false;return{m,t:run(T,a,b).tot,w:at(T.kids[i],path(T.kids[i],S.state),b-20)}}),x=Math.max(1,...o.map(q=>q.t.cost)),z=o[0].t.cost;
+      h+='<h3 style="margin-top:16px">'+cap(R()[k])+', '+(ymd(a)[0]===ymd(b-60)[0]?ymd(a)[0]:fM(a)+' to '+fM(b))+'</h3><p class="sm soft">What the whole family pays over that time.</p>'+o.map(q=>{const g=z-q.t.cost;return bar(['No kinder','Kinder at daycare','Sessional kinder'][q.m],$$(q.t.cost),[['pay',q.t.cost]],x,q.m===0?pl(q.w.care,'day')+' of daycare':(Math.abs(g)<1?'Same cost':(g>0?'Saves ':'Costs ')+$$(Math.abs(g))+(g>0?'':' more'))+(q.m===2?'. '+pl(q.w.sess,'kinder day')+', '+pl(q.w.care,'daycare day')+', and '+(S.who==='pay'?'paid cover for short days and holidays':'short days and holidays to cover')+'':'. Full days, all year'),'data-kn="'+i+'.'+k+'.'+q.m+'" aria-pressed="'+(c[k]===q.m)+'"')}).join('')});
+    if(c.k3===2||c.k4===2)h+='<div class="lev"><span>Sessional days a week</span>'+stepper('s'+i,'kids.'+i+'.sess',c.sess,1,5,'kinder day')+'</div>'+'<label class="chk sm"><input type="checkbox" id="sw'+i+'" data-set="kids.'+i+'.swap"'+(c.swap?' checked':'')+'>Kinder days replace daycare days</label>';
+    return h+'</div>'}).join('')+'<div class="card stack"><h2>Before you pick</h2><p>Sessional kinder is usually about 15 hours a week in school terms. Someone has to do pick-up and the holidays.</p><p>Ask each service if it’s in the state program. Only those pass the money on.</p><p>Places are often allocated the year before. Check your council’s or school’s dates early.</p></div>'}
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
+/* ---------- Family form ---------- */
+const fN=(l,p,v,o)=>'<label>'+l+'<input type="number" inputmode="decimal" id="f-'+p.replace(/\./g,'-')+'" data-set="'+p+'" value="'+(v===null?'':v)+'" min="'+(o&&o[0]||0)+'" max="'+(o&&o[1]||9999999)+'" step="'+(o&&o[2]||'any')+'"'+(o&&o[3]?' placeholder="'+o[3]+'"':'')+'></label>',fT=(l,p,v)=>'<label>'+l+'<input id="f-'+p.replace(/\./g,'-')+'" data-set="'+p+'" maxlength="30" autocomplete="off" value="'+esc(v)+'"></label>',fd=(l,p,v)=>'<label>'+l+'<input type="date" id="f-'+p.replace(/\./g,'-')+'" data-set="'+p+'" value="'+v+'"></label>',fC=(l,p,v)=>'<label class="chk"><input type="checkbox" id="f-'+p.replace(/\./g,'-')+'" data-set="'+p+'"'+(v?' checked':'')+'>'+l+'</label>',fS=(l,p,v,o)=>'<label>'+l+'<select id="f-'+p.replace(/\./g,'-')+'" data-set="'+p+'">'+o.map(x=>'<option value="'+x[0]+'"'+(String(v)===String(x[0])?' selected':'')+'>'+x[1]+'</option>').join('')+'</select></label>';
+const dd=[0,1,2,3,4,5].map(n=>[n,pl(n,'day')]);
+let remember=true;
+const PRIV=()=>'<div class="card priv"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="3" width="22" height="42" rx="5" fill="var(--ink)"/><rect x="16" y="8" width="16" height="30" rx="2" fill="var(--hero)"/><path d="M20 22v-3a4 4 0 0 1 8 0v3h1.500v9h-11v-9zm2 0h4v-3a2 2 0 0 0-4 0z" fill="#231942" fill-rule="evenodd"/></svg><div><h3>What you type stays on this device</h3><p class="sm">That includes your pay. Smock does the sums here, in your browser. Nothing is sent to Ben Kite or anyone else. It only leaves if you send it. <a href="#save">Where your data goes</a></p><label class="chk sm"><input type="checkbox" id="rem'+step+'" data-rem="1"'+(remember?' checked':'')+'>Remember my answers on this device</label></div></div>';
+const STEPS=[['Kids','Who are you planning for?','Birthdays decide when kinder and school start.'],['Work','What do you expect to earn and work?','Your family income sets your subsidy. Best guesses are fine.'],['Daycare','What do you expect from daycare?','Look for the fee and session length on your bill or the centre’s website.'],['Kinder','Where do you think they’ll do kinder?','Not sure? Leave these. You can compare them next.'],['Future','Here’s what we’ll assume about the future','These mostly matter for long-term planning. If you only want an answer for now, leave them and keep going.']];
+const needs=()=>step===0?S.kids.some(c=>c.ask)?'Add a birthday or due date for each child.':'':step===1?(S.par.filter((p,i)=>!(i&&S.single)&&p.ask&&p.days>0).map(p=>'Add full-time pay for '+(p.name||'each parent')+'. A rough figure is fine.')[0]||''):'';
+function dSetup(){$('dabs').style.setProperty('--n',step>2?5:3);$('more').hidden=step!==2;$('dabs').innerHTML=(step>2?STEPS:STEPS.slice(0,3)).map((x,i)=>'<button id="st'+i+'" data-step="'+i+'" class="'+(i===step?'on':i<step||done?'was':'')+'" '+(i===step?'aria-current="step"':'')+' aria-label="Step '+(i+1)+', '+x[0]+'">'+x[0]+'</button>').join('');$('stepn').textContent=step>2?'Optional detail':'Step '+(step+1)+' of 3';
+  $('sh').textContent=STEPS[step][1];$('sp').textContent=STEPS[step][2];$('prev').hidden=!step;$('next').textContent=step===2||step===4?'See my answers':'Next';
+  const ok=!S.kids.some(c=>c.ask)&&!S.par.some((p,i)=>!(i&&S.single)&&p.ask&&p.days>0),y=R0.months.slice(0,12).reduce((a,m)=>a+m.cost,0)/12;$('sofar').hidden=!(ok&&step>1);$('sofar').innerHTML='So far: about <b>'+$$(y)+' a month</b> for the next year.';if(!needs())$('err').textContent='';outs()}
+function dForm(){view(()=>{const open=[...document.querySelectorAll('#form details')].filter(d=>d.open).map(d=>d.id);let h='';
+  if(step===0){h=PRIV()+'<div class="card"><div class="f">'+fS('Where you live','state',S.state,Object.entries(RULES.states).map(e=>[e[0],e[1].n]))+'</div></div>';
+    S.kids.forEach((c,i)=>{const a='kids.'+i+'.';h+='<div class="card"><div class="ct"><h2>'+nm(c)+'</h2>'+(S.kids.length>1?'<button class="link" data-rm="'+i+'">Remove</button>':'')+'</div><div class="f">'+fT('Name or nickname',a+'name',c.name)+fd('Born, or due',a+'dob',c.ask?'':c.dob)+'</div></div>'});
+    if(S.kids.length<6)h+='<button id="addkid">Add a child, or one on the way</button>'}
+  if(step===1){h=PRIV()+'<div class="card"><div class="f">'+fS('Parents at home','single',S.single?1:0,[[0,'Two'],[1,'One']])+fS('Can you get Child Care Subsidy?','elig',S.elig,[['yes','Yes'],['unsure','Not sure'],['no','No']])+'</div><p class="sm soft" style="margin-top:8px">You usually need up-to-date vaccinations for your child, and to be a citizen, permanent resident or on certain visas.</p></div>';
+    S.par.forEach((p,i)=>{if(i&&S.single)return;const a='par.'+i+'.';h+='<div class="card"><h2 style="margin-bottom:12px">'+pn(p)+'</h2><div class="f">'+fT('Name or nickname',a+'name',p.name)+fN('Full-time pay before tax $',a+'pay',p.ask?null:p.pay,[0,3e6,'any','e.g. 95000'])+fS('Days you expect to work',a+'days',p.days,dd)+fC('On parental leave, now or soon',a+'leave',p.leave)+'</div><p class="sm soft" style="margin-top:8px">Use the full-time figure even if you work part time.</p>'+(p.leave?'<div class="f" style="margin-top:12px">'+fd('Leave starts',a+'from',p.from)+fd('Back at work',a+'until',p.until)+fN('Pay on leave, % of full-time pay',a+'pct',p.pct,[0,100])+'</div><p class="sm soft" style="margin-top:8px">Average it over the whole leave. Count employer and government pay.</p>':'')+'<details id="pd'+i+'"><summary>Work hours, study or a HELP debt</summary><div class="f">'+fN('Hours in a work day',a+'hrs',p.hrs,[1,14,.1])+fN('Study or volunteering, hours a fortnight',a+'extra',p.extra)+fC('Has a HELP debt',a+'help',p.help)+'</div></details></div>'});
+    h+='<div class="card"><details id="di"><summary>Other income, or your own estimate</summary><div class="f">'+fN('Other family income $','other',S.other)+fC('Use my own income estimate','useEst',S.useEst)+(S.useEst?fN('Family income estimate, 2026-27 $','est',S.est):'')+'</div></details></div><div class="card">'+fC('We get Family Tax Benefit or Parenting Payment, or might','ben',S.ben)+'<p class="sm soft">'+(S.ben?'We’ll count both, and how they drop as you earn more. Rent Assistance, savings and child support aren’t included.':'Optional. Most couples earning over about $150,000 can skip this.')+'</p></div>'}
+  if(step===2){h='<div class="card"><div class="f">'+fN('Daily fee before subsidy $','fee',S.askFee?null:S.fee,[0,600,'any','165'])+fN('Hours in a session','hours',S.hours,[4,13,.5])+'</div><p class="sm soft" style="margin-top:8px">Don’t know the fee yet? Leave it blank and we’ll use $165.</p></div>';
+    S.kids.forEach((c,i)=>{const a='kids.'+i+'.';if(R0.P[i].school<=NOW&&!c.osh){h+='<div class="card"><h2>'+nm(c)+'</h2><p>Already at school.</p><div class="f" style="margin-top:8px">'+fS('After-school care',a+'osh',c.osh,dd)+'</div></div>';return}h+='<div class="card"><h2 style="margin-bottom:12px">'+nm(c)+'</h2><div class="f">'+fd('Starts care',a+'start',c.start)+fS('Days a week you expect',a+'days',c.days,dd)+'</div><details id="d'+i+'"><summary>Other care, a different fee, or days that change</summary><div class="f">'+fS('Kind of care',a+'type',c.type,[['daycare','Daycare centre'],['fdc','Family day care'],['nanny','Nanny, no subsidy']])+fN('Daily fee, if different $',a+'fee',c.fee||null,[0,600,'any',S.fee])+fS('After-school care, once at school',a+'osh',c.osh,dd)+'</div>'+c.chg.map((x,j)=>'<div class="f">'+fd('Days change from',a+'chg.'+j+'.from',x.from)+fS('Days a week',a+'chg.'+j+'.days',x.days,dd)+'<button data-rc="'+i+'.'+j+'">Remove</button></div>').join('')+'<button data-ac="'+i+'" style="margin-top:12px">Add a change of days</button></details></div>'});
+    h+='<div class="card"><details id="dm"><summary>Extra subsidy and after-school fees</summary><div class="f">'+fC('We get 100 hours another way, such as an Aboriginal or Torres Strait Islander child','exempt',S.exempt)+fS('Extra subsidy','accs',S.accs,[['none','None'],['full','Grandparent, hardship or wellbeing'],['work','Moving from income support to work']])+fN('After-school care, a session $','oshFee',S.oshFee)+fN('Hours in that session','oshHrs',S.oshHrs,[1,8,.5])+'</div></details></div>'}
+  if(step===3){S.kids.forEach((c,i)=>{const p=R0.P[i],a='kids.'+i+'.';h+='<div class="card"><h2>'+nm(c)+'</h2>';if(p.school<=NOW){h+='<p>Already at school.</p></div>';return}const o=[[1,'At daycare'],[2,'Sessional kinder'],[0,'No kinder']].filter(x=>x[0]!==1||c.type==='daycare');
+      h+='<p class="sm" style="margin-bottom:12px">'+SCH()+' starts in <b>'+ymd(p.school)[0]+'</b>.</p><div class="f">'+['k3','k4'].filter(k=>p[k]&&(k==='k3'?p.k4:p.school)>NOW).map(k=>fS(cap(R()[k])+', '+(k==='k3'?'from '+fM(p.k3):ymd(p.k4)[0]),a+k,c[k],o)).join('')+(c.k3===2||c.k4===2?fS('Sessional days a week',a+'sess',c.sess,dd.slice(1)):'')+(p.canWait?fC('Wait a year before school',a+'wait',c.wait):'')+'</div></div>'});
+    h+='<div class="card"><h2>If they did sessional kinder</h2><p class="sm" style="margin:4px 0 10px">Sessions are often 5 to 7.5 hours, and stop for about 12 weeks of holidays.</p><div class="f">'+fS('Who’d cover the gaps?','who',S.who,WHO)+(S.who==='pay'?fN('Holiday cover, a day $','cover',S.cover)+fN('Short-day cover, each kinder day $','short',S.short):'')+'</div>'+(S.who==='pay'?'<p class="sm soft" style="margin-top:8px">$100 and $40 are our guesses. Put in what you’d really pay.</p>':'')+'</div><p class="sm soft">'+R().note+'</p><div class="card"><details id="dk"><summary>Kinder hours and fees</summary><div class="f">'+(S.state==='VIC'?fS('Your area','area',S.area,Object.entries(RULES.vic).map(e=>[e[0],e[1][0]])):'')+(S.state==='VIC'?fN('3-year-old kinder hours a week','k3h',S.k3h,[0,15]):'')+fN('Sessional kinder fee a day $','sessFee',S.sessFee<0?null:S.sessFee,[0,300,'any',R().sess])+fN('State kinder money a year at daycare $','offOwn',S.offOwn<0?null:S.offOwn,[0,20000,'any','Worked out'])+'</div></details></div>'}
+  if(step===4)h='<div class="card">'+slide('g',['feeUp',0,10,.5],'Our starting guess is 4%.')+slide('g',['index',0,10,.5],'The government lifts these with prices. Our starting guess is 3%.')+slide('g',['wage',0,10,.5],'Our starting guess is 3%.')+slide('g',['weeks',46,53,1],'Most centres charge public holidays. Some skip the Christmas break.')+'</div>';
+  $('form').innerHTML=h;open.forEach(i=>$(i)&&($(i).open=true));dSetup()})}
+/* ---------- Save and share ---------- */
+const LIST='kinderplan1-saved',list=()=>{try{const a=JSON.parse(localStorage.getItem(LIST));return Array.isArray(a)?a.slice(0,20):[]}catch(e){return[]}},putList=a=>{try{localStorage.setItem(LIST,JSON.stringify(a));return true}catch(e){return false}};
+function dSave(){const L=list(),ex=S.ex||!done;$('svn').hidden=!ex;$('saved').innerHTML=L.length?L.map((x,i)=>'<div class="cg"><span>'+esc(String(x.n).slice(0,40))+'<br><span class="sm soft">'+esc(String(x.d).slice(0,12))+'</span></span><button data-op="'+i+'">Open</button><button data-del="'+i+'" aria-label="Delete '+esc(String(x.n).slice(0,40))+'">Delete</button></div>').join(''):'<p class="sm soft">No saved copies yet.</p>';$('rem').checked=remember;
+  $('auto').textContent=remember?'Your current plan saves itself as you go.':'Remembering is off, so your plan goes when you close this page.'}
+function summary(){const M=R0.months,y=M.slice(0,12).reduce((a,m)=>a+m.cost,0)/12,k=M.reduce((a,m)=>m.cost>a.cost?m:a,M[0]);return['Our daycare and kinder plan','','About '+$$(y)+' a month for the next year.','Peaks at '+$$(k.cost)+' a month in '+fM(k.d)+'.',$$(R0.tot.cost)+' in all, until everyone’s at school in '+fM(last(S))+'.',''].concat(S.kids.map((c,i)=>{const p=R0.P[i],a=[];if(p.start>NOW&&c.days)a.push('starts care '+fM(p.start));if(p.k3&&c.k3&&p.k3>NOW)a.push(R().k3+(c.k3===2?' (sessional)':' at daycare')+' from '+fM(p.k3));if(c.k4&&p.k4>NOW)a.push(R().k4+(c.k4===2?' (sessional)':' at daycare')+' from '+fM(p.k4));if(p.school>NOW)a.push(SCH()+' in '+ymd(p.school)[0]);return(c.name||'Child '+(i+1))+': '+(a.join(', ')||'at school')}),['','An estimate from Smock, a planner by Ben Kite.']).join('\n')}
+function csv(){const q=v=>'"'+String(v).replace(/^[=+\-@\t]/,"'$&").replace(/"/g,'""')+'"';return[['Month'].concat(S.kids.map((c,i)=>c.name||'Child '+(i+1)),'You pay').map(q).join(',')].concat(R0.months.map(m=>[q(fM(m.d))].concat(m.kids.map(v=>Math.round(v)),Math.round(m.cost)).join(','))).join('\r\n')}
+function picture(){const hex={'--red':'#E63F24','--blue':'#2F66F0','--pink':'#FF9CC2','--green':'#0B8560','--ink':'#231942','--bg':'#FFFFFF','--lt':'#FFFFFF','--on':'#FFFFFF','--hero':'#FFD23F'};chart('chartx',R0.months,null,0);const g=$('chartx'),H=+g.getAttribute('height'),inner=g.innerHTML.replace(/var\((--\w+)\)/g,(m,a)=>hex[a]||'#231942'),t=summary().split('\n').filter(Boolean),ys={};R0.months.forEach(m=>{ys[m.fy]=(ys[m.fy]||0)+m.cost});
+  const Y=Object.entries(ys).filter(e=>e[1]>1),mx=Math.max(1,...Y.map(e=>e[1])),sc=1000/640,y0=300+H*sc+70,h=y0+Y.length*62+110,s='<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="'+h+'" viewBox="0 0 1080 '+h+'"><style>text{font-family:Figtree,Avenir Next,Helvetica,Arial,sans-serif;fill:#231942}</style><rect width="1080" height="'+h+'" fill="#fff"/><rect width="1080" height="'+(y0-50)+'" fill="#FFD23F"/><text x="40" y="82" font-size="34" font-weight="700">smock</text><text x="40" y="158" font-size="50" font-weight="800">'+esc(t[1])+'</text><text x="40" y="210" font-size="28">'+esc(t[2])+'</text><text x="40" y="250" font-size="28">'+esc(t[3])+'</text><g transform="translate(40 285) scale('+sc+')">'+inner+'</g>'+Y.map((e,i)=>'<text x="40" y="'+(y0+i*62+34)+'" font-size="26">'+fyN(+e[0])+'</text><rect x="180" y="'+(y0+i*62+8)+'" width="'+Math.max(6,e[1]/mx*680)+'" height="34" rx="9" fill="#E63F24"/><text x="'+(196+Math.max(6,e[1]/mx*680))+'" y="'+(y0+i*62+35)+'" font-size="26" font-weight="700">'+$$(e[1])+'</text>').join('')+'<text x="40" y="'+(h-42)+'" font-size="22">What we pay after subsidies. An estimate. Made by Ben Kite, benkite.co</text></svg>';
+  return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=1080;c.height=h;c.getContext('2d').drawImage(i,0,0);c.toBlob(b=>b?ok(b):no(),'image/png')};i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)})}
+const say=t=>{$('msg').textContent=t};
+const DL=Promise.resolve(window.claude&&window.claude.use?window.claude.use('downloads'):null).catch(()=>null);
+async function give(name,data){try{const d=await Promise.race([DL,new Promise(r=>setTimeout(()=>r(null),8000))]);if(d){await d.save({filename:name,data});return say('Saved '+name+'.')}
+    if(window.claude&&window.claude.use)return say('Files can’t be saved from this view. Sign in to Claude, or use the copy buttons.');
+    const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('Saved '+name+'.')}
+  catch(e){say(e&&e.code==='declined'?'Nothing saved.':'That didn’t save. Try the copy button instead.')}}
+const code=()=>btoa(unescape(encodeURIComponent(JSON.stringify(base))));
+function copy(t,ok){const b=$('code'),no=()=>{b.value=t;b.focus();b.select();say('Copying is blocked here. The text is in the box, so copy it from there.')};try{navigator.clipboard.writeText(t).then(()=>say(ok),no)}catch(e){no()}}
+function openPlan(o){if(!o||!Array.isArray(o.kids)||!o.par)throw 0;base=clean(o);base.ex=false;S=clone(base);done=true;sel=0;dfy=0;oP=oK=-1;oC=null;say('');go('plan')}
+
+/* ---------- Rules ---------- */
+function dRules(){
+  $('srules').innerHTML='<h2>'+R().n+'</h2><p style="margin:8px 0">'+R().note+'</p><ul><li>'+(S.state==='TAS'?SCH()+': is 5 by 1 January.':SCH()+': turns 5 by '+R().cut%100+' '+['','January','','','April','','June','July'][Math.floor(R().cut/100)]+' that year'+(R().mid?', or by 31 October for a mid-year start':'')+'.')+'</li><li>'+(R().k3?cap(R().k4)+' is the year before, and '+R().k3+' the year before that, once they’ve turned 3.':cap(R().k4)+' is the year before. There’s no statewide funded year for 3-year-olds.')+'</li>'+(S.state==='VIC'?'<li>Extra 4-year-old hours start in metro Melbourne in 2034, and reach 30 a week in 2036.</li>':'')+'</ul>';
+  const W=Math.max(260,$('curve').clientWidth||320),H=210,X=v=>34+(W-44)*v/560000,Y=r=>H-28-(H-44)*r,pt=f=>{let s='';for(let v=0;v<=560000;v+=2000)s+=(s?'L':'M')+X(v).toFixed(1)+' '+Y(f(v)).toFixed(1);return s},inc=famIncome(S,2027),ix=Math.min(inc,555000);
+  $('curve').innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Subsidy rate by family income" style="display:block;margin-top:10px">'+[0,.5,.9].map(r=>'<line x1="34" x2="'+(W-8)+'" y1="'+Y(r)+'" y2="'+Y(r)+'" stroke="var(--rule)"/><text x="0" y="'+(Y(r)+5)+'" font-size="13" fill="var(--ink)">'+r*100+'%</text>').join('')+[1,3,5].map(v=>'<text x="'+X(v*1e5)+'" y="'+(H-8)+'" font-size="13" text-anchor="middle" fill="var(--ink)">$'+v+'00k</text>').join('')+'<path d="'+pt(v=>hiRate(v,1))+'" fill="none" stroke="var(--green)" stroke-width="3"/><path d="'+pt(v=>stdRate(v,1))+'" fill="none" stroke="var(--blue)" stroke-width="3"/><line x1="'+X(ix)+'" x2="'+X(ix)+'" y1="10" y2="'+Y(0)+'" stroke="var(--red)" stroke-width="2.5"/></svg><div class="key"><span><i class="daycare"></i>Standard '+pc(stdRate(inc,1))+'</span><span><i class="k4"></i>Younger child '+pc(hiRate(inc,1))+'</span><span><i class="pay"></i>You, '+$$(inc)+'</span></div>';
+  $('src').innerHTML=[['Services Australia: number of children in care','https://www.servicesaustralia.gov.au/your-number-children-care-can-affect-your-higher-child-care-subsidy?context=41186'],['Services Australia: guide to payments, July 2026','https://www.servicesaustralia.gov.au/sites/default/files/2026-06/co029-2607.pdf'],['Department of Education: 3 Day Guarantee','https://www.education.gov.au/early-childhood/providers/child-care-subsidy/3-day-guarantee'],['Family Assistance Guide: income thresholds','https://guides.dss.gov.au/family-assistance-guide/1/1/i/70'],['Victoria: Free Kinder','https://www.vic.gov.au/free-kinder'],['Victoria: extra 4-year-old hours by council','https://www.vic.gov.au/pre-prep-roll-out-schedule'],['Victoria: $2,154 in 2027, from a daycare provider','https://www.greatbeginnings.com.au/family-information/funded-kindergarten-preschool/victoria'],['NSW: Fee Relief for Long Day Care','https://education.nsw.gov.au/early-childhood-education/operating-an-early-childhood-education-service/grants-and-funded-programs/fee-relief-for-long-day-care'],['Queensland: Free Kindy','https://earlychildhood.qld.gov.au/freekindy'],['All states: free kinder and preschool in 2027','https://thegen.com.au/free-kinder-preschool-2027-state-by-state/'],['School starting ages by state','https://schooltermdates.com.au/school-starting-age-by-state'],['Services Australia: Parenting Payment income test','https://www.servicesaustralia.gov.au/income-and-assets-tests-for-parenting-payment?context=22196'],['DSS: payment rates from 20 September 2026','https://www.dss.gov.au/system/files/documents/2026-08/rates-list-20-september-2026.pdf'],['Tax rates, 2026-27','https://trinitygroup.com.au/post/tax-rates-2026-27-take-home-pay/']].map(x=>'<li><a href="'+x[1]+'">'+x[0]+'</a></li>').join('')}
+/* ---------- Changes ---------- */
+const STRUCT=/^(state|area|single|useEst|accs|exempt|who|elig|ben)$|\.(leave|type|help|k3|k4|wait)$|chg|dob/;
+function setOn(T,p,v){T=clone(T);const k=p.split('.'),l=k.pop(),o=k.reduce((a,x)=>a[x],T),old=o[l];
+  if(p==='fee'){T.askFee=v==='';if(v==='')v=165}if(v===''&&(l==='offOwn'||l==='sessFee'))v=-1;
+  if(typeof old==='boolean')v=v===true||v==='1';else if(typeof old==='number'){if(l==='pay')o.ask=v==='';v=v===''?0:parseFloat(v);if(!isFinite(v))return T}else v=String(v);
+  if(/dob|start|from|until/.test(l)&&parse(v)===null)return T;
+  o[l]=v;if(l==='dob'){o.ask=false;if(o.auto)o.start=iso(Math.max(addY(parse(v),1),NOW))}if(l==='start')o.auto=false;
+  if(l==='leave'&&v&&!o.from){o.from=iso(NOW);o.until=iso(NOW+273)}return clean(T)}
+function set(p,v,quiet){if(tab==='try')S=setOn(S,p,v);else{base=setOn(base,p,v);try{S=setOn(S,p,v)}catch(e){S=clone(base)}}draw();if(tab==='setup'&&!quiet&&STRUCT.test(p))keep(dForm)}
+function keep(f){const a=document.activeElement&&document.activeElement.id;f();const e=a&&$(a);if(e){if(e.disabled){const n=e.parentElement.querySelector('button:not(:disabled)');n&&n.focus()}else e.focus({preventScroll:true})}}
+const go=t=>{if(location.hash!=='#'+t)location.hash=t;show(t)};
+function fresher(){oP=oK=-1;oC=null;base=clean(fresh());S=clone(base);done=false;step=0;sel=0;dfy=0}
+function show(t){t={family:'setup',days:'try',kinder:'try'}[t]||one(t,['start','setup','plan','try','save','rules'],'start');if(t==='setup'&&base.ex)fresher();if((t==='plan'||t==='try')&&!done&&!base.ex)t='setup';const ch=t!==tab;tab=t;
+  document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==t);$('nav').hidden=t==='start';$('hs').style.visibility=t==='start'||t==='save'?'hidden':'';
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));draw();if(t==='setup')dForm();if(ch)scrollTo(0,0)}
+function toStep(n){step=n;draw();dForm();scrollTo(0,0);$('sh').tabIndex=-1;$('sh').focus({preventScroll:true})}
+const onBoth=f=>{f(base);S=clone(base);draw();dForm()};
+const twice=(b,t)=>{if(b.dataset.ok){delete b.dataset.ok;return true}b.dataset.ok=1;b.dataset.was=b.textContent;b.textContent=t;setTimeout(()=>{if(b.dataset.ok){delete b.dataset.ok;b.textContent=b.dataset.was}},5000);return false};
+const ACT={
+  prev(){toStep(Math.max(0,step-1))},next(){const e=view(needs);if(e){$('err').textContent=e;return}if(step<2||step===3)return toStep(step+1);done=true;S=clone(base);sel=0;oP=oK=-1;oC=null;go('plan')},
+  more(){toStep(3)},addkid(){onBoth(B=>B.kids.push(Object.assign(newKid('',iso(NOW),iso(addY(NOW,1))),{ask:true,auto:true})))},
+  keepit(){base=clone(S);oC=null;done=done||!base.ex;draw()},undoall(){S=clone(base);draw()},
+  usemix(){const y=kYearsOf(base)[oK],P=clamp(oP,0,1);const M=as(base,()=>mixT(P,y,oC[0],oC[1]));S=clone(base);S.par[P].days=oC[0];M.kids.forEach((k,i)=>{S.kids[i].days=k.days;S.kids[i].chg=k.chg;S.kids[i].swap=k.swap;S.kids[i].k3=k.k3;S.kids[i].k4=k.k4});sub=y?'kinder':'work';go('try')},
+  copy(){copy(code(),'Copied. It has your pay in it, so be careful where you paste it.')},cpsum(){copy(view(summary),'Copied. Paste it into a message.')},
+  dlplan(){give('smock-plan.json',JSON.stringify(base,null,1))},dlcsv(){give('smock-plan-by-month.csv',view(csv))},dlpng(){view(picture).then(b=>give('smock-plan.png',b),()=>say('The picture didn’t work here. Try the summary instead.'))},
+  load(){try{openPlan(JSON.parse(decodeURIComponent(escape(atob($('code').value.trim())))));$('code').value=''}catch(x){say('That code didn’t work. Check you copied all of it.')}},
+  savecopy(){const n=$('pname').value.trim()||'Plan '+fD(TODAY),L=list();L.unshift({n,d:fD(TODAY),p:base});say(L.length>20?'You have 20 copies. Delete one first.':putList(L)?'Saved “'+n+'” on this device.':'This browser won’t let pages save. Download the plan file instead.');$('pname').value='';draw()},
+  wipe(b){if(!twice(b,'Tap again to delete it all'))return;try{localStorage.removeItem(KEY);localStorage.removeItem(LIST)}catch(e){}base=clean(sample());S=clone(base);done=false;step=0;sel=0;dfy=0;$('code').value='';b.textContent=b.dataset.was;const r=remember;remember=false;draw();remember=r;say('Deleted. Nothing is left on this device.')}};
+document.addEventListener('toggle',e=>{if(e.target.className==='wd')wOpen=e.target.open},true);
+document.addEventListener('click',e=>{const n=e.target.closest('a[href^="#"]');if(n){e.preventDefault();return go(n.hash.slice(1))}
+  const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.go)return go(D.go);if(D.new){fresher();return go('setup')}if(D.step){const n=+D.step,x=view(needs);if(n>step&&x){$('err').textContent=x;return}return toStep(n)}
+  if(D.set)return keep(()=>set(D.set,D.v));if(D.oc){const q=D.oc.split('.');oC=[+q[0],+q[1]];return keep(draw)}if(D.sub){sub=D.sub;return keep(draw)}
+  if(D.lv!==undefined){const T=LV[+D.lv];S=clone(T);if(tab!=='try'){sub='top';return go('try')}return draw()}
+  if(D.un!==undefined){const T=clone(S);CH[+D.un].f(T);S=T;return draw()}
+  if(D.work!==undefined){S=withWork(S,who,+D.work);return keep(draw)}
+  if(D.kd){const q=D.kd.split('.');S.kids[q[0]].chg=[];return set('kids.'+q[0]+'.days',q[1])}
+  if(D.kn){const q=D.kn.split('.');if(+q[2]===2&&!S.kids[q[0]].days)S.kids[q[0]].swap=false;return set('kids.'+q[0]+'.'+q[1],q[2])}
+  if(D.rm!==undefined)return onBoth(B=>B.kids.splice(+D.rm,1));
+  if(D.ac!==undefined)return onBoth(B=>B.kids[D.ac].chg.push({from:iso(NOW+365),days:B.kids[D.ac].days}));
+  if(D.rc){const q=D.rc.split('.');return onBoth(B=>B.kids[q[0]].chg.splice(+q[1],1))}
+  if(D.op!==undefined){const x=list()[+D.op];if(x&&x.p)try{openPlan(x.p)}catch(z){say('That copy is damaged.')}return}
+  if(D.del!==undefined){if(twice(b,'Sure?')){const L=list();L.splice(+D.del,1);putList(L);draw()}return}
+  if(ACT[b.id])ACT[b.id](b)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='scrub'){sel=+t.value;return pick('chart')}if(!t.dataset.set||t.type==='checkbox'||t.tagName==='SELECT'||t.type==='date')return;set(t.dataset.set,t.value,true)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.rem){remember=t.checked;if(!remember)try{localStorage.removeItem(KEY)}catch(x){}draw();return}if(t.id==='pfile'){const f=t.files[0];if(f)f.text().then(x=>openPlan(JSON.parse(x))).catch(()=>say('That file isn’t a Smock plan.')).finally(()=>{t.value=''});return}
+  if(t.id==='op'){oP=+t.value;oC=null;return keep(draw)}if(t.id==='ok'){oK=+t.value;oC=null;return keep(draw)}if(t.id==='dw'){who=+t.value;return keep(draw)}if(t.id==='dyr'||t.id==='dyr2'){dfy=+t.value;return keep(draw)}if(!t.dataset.set)return;if(t.type==='checkbox')keep(()=>set(t.dataset.set,t.checked));else if(t.tagName==='SELECT'||t.type==='date')keep(()=>set(t.dataset.set,t.value))});
+function pick(id){view(()=>{const M=R0.months;if(id==='chart2')chart(id,M,CH.length?run(base,NOW,both()).months:null);else{$('scrub').value=sel;$('scrub').setAttribute('aria-valuetext',fM(M[sel].d));chart(id,M,null);dMonth()}})}
+$('lt').addEventListener('toggle',()=>{if($('lt').open&&tab==='plan')draw()});
+['chart','chart2'].forEach(id=>{const pt=e=>{const c=CX[id];if(!c)return;const b=$(id).getBoundingClientRect(),i=clamp(Math.floor((e.clientX-b.left-c.L)/(c.r-c.L)*c.n),0,c.n-1);if(i!==sel){sel=i;pick(id)}};$(id).addEventListener('pointerdown',pt);$(id).addEventListener('pointermove',e=>{if(e.pointerType==='mouse'?e.buttons:1)pt(e)})});
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab)show(t)});
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;draw()}});
+let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+try{base=clean(o&&(o.base||o.S)||sample());S=o&&o.base?clean(o.S):clone(base);done=o?(o.done===undefined?!base.ex:!!o.done):false;step=o?clamp(o.step|0,0,4):0}catch(e){base=clean(sample());S=clone(base)}
+show(location.hash.slice(1)||(done&&!base.ex?'plan':'start'));
+
+}
+</script></body></html>
