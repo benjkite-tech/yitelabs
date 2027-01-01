@@ -1,6 +1,6 @@
 // Latest X posts for the Thinking section on benkite.co.
 // Needs X_BEARER_TOKEN set in Vercel. X_USER_ID is optional and saves a lookup.
-// Without a token it answers 503 and the page keeps the posts typed into index.html.
+// Without a token it answers with no posts and the page keeps the ones typed into index.html.
 const USERNAME = 'bjkite1';
 const API = 'https://api.x.com/2';
 let userId = process.env.X_USER_ID || '';
@@ -33,7 +33,7 @@ module.exports = async (req, res) => {
   const token = process.env.X_BEARER_TOKEN;
   if (!token) {
     res.setHeader('Cache-Control', 'public, s-maxage=600');
-    return res.status(503).send(JSON.stringify({ error: 'not set up' }));
+    return res.status(200).send(JSON.stringify({ posts: [], note: 'X_BEARER_TOKEN not set' }));
   }
   try {
     if (!userId) userId = (await x('/users/by/username/' + USERNAME, token)).data.id;
