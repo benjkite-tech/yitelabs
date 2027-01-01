@@ -43,6 +43,43 @@
       ],
       "destination": "https://benkite.co/:path*",
       "permanent": false
+    },
+    {
+      "source": "/smock/:path*",
+      "destination": "/tinkering/smock/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/ai-glossary/:path*",
+      "destination": "/tinkering/ai-glossary/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/tinkering",
+      "destination": "/#tinkering",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/tinkering/groundwork/:path*",
+      "destination": "https://usegroundwork.vercel.app/tinkering/groundwork/:path*"
+    },
+    {
+      "source": "/tinkering/ptize/:path*",
+      "destination": "https://ptize.vercel.app/tinkering/ptize/:path*"
+    },
+    {
+      "source": "/tinkering/weave/:path*",
+      "destination": "https://weave-values.vercel.app/tinkering/weave/:path*"
+    },
+    {
+      "source": "/tinkering/ai-fast-start/:path*",
+      "destination": "https://ai-fast-start.vercel.app/tinkering/ai-fast-start/:path*"
+    },
+    {
+      "source": "/tinkering/continuous-org/:path*",
+      "destination": "https://thecontinuousorg.vercel.app/tinkering/continuous-org/:path*"
     }
   ]
 }

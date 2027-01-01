@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://benkite.co/</loc></url>
-  <url><loc>https://benkite.co/ai-glossary/</loc></url>
-  <url><loc>https://benkite.co/smock</loc></url>
+  <url><loc>https://benkite.co/tinkering/smock</loc></url>
+  <url><loc>https://benkite.co/tinkering/groundwork</loc></url>
+  <url><loc>https://benkite.co/tinkering/ptize</loc></url>
+  <url><loc>https://benkite.co/tinkering/weave</loc></url>
+  <url><loc>https://benkite.co/tinkering/ai-glossary</loc></url>
+  <url><loc>https://benkite.co/tinkering/ai-fast-start</loc></url>
+  <url><loc>https://benkite.co/tinkering/continuous-org</loc></url>
 </urlset>
