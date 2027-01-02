@@ -119,12 +119,14 @@ body:not(.home) .top{display:flex}
 .sum{display:none;margin:.35em 0 0!important;font-size:17px;line-height:1.5;color:var(--soft)}
 #posts li:first-child .sum{display:block}
 #posts .d,.xp .xd{display:block;margin:.3em 0 0;font-size:16px}
-.allp{min-height:44px;margin:0 0 .6em}
-#posts:not(.all) li:nth-child(n+13){display:none}
+.fol{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin:0 0 .9em;background:var(--card);border:1.5px solid var(--ink);border-radius:8px;text-decoration:none;font-size:17px;transition:transform .2s}
+.fol:hover,.fol:focus-visible{transform:rotate(-1.2deg) translateY(-2px)}
+.more{min-height:44px;margin:0 0 .6em}
+#posts:not(.all)>li:nth-child(n+6),#xposts:not(.all)>.xp:nth-child(n+6){display:none}
 .xfeed{margin:0 0 1em}
 .sec .xt{font-size:19px;line-height:1.55;margin:0;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
 .xq,.xl{display:inline-block;font-size:16px;color:var(--soft);margin:.35em 0 0}
-@media(min-width:1300px){#thinking .sec{width:min(1000px,calc(60vw - 40px - clamp(20px,8vw,140px)))}.lanes{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0 48px}#fast{position:relative}.xwrap{position:absolute;inset:0;display:flex;flex-direction:column}.xfeed{flex:1 1 auto;min-height:0;overflow-y:auto;margin-bottom:.6em}.xp:last-child{border-bottom:0}}
+@media(min-width:1300px){#thinking .sec{width:min(1000px,calc(60vw - 40px - clamp(20px,8vw,140px)))}.lanes{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0 48px;align-items:start}#posts.all,#xposts.all{max-height:65vh;overflow-y:auto}}
 .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:1.2em}
 .tc{display:grid;gap:2px;text-decoration:none;background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:10px 14px 14px;transition:transform .2s;min-height:44px}
 .tc:hover,.tc:focus-visible{transform:rotate(-1.2deg) translateY(-3px)}
@@ -158,6 +160,7 @@ body:not(.home) .top{display:flex}
     <div class="lane">
     <h3>Notes from the field</h3>
     <p class="lsub">Longer pieces on Substack</p>
+    <a class="fol" href="https://benkite.substack.com/subscribe">Subscribe on Substack</a>
     <ul class="ln" id="posts" data-latest="2026-08-19">
       <li><a href="https://benkite.substack.com/p/anyone-can-build-something-now-let">Anyone can build something now. Let them cook!</a><p class="sum">I have led improvement and change management projects I knew were a waste of time while I was leading them.</p><span class="d">Aug 2026</span></li>
       <li><a href="https://benkite.substack.com/p/your-job-might-survive-ai-your-employer">Your job might survive AI. Your employer might not.</a><span class="d">Jul 2026</span></li>
@@ -172,14 +175,13 @@ body:not(.home) .top{display:flex}
       <li><a href="https://benkite.substack.com/p/orca-whales-and-business-life-spans-2371ed4379a8">Orca whales and business life spans</a><span class="d">Sep 2018</span></li>
       <li><a href="https://benkite.substack.com/p/transformation-lessons-from-glamping-5ad2ffa42bdc">Transformation lessons from glamping…</a><span class="d">Jul 2018</span></li>
     </ul>
-    <button type="button" class="allp" id="allposts" hidden>Show all</button>
-    <p><a href="https://benkite.substack.com/">Read on Substack</a></p>
+    <button type="button" class="more" data-for="posts" hidden>Show more</button>
     </div>
     <div class="lane" id="fast">
-    <div class="xwrap">
     <h3>Fast thoughts</h3>
     <p class="lsub">Quick takes on X</p>
-    <div class="xfeed" id="xposts" tabindex="0" aria-label="Posts on X">
+    <a class="fol" href="https://x.com/bjkite1">Follow on X</a>
+    <div class="xfeed" id="xposts">
       <article class="xp"><p class="xt">Agree with this - gap between ai-pilled and incumbent teams going to get so big. Many folks positioning AI transformation as solution. But in many cases - I think the gap will be increasingly too big and too expensive to close.
 
 After few waves of burning investment on transformation - I suspect we’ll see more of a Yellow Pages approach flourish. Run business for cash flows (likely with light touch AI efforts) and then separately / elsewhere start afresh on the next evolution (product, teams, tech and systems, structure etc).
@@ -190,8 +192,7 @@ In other words - starting from scratch will be faster, cheaper, better. Sans som
       <article class="xp"><p class="xt">Airbnb is now a very admired business, so this is important because it means even more are going to follow with similar working policies</p><a class="xq" href="https://x.com/bchesky/status/1519831566486147073">Quoting Brian Chesky</a><a class="d xd" href="https://x.com/bjkite1/status/1519837473480011776">29 Apr 2022</a></article>
       <article class="xp"><p class="xt">I just published Strategy and operations—the peanut butter and jelly of bizness</p><a class="xl" href="https://benkite.substack.com/p/strategy-and-operations-the-peanut-butter-and-jelly-of-bizness-60da8455b0f4">Strategy and operations: the peanut butter and jelly of bizness</a><a class="d xd" href="https://x.com/bjkite1/status/1060697193542111232">9 Nov 2018</a></article>
     </div>
-    <p><a href="https://x.com/bjkite1">Follow on X</a></p>
-    </div>
+    <button type="button" class="more" data-for="xposts" hidden>Show more</button>
     </div>
     </div>
   </div>
@@ -521,12 +522,13 @@ async function loadX(){if(loadX.t)return;loadX.t=1;try{
     const a=el('article','xp');if(p.text)a.append(el('p','xt',p.text));
     if(p.quote)a.append(ln('xq',p.quote.url,'Quoting '+p.quote.name));
     const l=p.links[0];if(l)a.append(ln('xl',l.href,l.label&&l.label!==p.text?l.label:new URL(l.href).hostname.replace(/^www\./,'')));
-    a.append(ln('d xd','https://x.com/bjkite1/status/'+p.id,day(p.date)));return a}));
+    a.append(ln('d xd','https://x.com/bjkite1/status/'+p.id,day(p.date)));return a}));moreBtns();
 }catch(e){}}
 
-// Show the first 12 Substack posts, with a button for the rest.
-{const ul=$('#posts'),all=$('#allposts');all.hidden=ul.children.length<=12;all.onclick=()=>{ul.classList.add('all');all.hidden=true}}
-// New Substack posts add themselves at the top. Past 12, a Show all button opens the rest. The typed list stays if this fails.
+// Both lanes show five, then Show more opens the rest (scrolling inside the lane on wide screens).
+function moreBtns(){$$('.more').forEach(b=>{const l=$('#'+b.dataset.for);b.hidden=l.children.length<=5||l.classList.contains('all');b.onclick=()=>{l.classList.add('all');l.tabIndex=0;b.hidden=true}})}
+moreBtns();
+// New Substack posts add themselves at the top. The typed list stays if this fails.
 (async()=>{try{
   const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://benkite.substack.com/feed'),{signal:AbortSignal.timeout(6000)});
   const d=await r.json(),ul=$('#posts'),M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
@@ -538,7 +540,7 @@ async function loadX(){if(loadX.t)return;loadX.t=1;try{
     when.className='d';when.textContent=M[+p.pubDate.slice(5,7)-1]+' '+p.pubDate.slice(0,4);a.href=p.link.split('?')[0];a.textContent=txt(p.title);
     li.append(a);if(sum){const q=document.createElement('p');q.className='sum';q.textContent=sum.length>180?sum.slice(0,sum.lastIndexOf(' ',177))+'…':sum;li.append(q)}
     li.append(when);ul.prepend(li)});
-  $('#allposts').hidden=ul.children.length<=12||ul.classList.contains('all');
+  moreBtns();
 }catch(e){}})();
 }
 </script>
