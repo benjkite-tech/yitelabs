@@ -110,16 +110,23 @@ body:not(.home) .top{display:flex}
 .list{list-style:none;padding:0!important}
 #thinking .list li{display:flex;align-items:baseline;gap:10px}#thinking .list .d{flex:0 0 4.7em;margin:0;white-space:nowrap}#thinking .list{font-size:17px}
 @media(min-width:1150px){#thinking .sec{width:min(600px,50vw)}}
-.xfeed{display:grid;gap:12px;margin:.6em 0 1em}
-.xp{background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:12px 16px 8px;transition:transform .2s}
-.xp:nth-child(odd):hover{transform:rotate(-.6deg)}.xp:nth-child(even):hover{transform:rotate(.6deg)}
-.xt{font-size:17px;line-height:1.5;margin:0 0 .35em;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
-.xq{display:block;font-size:15px;line-height:1.45;color:var(--soft);text-decoration:none;border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:0 0 .6em}
-.xq b{font-weight:400;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.xq:hover b{text-decoration-thickness:2px}
-.xqt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.xl{display:inline-block;font-size:16px;margin:0 0 .3em}
-.xp .xd{display:block;font-size:15px;margin:0;font-variant:normal;text-transform:none;letter-spacing:0}
+.lane h3{margin:1.2em 0 0}
+.lsub{color:var(--soft);font-size:16px;margin:0 0 .7em!important}
+.ln{list-style:none;padding:0!important;margin:0 0 1em!important}
+.ln li,.xp{border-top:1px solid var(--line);padding:.75em 0;margin:0}
+.ln li:last-child,.xp:last-child{border-bottom:1px solid var(--line)}
+#posts a{font-size:22px;line-height:1.3}
+.sum{display:none;margin:.35em 0 0!important;font-size:17px;line-height:1.5;color:var(--soft)}
+#posts li:first-child .sum{display:block}
+#posts .d,.xp .xd{display:block;margin:.3em 0 0;font-size:16px}
+.fol{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin:0 0 .9em;background:var(--card);border:1.5px solid var(--ink);border-radius:8px;text-decoration:none;font-size:17px;transition:transform .2s}
+.fol:hover,.fol:focus-visible{transform:rotate(-1.2deg) translateY(-2px)}
+.more{min-height:44px;margin:0 0 .6em}
+#posts:not(.all)>li:nth-child(n+6),#xposts:not(.all)>.xp:nth-child(n+6){display:none}
+.xfeed{margin:0 0 1em}
+.sec .xt{font-size:19px;line-height:1.55;margin:0;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.xq,.xl{display:inline-block;font-size:16px;color:var(--soft);margin:.35em 0 0}
+@media(min-width:1300px){#thinking .sec{width:min(1000px,calc(60vw - 40px - clamp(20px,8vw,140px)))}.lanes{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0 48px;align-items:start}#posts.all,#xposts.all{max-height:65vh;overflow-y:auto}}
 .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:1.2em}
 .tc{display:grid;gap:2px;text-decoration:none;background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:10px 14px 14px;transition:transform .2s;min-height:44px}
 .tc:hover,.tc:focus-visible{transform:rotate(-1.2deg) translateY(-3px)}
@@ -149,35 +156,45 @@ body:not(.home) .top{display:flex}
 <section class="view" id="thinking" aria-labelledby="h-thinking">
   <div class="sec">
     <h2 id="h-thinking" tabindex="-1">Thinking</h2>
-    <p>I've been writing since 2018. You can see it all on <a href="https://benkite.substack.com/">Substack</a> or pick from below.</p>
-    <p>Writing helps me reflect and learn. Some of these pieces make me wince, but I guess that's proof of growth, my views evolving and the time capsule in action!</p>
-    <ul class="list" id="posts" data-latest="2026-08-19">
-      <li><span class="d">Aug 2026</span><a href="https://benkite.substack.com/p/anyone-can-build-something-now-let">Anyone can build something now. Let them cook!</a></li>
-      <li><span class="d">Jul 2026</span><a href="https://benkite.substack.com/p/your-job-might-survive-ai-your-employer">Your job might survive AI. Your employer might not.</a></li>
-      <li><span class="d">Jul 2026</span><a href="https://benkite.substack.com/p/ais-gateway-drug-is-a-markdown-file">The easiest AI win is a Markdown file</a></li>
-      <li><span class="d">Jun 2026</span><a href="https://benkite.substack.com/p/ai-is-not-the-goal-get-on-the-field">AI is not the goal: get on the field, then change the game</a></li>
-      <li><span class="d">Jun 2026</span><a href="https://benkite.substack.com/p/the-ai-handover-ladder">The AI Handover Ladder</a></li>
-      <li><span class="d">Oct 2025</span><a href="https://benkite.substack.com/p/ai-killed-the-digital-star-d785aa9f7af0">AI Killed the Digital Star</a></li>
-      <li><span class="d">Jul 2023</span><a href="https://benkite.substack.com/p/why-is-ops-everywhere-c4832db8daab">Why is Ops everywhere?</a></li>
-      <li><span class="d">Mar 2021</span><a href="https://benkite.substack.com/p/how-to-build-a-continuous-improvement-system-in-any-biz-f3f6fb0da7b7">How to build a Continuous Improvement System in any biz</a></li>
-      <li><span class="d">Nov 2018</span><a href="https://benkite.substack.com/p/strategy-and-operations-the-peanut-butter-and-jelly-of-bizness-60da8455b0f4">Strategy and operations: the peanut butter and jelly of bizness</a></li>
-      <li><span class="d">Oct 2018</span><a href="https://benkite.substack.com/p/10-years-of-travel-gadgets-and-changing-behaviours-e8259c6f80c5">10 years of travel, gadgets and changing behaviours</a></li>
-      <li><span class="d">Sep 2018</span><a href="https://benkite.substack.com/p/orca-whales-and-business-life-spans-2371ed4379a8">Orca whales and business life spans</a></li>
-      <li><span class="d">Jul 2018</span><a href="https://benkite.substack.com/p/transformation-lessons-from-glamping-5ad2ffa42bdc">Transformation lessons from glamping…</a></li>
+    <div class="lanes">
+    <div class="lane">
+    <h3>Notes from the field</h3>
+    <p class="lsub">Longer pieces on Substack</p>
+    <a class="fol" href="https://benkite.substack.com/subscribe">Subscribe on Substack</a>
+    <ul class="ln" id="posts" data-latest="2026-08-19">
+      <li><a href="https://benkite.substack.com/p/anyone-can-build-something-now-let">Anyone can build something now. Let them cook!</a><p class="sum">I have led improvement and change management projects I knew were a waste of time while I was leading them.</p><span class="d">Aug 2026</span></li>
+      <li><a href="https://benkite.substack.com/p/your-job-might-survive-ai-your-employer">Your job might survive AI. Your employer might not.</a><span class="d">Jul 2026</span></li>
+      <li><a href="https://benkite.substack.com/p/ais-gateway-drug-is-a-markdown-file">The easiest AI win is a Markdown file</a><span class="d">Jul 2026</span></li>
+      <li><a href="https://benkite.substack.com/p/ai-is-not-the-goal-get-on-the-field">AI is not the goal: get on the field, then change the game</a><span class="d">Jun 2026</span></li>
+      <li><a href="https://benkite.substack.com/p/the-ai-handover-ladder">The AI Handover Ladder</a><span class="d">Jun 2026</span></li>
+      <li><a href="https://benkite.substack.com/p/ai-killed-the-digital-star-d785aa9f7af0">AI Killed the Digital Star</a><span class="d">Oct 2025</span></li>
+      <li><a href="https://benkite.substack.com/p/why-is-ops-everywhere-c4832db8daab">Why is Ops everywhere?</a><span class="d">Jul 2023</span></li>
+      <li><a href="https://benkite.substack.com/p/how-to-build-a-continuous-improvement-system-in-any-biz-f3f6fb0da7b7">How to build a Continuous Improvement System in any biz</a><span class="d">Mar 2021</span></li>
+      <li><a href="https://benkite.substack.com/p/strategy-and-operations-the-peanut-butter-and-jelly-of-bizness-60da8455b0f4">Strategy and operations: the peanut butter and jelly of bizness</a><span class="d">Nov 2018</span></li>
+      <li><a href="https://benkite.substack.com/p/10-years-of-travel-gadgets-and-changing-behaviours-e8259c6f80c5">10 years of travel, gadgets and changing behaviours</a><span class="d">Oct 2018</span></li>
+      <li><a href="https://benkite.substack.com/p/orca-whales-and-business-life-spans-2371ed4379a8">Orca whales and business life spans</a><span class="d">Sep 2018</span></li>
+      <li><a href="https://benkite.substack.com/p/transformation-lessons-from-glamping-5ad2ffa42bdc">Transformation lessons from glamping…</a><span class="d">Jul 2018</span></li>
     </ul>
-    <p><a href="https://benkite.substack.com/subscribe">Get new ones by email on Substack</a></p>
-    <h3>On X</h3>
-    <p>Shorter thoughts as they come. I'm there for fun, to learn and to meet people.</p>
+    <button type="button" class="more" data-for="posts" hidden>Show more</button>
+    </div>
+    <div class="lane" id="fast">
+    <h3>Fast thoughts</h3>
+    <p class="lsub">Quick takes on X</p>
+    <a class="fol" href="https://x.com/bjkite1">Follow on X</a>
     <div class="xfeed" id="xposts">
       <article class="xp"><p class="xt">Agree with this - gap between ai-pilled and incumbent teams going to get so big. Many folks positioning AI transformation as solution. But in many cases - I think the gap will be increasingly too big and too expensive to close.
 
 After few waves of burning investment on transformation - I suspect we’ll see more of a Yellow Pages approach flourish. Run business for cash flows (likely with light touch AI efforts) and then separately / elsewhere start afresh on the next evolution (product, teams, tech and systems, structure etc).
 
-In other words - starting from scratch will be faster, cheaper, better. Sans some areas like brand and distribution (albeit may be transferable).</p><a class="xq" href="https://x.com/levie/status/2134492217263935788"><b>Aaron Levie</b> <span>@levie</span><span class="xqt">It’s pretty wild seeing the delta between how an AI-pilled team or startup can adopt and design agentic workflows from scratch compared to the work of changing complex workflows in existing enterprises.</span></a><a class="d xd" href="https://x.com/bjkite1/status/2134858247333085674">21 Dec 2026 on X</a></article>
-      <article class="xp"><p class="xt">AI is not the goal: get on the field, then change the game</p><a class="xl" href="https://benkite.substack.com/p/ai-is-not-the-goal-get-on-the-field">benkite.substack.com</a><a class="d xd" href="https://x.com/bjkite1/status/2072910256624263395">3 Jul 2026 on X</a></article>
-      <article class="xp"><p class="xt">The next transformation playbook: becoming AI-native</p><a class="xl" href="https://benkite.substack.com/p/ai-killed-the-digital-star-d785aa9f7af0">AI Killed the Digital Star</a><a class="d xd" href="https://x.com/bjkite1/status/1980880964105695453">22 Oct 2025 on X</a></article>
+In other words - starting from scratch will be faster, cheaper, better. Sans some areas like brand and distribution (albeit may be transferable).</p><a class="xq" href="https://x.com/levie/status/2134492217263935788">Quoting Aaron Levie</a><a class="d xd" href="https://x.com/bjkite1/status/2134858247333085674">21 Dec 2026</a></article>
+      <article class="xp"><p class="xt">AI is not the goal: get on the field, then change the game</p><a class="xl" href="https://benkite.substack.com/p/ai-is-not-the-goal-get-on-the-field">benkite.substack.com</a><a class="d xd" href="https://x.com/bjkite1/status/2072910256624263395">3 Jul 2026</a></article>
+      <article class="xp"><p class="xt">The next transformation playbook: becoming AI-native</p><a class="xl" href="https://benkite.substack.com/p/ai-killed-the-digital-star-d785aa9f7af0">AI Killed the Digital Star</a><a class="d xd" href="https://x.com/bjkite1/status/1980880964105695453">22 Oct 2025</a></article>
+      <article class="xp"><p class="xt">Airbnb is now a very admired business, so this is important because it means even more are going to follow with similar working policies</p><a class="xq" href="https://x.com/bchesky/status/1519831566486147073">Quoting Brian Chesky</a><a class="d xd" href="https://x.com/bjkite1/status/1519837473480011776">29 Apr 2022</a></article>
+      <article class="xp"><p class="xt">I just published Strategy and operations—the peanut butter and jelly of bizness</p><a class="xl" href="https://benkite.substack.com/p/strategy-and-operations-the-peanut-butter-and-jelly-of-bizness-60da8455b0f4">Strategy and operations: the peanut butter and jelly of bizness</a><a class="d xd" href="https://x.com/bjkite1/status/1060697193542111232">9 Nov 2018</a></article>
     </div>
-    <p><a href="https://x.com/bjkite1">Follow me on X</a></p>
+    <button type="button" class="more" data-for="xposts" hidden>Show more</button>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -497,27 +514,33 @@ requestAnimationFrame(frame);
 // Latest X posts, loaded the first time Thinking opens. The typed posts stay if this fails.
 async function loadX(){if(loadX.t)return;loadX.t=1;try{
   const r=await fetch('/api/x',{signal:AbortSignal.timeout(6000)});if(!r.ok)return;
-  const posts=((await r.json()).posts||[]).filter(p=>/^\d+$/.test(p.id)&&(p.text||p.quote||p.links.length)).slice(0,3);if(!posts.length)return;
+  const posts=((await r.json()).posts||[]).filter(p=>/^\d+$/.test(p.id)&&(p.text||p.quote||p.links.length)).slice(0,10);if(!posts.length)return;
   const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},
     ln=(c,h,x)=>{const a=el('a',c,x);a.href=h;return a},
     day=d=>new Date(d).toLocaleDateString('en-AU',{timeZone:'Australia/Melbourne',day:'numeric',month:'short',year:'numeric'});
   $('#xposts').replaceChildren(...posts.map(p=>{
     const a=el('article','xp');if(p.text)a.append(el('p','xt',p.text));
-    if(p.quote){const q=ln('xq',p.quote.url);q.append(el('b',null,p.quote.name),' ',el('span',null,'@'+p.quote.username),el('span','xqt',p.quote.text));a.append(q)}
+    if(p.quote)a.append(ln('xq',p.quote.url,'Quoting '+p.quote.name));
     const l=p.links[0];if(l)a.append(ln('xl',l.href,l.label&&l.label!==p.text?l.label:new URL(l.href).hostname.replace(/^www\./,'')));
-    a.append(ln('d xd','https://x.com/bjkite1/status/'+p.id,day(p.date)+' on X'));return a}));
+    a.append(ln('d xd','https://x.com/bjkite1/status/'+p.id,day(p.date)));return a}));moreBtns();
 }catch(e){}}
 
-// New Substack posts add themselves. The typed list stays if this fails.
+// Both lanes show five, then Show more opens the rest (scrolling inside the lane on wide screens).
+function moreBtns(){$$('.more').forEach(b=>{const l=$('#'+b.dataset.for);b.hidden=l.children.length<=5||l.classList.contains('all');b.onclick=()=>{l.classList.add('all');l.tabIndex=0;b.hidden=true}})}
+moreBtns();
+// New Substack posts add themselves at the top. The typed list stays if this fails.
 (async()=>{try{
   const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://benkite.substack.com/feed'),{signal:AbortSignal.timeout(6000)});
   const d=await r.json(),ul=$('#posts'),M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-  const slug=u=>u.split('?')[0].replace(/\/$/,'').split('/').pop(),have=new Set([...ul.querySelectorAll('a')].map(a=>slug(a.href)));
+  const slug=u=>u.split('?')[0].replace(/\/$/,'').split('/').pop(),have=new Set([...$$('#posts a')].map(a=>slug(a.href)));
+  const txt=h=>{const t=document.createElement('textarea');t.innerHTML=String(h||'').replace(/<[^>]*>/g,' ');return t.value.replace(/\s+/g,' ').trim()};
   d.items.filter(p=>p.link.startsWith('https://benkite.substack.com/p/')&&p.pubDate.slice(0,10)>ul.dataset.latest&&!have.has(slug(p.link)))
    .sort((a,b)=>a.pubDate.localeCompare(b.pubDate)).forEach(p=>{
-    const li=document.createElement('li'),when=document.createElement('span'),a=document.createElement('a'),t=document.createElement('textarea');
-    t.innerHTML=p.title;when.className='d';when.textContent=M[+p.pubDate.slice(5,7)-1]+' '+p.pubDate.slice(0,4);a.href=p.link.split('?')[0];a.textContent=t.value;
-    li.append(when,a);ul.prepend(li)});
+    const li=document.createElement('li'),when=document.createElement('span'),a=document.createElement('a'),sum=txt(p.description);
+    when.className='d';when.textContent=M[+p.pubDate.slice(5,7)-1]+' '+p.pubDate.slice(0,4);a.href=p.link.split('?')[0];a.textContent=txt(p.title);
+    li.append(a);if(sum){const q=document.createElement('p');q.className='sum';q.textContent=sum.length>180?sum.slice(0,sum.lastIndexOf(' ',177))+'…':sum;li.append(q)}
+    li.append(when);ul.prepend(li)});
+  moreBtns();
 }catch(e){}})();
 }
 </script>
